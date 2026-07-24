@@ -18,4 +18,20 @@
   summary,
   select,
   label[for],
-  [role='button']:not([aria-dis
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00add8;
+    outline-offset: 2px;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}

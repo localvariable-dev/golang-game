@@ -35,3 +35,15 @@
 .font-pixel {
   font-family: var(--font-pixel);
 }
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Tactile retro-RPG button press */
+.rpg-btn {
+  box-shadow: 0 4px 0 #070a12;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.

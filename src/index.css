@@ -57,4 +57,15 @@
 }
 
 .rpg-card {
-  background-color: 
+  background-color: #141c2e;
+  border: 2px solid #232f4b;
+  box-shadow: 0 6px 0 #070a12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpg-btn,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

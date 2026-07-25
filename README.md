@@ -1,3 +1,3 @@
 # Codédex // Go
 
-Interactive Go RPG tutorial.
+Learn Go through an interactive RPG.

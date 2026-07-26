@@ -7,4 +7,10 @@ import path from 'node:path';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const GO_BIN = process.env.G
+const GO_BIN = process.env.GO_BIN || 'go';
+const GOFMT_BIN = process.env.GOFMT_BIN || 'gofmt';
+
+app.use(cors());
+app.use(express.json({ limit: '64kb' }));
+
+app.get('/api/h

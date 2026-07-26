@@ -13,4 +13,7 @@ const GOFMT_BIN = process.env.GOFMT_BIN || 'gofmt';
 app.use(cors());
 app.use(express.json({ limit: '64kb' }));
 
-app.get('/api/h
+app.get('/api/health', (_req, res) => {
+  execFile(GO_BIN, ['version'], { timeout: 3000 }, (err, stdout) => {
+    if (err) {
+      return res.status(500).jso

@@ -16,4 +16,10 @@ app.use(express.json({ limit: '64kb' }));
 app.get('/api/health', (_req, res) => {
   execFile(GO_BIN, ['version'], { timeout: 3000 }, (err, stdout) => {
     if (err) {
-      return res.status(500).jso
+      return res.status(500).json({ ok: false, error: 'Go compiler not found' });
+    }
+    res.json({ ok: true, goVersion: stdout.trim() });
+  });
+});
+
+app.post('/api/run', a

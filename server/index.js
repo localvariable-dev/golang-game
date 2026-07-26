@@ -22,4 +22,8 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-app.post('/api/run', a
+app.post('/api/run', async (req, res) => {
+  const { code } = req.body ?? {};
+  if (typeof code !== 'string' || !code.trim()) {
+    return res.status(400).json({
+   

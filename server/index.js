@@ -48,4 +48,8 @@ app.post('/api/run', async (req, res) => {
   const start = Date.now();
 
   try {
-    tmpDir = await fs.mkdtemp(path.jo
+    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedex-go-'));
+    await fs.writeFile(
+      path.join(tmpDir, 'go.mod'),
+      'module codedex/quest\n\ngo 1.21\n',
+      '

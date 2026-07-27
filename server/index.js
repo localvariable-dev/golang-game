@@ -34,4 +34,9 @@ app.post('/api/run', async (req, res) => {
     });
   }
 
-  if (code.length >
+  if (code.length > 32000) {
+    return res.status(400).json({
+      ok: false,
+      stdout: '',
+      stderr: 'Code exceeds maximum allowed length (32KB).',
+   

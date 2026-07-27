@@ -26,4 +26,12 @@ app.post('/api/run', async (req, res) => {
   const { code } = req.body ?? {};
   if (typeof code !== 'string' || !code.trim()) {
     return res.status(400).json({
-   
+      ok: false,
+      stdout: '',
+      stderr: 'No Go code provided.',
+      exitCode: 1,
+      durationMs: 0,
+    });
+  }
+
+  if (code.length >

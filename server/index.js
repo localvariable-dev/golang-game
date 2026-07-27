@@ -39,4 +39,13 @@ app.post('/api/run', async (req, res) => {
       ok: false,
       stdout: '',
       stderr: 'Code exceeds maximum allowed length (32KB).',
-   
+      exitCode: 1,
+      durationMs: 0,
+    });
+  }
+
+  let tmpDir = '';
+  const start = Date.now();
+
+  try {
+    tmpDir = await fs.mkdtemp(path.jo

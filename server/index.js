@@ -72,4 +72,6 @@ app.post('/api/run', async (req, res) => {
         (error, stdout, stderr) => {
           const durationMs = Date.now() - start;
           if (error) {
-            const timedOut = error.killed |
+            const timedOut = error.killed || error.signal === 'SIGTERM';
+            const exitCode = typeof error.code === 'number' ? error.code : 1;
+            const cleanStderr = tim

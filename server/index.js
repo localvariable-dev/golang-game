@@ -76,4 +76,8 @@ app.post('/api/run', async (req, res) => {
             const exitCode = typeof error.code === 'number' ? error.code : 1;
             const cleanStderr = timedOut
               ? 'Execution timed out after 5 seconds (check for infinite loops or blocking channels).'
-              : (stderr || error.
+              : (stderr || error.message || 'Compilation or runtime error.');
+            resolve({
+              ok: false,
+              stdout: stdout || '',
+              s

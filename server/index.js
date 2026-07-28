@@ -69,4 +69,7 @@ app.post('/api/run', async (req, res) => {
             GOCACHE: path.join(os.tmpdir(), 'codedex-go-cache'),
           },
         },
-        (
+        (error, stdout, stderr) => {
+          const durationMs = Date.now() - start;
+          if (error) {
+            const timedOut = error.killed |

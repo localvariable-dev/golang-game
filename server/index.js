@@ -64,4 +64,9 @@ app.post('/api/run', async (req, res) => {
           cwd: tmpDir,
           timeout: 5000,
           maxBuffer: 256 * 1024,
- 
+          env: {
+            ...process.env,
+            GOCACHE: path.join(os.tmpdir(), 'codedex-go-cache'),
+          },
+        },
+        (

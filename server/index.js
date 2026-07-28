@@ -57,4 +57,11 @@ app.post('/api/run', async (req, res) => {
     await fs.writeFile(path.join(tmpDir, 'main.go'), code, 'utf8');
 
     const result = await new Promise((resolve) => {
-      exe
+      execFile(
+        GO_BIN,
+        ['run', 'main.go'],
+        {
+          cwd: tmpDir,
+          timeout: 5000,
+          maxBuffer: 256 * 1024,
+ 

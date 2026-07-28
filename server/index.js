@@ -52,4 +52,9 @@ app.post('/api/run', async (req, res) => {
     await fs.writeFile(
       path.join(tmpDir, 'go.mod'),
       'module codedex/quest\n\ngo 1.21\n',
-      '
+      'utf8'
+    );
+    await fs.writeFile(path.join(tmpDir, 'main.go'), code, 'utf8');
+
+    const result = await new Promise((resolve) => {
+      exe

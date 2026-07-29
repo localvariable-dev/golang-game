@@ -92,4 +92,14 @@ app.post('/api/run', async (req, res) => {
             stdout: stdout || '',
             stderr: stderr || '',
             exitCode: 0,
-        
+            durationMs,
+          });
+        }
+      );
+    });
+
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({
+      ok: false,
+ 

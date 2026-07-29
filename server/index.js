@@ -105,4 +105,13 @@ app.post('/api/run', async (req, res) => {
       stdout: '',
       stderr: err instanceof Error ? err.message : 'Internal runner error',
       exitCode: 1,
-      durationMs: Date.now() - 
+      durationMs: Date.now() - start,
+    });
+  } finally {
+    if (tmpDir) {
+      await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+    }
+  }
+});
+
+app

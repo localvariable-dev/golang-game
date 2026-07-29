@@ -102,4 +102,7 @@ app.post('/api/run', async (req, res) => {
   } catch (err) {
     res.status(500).json({
       ok: false,
- 
+      stdout: '',
+      stderr: err instanceof Error ? err.message : 'Internal runner error',
+      exitCode: 1,
+      durationMs: Date.now() - 

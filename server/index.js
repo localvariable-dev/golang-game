@@ -80,4 +80,11 @@ app.post('/api/run', async (req, res) => {
             resolve({
               ok: false,
               stdout: stdout || '',
-              s
+              stderr: cleanStderr,
+              exitCode,
+              durationMs,
+              timedOut,
+            });
+            return;
+          }
+ 

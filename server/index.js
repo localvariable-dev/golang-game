@@ -87,4 +87,9 @@ app.post('/api/run', async (req, res) => {
             });
             return;
           }
- 
+          resolve({
+            ok: true,
+            stdout: stdout || '',
+            stderr: stderr || '',
+            exitCode: 0,
+        

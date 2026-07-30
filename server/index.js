@@ -129,3 +129,7 @@ app.post('/api/format', async (req, res) => {
     const result = await new Promise((resolve) => {
       execFile(GOFMT_BIN, [filePath], { timeout: 3000, maxBuffer: 256 * 1024 }, (err, stdout, stderr) => {
         if (err) {
+          resolve({ ok: false, error: stderr || err.message || 'gofmt syntax error' });
+          return;
+        }
+        resolve({ ok: true,

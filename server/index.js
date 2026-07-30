@@ -126,4 +126,6 @@ app.post('/api/format', async (req, res) => {
     const filePath = path.join(tmpDir, 'main.go');
     await fs.writeFile(filePath, code, 'utf8');
 
-    const result = await new Promis
+    const result = await new Promise((resolve) => {
+      execFile(GOFMT_BIN, [filePath], { timeout: 3000, maxBuffer: 256 * 1024 }, (err, stdout, stderr) => {
+        if (err) {

@@ -114,4 +114,7 @@ app.post('/api/run', async (req, res) => {
   }
 });
 
-app
+app.post('/api/format', async (req, res) => {
+  const { code } = req.body ?? {};
+  if (typeof code !== 'string') {
+    return res.status(400).json

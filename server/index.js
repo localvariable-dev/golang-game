@@ -122,4 +122,8 @@ app.post('/api/format', async (req, res) => {
 
   let tmpDir = '';
   try {
-    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedex-gofm
+    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedex-gofmt-'));
+    const filePath = path.join(tmpDir, 'main.go');
+    await fs.writeFile(filePath, code, 'utf8');
+
+    const result = await new Promis

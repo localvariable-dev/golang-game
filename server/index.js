@@ -117,4 +117,9 @@ app.post('/api/run', async (req, res) => {
 app.post('/api/format', async (req, res) => {
   const { code } = req.body ?? {};
   if (typeof code !== 'string') {
-    return res.status(400).json
+    return res.status(400).json({ ok: false, error: 'No code provided.' });
+  }
+
+  let tmpDir = '';
+  try {
+    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedex-gofm

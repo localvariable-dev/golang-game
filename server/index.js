@@ -132,4 +132,12 @@ app.post('/api/format', async (req, res) => {
           resolve({ ok: false, error: stderr || err.message || 'gofmt syntax error' });
           return;
         }
-        resolve({ ok: true,
+        resolve({ ok: true, formatted: stdout });
+      });
+    });
+
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({
+      ok: false,
+      error: err

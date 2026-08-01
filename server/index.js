@@ -140,4 +140,8 @@ app.post('/api/format', async (req, res) => {
   } catch (err) {
     res.status(500).json({
       ok: false,
-      error: err
+      error: err instanceof Error ? err.message : 'Format failed',
+    });
+  } finally {
+    if (tmpDir) {
+      await fs.rm(tmpDir, { recursive: true, force: 

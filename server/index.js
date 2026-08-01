@@ -144,4 +144,11 @@ app.post('/api/format', async (req, res) => {
     });
   } finally {
     if (tmpDir) {
-      await fs.rm(tmpDir, { recursive: true, force: 
+      await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+    }
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`Codédex Go runner listening on http://localhost:${PORT}`);
+});

@@ -6,4 +6,9 @@ export interface CheckResult {
 }
 
 export interface Exercise {
-  id: s
+  id: string;
+  chapterId: string;
+  number: string;
+  title: string;
+  xp: number;
+  isBoss?: bo

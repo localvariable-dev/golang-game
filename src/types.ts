@@ -15,4 +15,9 @@ export interface Exercise {
   lore: string;
   concept: string;
   codeExample?: string;
-  instructions: string[]
+  instructions: string[];
+  starterCode: string;
+  solutionCode: string;
+  hint: string;
+  docUrl?: string;
+  docL

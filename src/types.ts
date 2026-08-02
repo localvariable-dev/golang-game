@@ -11,4 +11,8 @@ export interface Exercise {
   number: string;
   title: string;
   xp: number;
-  isBoss?: bo
+  isBoss?: boolean;
+  lore: string;
+  concept: string;
+  codeExample?: string;
+  instructions: string[]

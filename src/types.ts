@@ -30,4 +30,8 @@ export interface Exercise {
 export interface Chapter {
   id: string;
   number: number;
-  
+  title: string;
+  regionName: string;
+  subtitle: string;
+  accentColor: string;
+  exercise

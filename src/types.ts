@@ -34,4 +34,10 @@ export interface Chapter {
   regionName: string;
   subtitle: string;
   accentColor: string;
-  exercise
+  exercises: Exercise[];
+}
+
+export interface Badge {
+  id: string;
+  title: string;
+  description: s

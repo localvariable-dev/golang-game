@@ -40,4 +40,5 @@ export interface Chapter {
 export interface Badge {
   id: string;
   title: string;
-  description: s
+  description: string;
+  icon: 'gopher' | 'emerald' | 'shield' | 'anvil' | 'wand' | 'bolt' | 'bug' | 'crow

@@ -41,4 +41,6 @@ export interface Badge {
   id: string;
   title: string;
   description: string;
-  icon: 'gopher' | 'emerald' | 'shield' | 'anvil' | 'wand' | 'bolt' | 'bug' | 'crow
+  icon: 'gopher' | 'emerald' | 'shield' | 'anvil' | 'wand' | 'bolt' | 'bug' | 'crown' | 'scroll' | 'layers' | 'prism';
+  color: string;
+  isUnlocked: (progress: PlayerProgre

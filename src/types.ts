@@ -20,4 +20,7 @@ export interface Exercise {
   solutionCode: string;
   hint: string;
   docUrl?: string;
-  docL
+  docLabel?: string;
+  validate: (stdout: string, code: string) => {
+    passed: boolean;
+    ch

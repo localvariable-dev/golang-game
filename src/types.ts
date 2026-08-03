@@ -23,4 +23,11 @@ export interface Exercise {
   docLabel?: string;
   validate: (stdout: string, code: string) => {
     passed: boolean;
-    ch
+    checks: CheckResult[];
+  };
+}
+
+export interface Chapter {
+  id: string;
+  number: number;
+  

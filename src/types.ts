@@ -49,4 +49,6 @@ export interface Badge {
 export interface PlayerProgress {
   username: string;
   xp: number;
-  c
+  completedIds: string[];
+  savedCode: Record<string, string>;
+  compilerErrorsSeen: number;

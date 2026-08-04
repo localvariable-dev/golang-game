@@ -43,4 +43,10 @@ export interface Badge {
   description: string;
   icon: 'gopher' | 'emerald' | 'shield' | 'anvil' | 'wand' | 'bolt' | 'bug' | 'crown' | 'scroll' | 'layers' | 'prism';
   color: string;
-  isUnlocked: (progress: PlayerProgre
+  isUnlocked: (progress: PlayerProgress) => boolean;
+}
+
+export interface PlayerProgress {
+  username: string;
+  xp: number;
+  c

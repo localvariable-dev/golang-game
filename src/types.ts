@@ -52,3 +52,9 @@ export interface PlayerProgress {
   completedIds: string[];
   savedCode: Record<string, string>;
   compilerErrorsSeen: number;
+  lastActiveExerciseId: string;
+}
+
+export interface RunResult {
+  ok: boolean;
+  stdout: s

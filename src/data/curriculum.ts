@@ -16,3 +16,27 @@ export const CHAPTERS: Chapter[] = [
         title: 'First Spell',
         xp: 25,
         lore: 'You awaken in the Emerald Meadow of Gopheria. Every Go program begins with a package declaration and a main function—your first incantation.',
+        concept:
+          'Every executable Go program starts in `package main` and runs `func main()`. To print text to the terminal, import the standard library `fmt` package and call `fmt.Println(...)`.',
+        codeExample: `package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Greetings, traveler!")
+}`,
+        instructions: [
+          'Keep `package main` and `import "fmt"` intact.',
+          'Call `fmt.Println` inside `main()` to print `Hello, Gopheria!` exactly.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    // Cast your first Go spell below:
+    
+}
+`,
+        solutionCode: `package main
+

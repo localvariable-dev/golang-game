@@ -40,3 +40,25 @@ func main() {
 `,
         solutionCode: `package main
 
+import "fmt"
+
+func main() {
+    fmt.Println("Hello, Gopheria!")
+}
+`,
+        hint: 'Use `fmt.Println("Hello, Gopheria!")` inside `func main()`.',
+        validate: (stdout, code) => {
+          const hasPrintln = /fmt\.Println\s*\(/.test(code);
+          const hasExactOutput = stdout.trim() === 'Hello, Gopheria!';
+          return {
+            passed: hasPrintln && hasExactOutput,
+            checks: [
+              { label: 'Uses fmt.Println()', ok: hasPrintln },
+              { label: 'Outputs "Hello, Gopheria!"', ok: hasExactOutput },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-1-2',
+        chapterId: 'hello

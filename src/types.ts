@@ -57,4 +57,9 @@ export interface PlayerProgress {
 
 export interface RunResult {
   ok: boolean;
-  stdout: s
+  stdout: string;
+  stderr: string;
+  exitCode: number;
+  durationMs: number;
+  timedOut?: boolean;
+}

@@ -61,4 +61,17 @@ func main() {
       },
       {
         id: 'go-1-2',
-        chapterId: 'hello
+        chapterId: 'hello-gopheria',
+        number: '1.2',
+        title: 'Rune Inscriptions',
+        xp: 25,
+        lore: 'Before entering the village, you must engrave your name and starting level onto your guild pass.',
+        concept:
+          'Inside functions, Go gives you the short variable declaration operator `:=`. It declares and infers the variable type in one step without needing `var`.',
+        codeExample: `hero := "Byte"
+hp := 100
+fmt.Println(hero, hp)`,
+        instructions: [
+          'Declare a variable `heroName` using `:=` with any string name.',
+          'Declare a variable `level` using `:=` set to `1`.',
+          'Print both using `

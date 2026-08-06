@@ -74,4 +74,29 @@ fmt.Println(hero, hp)`,
         instructions: [
           'Declare a variable `heroName` using `:=` with any string name.',
           'Declare a variable `level` using `:=` set to `1`.',
-          'Print both using `
+          'Print both using `fmt.Println(heroName, level)`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    // Declare heroName and level using :=
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    heroName := "Gopher"
+    level := 1
+    fmt.Println(heroName, level)
+}
+`,
+        hint: 'Write `heroName := "Gopher"` and `level := 1`, then `fmt.Println(heroName, level)`.',
+        validate: (stdout, code) => {
+          const hasShortDecl = /heroName\s*:=/.test(code) && /level\s*:=/.test(code);
+          const hasLevelOne = /\b1\b/.test(stdout.trim());
+          const nonEmpty = stdout.trim().split(/\s+/).length

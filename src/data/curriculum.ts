@@ -99,4 +99,14 @@ func main() {
         validate: (stdout, code) => {
           const hasShortDecl = /heroName\s*:=/.test(code) && /level\s*:=/.test(code);
           const hasLevelOne = /\b1\b/.test(stdout.trim());
-          const nonEmpty = stdout.trim().split(/\s+/).length
+          const nonEmpty = stdout.trim().split(/\s+/).length >= 2;
+          return {
+            passed: hasShortDecl && hasLevelOne && nonEmpty,
+            checks: [
+              { label: 'Uses := for heroName and level', ok: hasShortDecl },
+              { label: 'Prints heroName and level 1', ok: hasLevelOne && nonEmpty },
+            ],
+          };
+        },
+      },
+     

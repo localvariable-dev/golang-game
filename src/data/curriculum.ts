@@ -109,4 +109,12 @@ func main() {
           };
         },
       },
-     
+      {
+        id: 'go-1-3',
+        chapterId: 'hello-gopheria',
+        number: '1.3',
+        title: 'Elemental Types',
+        xp: 30,
+        lore: 'The meadow alchemist asks you to record your potion’s potency and readiness in the ledger.',
+        concept:
+          'Go is statically typed. Common primitive types are `

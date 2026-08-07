@@ -117,4 +117,7 @@ func main() {
         xp: 30,
         lore: 'The meadow alchemist asks you to record your potion’s potency and readiness in the ledger.',
         concept:
-          'Go is statically typed. Common primitive types are `
+          'Go is statically typed. Common primitive types are `string`, `int`, `float64`, and `bool`. Use `fmt.Printf` with verbs like `%s`, `%d`, `%.1f`, and `%t` for formatted output.',
+        codeExample: `fmt.Printf("Name: %s | Potency: %.1f | Ready: %t\\n", "Elixir", 9.5, true)`,
+        instructions: [
+          'Create `potion := "Mana"`, `potency := 12.5`, and `ready := true`

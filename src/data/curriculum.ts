@@ -139,3 +139,15 @@ func main() {
         solutionCode: `package main
 
 import "fmt"
+
+func main() {
+    potion := "Mana"
+    potency := 12.5
+    ready := true
+
+    fmt.Printf("Potion: %s | Potency: %.1f | Ready: %t\n", potion, potency, ready)
+}
+`,
+        hint: 'Try `fmt.Printf("Potion: %s | Potency: %.1f | Ready: %t\\n", potion, potency, ready)`.',
+        validate: (stdout, code) => {
+          const use

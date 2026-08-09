@@ -150,4 +150,10 @@ func main() {
 `,
         hint: 'Try `fmt.Printf("Potion: %s | Potency: %.1f | Ready: %t\\n", potion, potency, ready)`.',
         validate: (stdout, code) => {
-          const use
+          const usesPrintf = /fmt\.Printf\s*\(/.test(code);
+          const expected = 'Potion: Mana | Potency: 12.5 | Ready: true';
+          const matchesOutput = stdout.trim() === expected;
+          return {
+            passed: usesPrintf && matchesOutput,
+            checks: [
+              { label: 'Uses fmt.Printf()', ok: usesPrintf 

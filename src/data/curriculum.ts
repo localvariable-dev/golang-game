@@ -156,4 +156,17 @@ func main() {
           return {
             passed: usesPrintf && matchesOutput,
             checks: [
-              { label: 'Uses fmt.Printf()', ok: usesPrintf 
+              { label: 'Uses fmt.Printf()', ok: usesPrintf },
+              { label: `Outputs "${expected}"`, ok: matchesOutput },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-1-4',
+        chapterId: 'hello-gopheria',
+        number: '1.4',
+        title: 'Boss: The Village Gatekeeper',
+        xp: 50,
+        isBoss: true,
+        lore: 'The Gatekeeper

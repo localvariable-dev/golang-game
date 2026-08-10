@@ -169,4 +169,8 @@ func main() {
         title: 'Boss: The Village Gatekeeper',
         xp: 50,
         isBoss: true,
-        lore: 'The Gatekeeper
+        lore: 'The Gatekeeper demands a toll of 35 gold coins before opening the road to Ironwatch Keep. Calculate your remaining gold!',
+        concept:
+          'Use `const` for values that never change during execution. Arithmetic in Go (`+`, `-`, `*`, `/`, `%`) requires operands of the same numeric type.',
+        codeExample: `const tax = 10
+re

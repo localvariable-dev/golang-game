@@ -173,4 +173,16 @@ func main() {
         concept:
           'Use `const` for values that never change during execution. Arithmetic in Go (`+`, `-`, `*`, `/`, `%`) requires operands of the same numeric type.',
         codeExample: `const tax = 10
-re
+remaining := gold - tax`,
+        instructions: [
+          'Define `const toll = 35`.',
+          'Start with `gold := 120` and subtract `toll`.',
+          'Print `Remaining gold: 85`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    // Define const toll and calculate remaining gold
+    gold

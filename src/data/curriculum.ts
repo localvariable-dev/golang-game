@@ -201,4 +201,11 @@ func main() {
 }
 `,
         hint: 'Declare `const toll = 35`, compute `remaining := gold - toll`, and print `Remaining gold: 85`.',
-        
+        validate: (stdout, code) => {
+          const hasConst = /const\s+toll\s*=\s*35/.test(code);
+          const hasOutput = stdout.trim() === 'Remaining gold: 85';
+          return {
+            passed: hasConst && hasOutput,
+            checks: [
+              { label: 'Declares const toll = 35', ok: hasConst },
+            

@@ -208,4 +208,16 @@ func main() {
             passed: hasConst && hasOutput,
             checks: [
               { label: 'Declares const toll = 35', ok: hasConst },
-            
+              { label: 'Outputs "Remaining gold: 85"', ok: hasOutput },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'control-citadel',
+    number: 2,
+    title: 'The Control Citadel',
+    regionName: 'Ironwatch Keep',
+    subtitle: 'Command program flow with if/else, switch statements, and Go’s single for l

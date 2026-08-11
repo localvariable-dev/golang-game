@@ -185,4 +185,20 @@ import "fmt"
 
 func main() {
     // Define const toll and calculate remaining gold
-    gold
+    gold := 120
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    const toll = 35
+    gold := 120
+    remaining := gold - toll
+    fmt.Printf("Remaining gold: %d\n", remaining)
+}
+`,
+        hint: 'Declare `const toll = 35`, compute `remaining := gold - toll`, and print `Remaining gold: 85`.',
+        

@@ -220,4 +220,14 @@ func main() {
     number: 2,
     title: 'The Control Citadel',
     regionName: 'Ironwatch Keep',
-    subtitle: 'Command program flow with if/else, switch statements, and Go’s single for l
+    subtitle: 'Command program flow with if/else, switch statements, and Go’s single for loop.',
+    accentColor: '#38BDF8',
+    exercises: [
+      {
+        id: 'go-2-1',
+        chapterId: 'control-citadel',
+        number: '2.1',
+        title: 'The Forked Path',
+        xp: 25,
+        lore: 'A rickety rope bridge spans the chasm. Only travelers with at least 50 stamina can cross safely.',
+        concept:

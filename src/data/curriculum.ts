@@ -231,3 +231,11 @@ func main() {
         xp: 25,
         lore: 'A rickety rope bridge spans the chasm. Only travelers with at least 50 stamina can cross safely.',
         concept:
+          'In Go, `if` conditions do not use parentheses `()`, but curly braces `{}` are always required. You can even declare a short variable inside the `if` header.',
+        codeExample: `if hp > 0 {
+    fmt.Println("Still standing!")
+} else {
+    fmt.Println("Need rest!")
+}`,
+        instructions: [
+          'Check 

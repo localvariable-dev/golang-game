@@ -268,4 +268,11 @@ func main() {
 }
 `,
         hint: 'Write `if stamina >= 50 { fmt.Println("Cross the bridge!") } else { fmt.Println("Rest at camp.") }`.',
-        vali
+        validate: (stdout, code) => {
+          const hasIfElse = /\bif\b/.test(code) && /\belse\b/.test(code);
+          const hasOut = stdout.trim() === 'Cross the bridge!';
+          return {
+            passed: hasIfElse && hasOut,
+            checks: [
+              { label: 'Uses if / else branching', ok: hasIfElse },
+          

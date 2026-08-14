@@ -238,4 +238,19 @@ func main() {
     fmt.Println("Need rest!")
 }`,
         instructions: [
-          'Check 
+          'Check if `stamina >= 50`.',
+          'If true, print `Cross the bridge!`. Otherwise, print `Rest at camp.`.',
+          'Keep `stamina := 65` so the hero crosses.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    stamina := 65
+
+    // Write your if / else statement below:
+    
+}
+`,
+        solutio

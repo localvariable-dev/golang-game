@@ -275,4 +275,15 @@ func main() {
             passed: hasIfElse && hasOut,
             checks: [
               { label: 'Uses if / else branching', ok: hasIfElse },
-          
+              { label: 'Outputs "Cross the bridge!"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-2-2',
+        chapterId: 'control-citadel',
+        number: '2.2',
+        title: 'The Guild Board',
+        xp: 30,
+        lore: 'At the Citadel’s Guild Board, each adventurer class receives 

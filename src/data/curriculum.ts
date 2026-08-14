@@ -253,4 +253,19 @@ func main() {
     
 }
 `,
-        solutio
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    stamina := 65
+
+    if stamina >= 50 {
+        fmt.Println("Cross the bridge!")
+    } else {
+        fmt.Println("Rest at camp.")
+    }
+}
+`,
+        hint: 'Write `if stamina >= 50 { fmt.Println("Cross the bridge!") } else { fmt.Println("Rest at camp.") }`.',
+        vali

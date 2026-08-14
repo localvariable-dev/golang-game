@@ -286,4 +286,13 @@ func main() {
         number: '2.2',
         title: 'The Guild Board',
         xp: 30,
-        lore: 'At the Citadel’s Guild Board, each adventurer class receives 
+        lore: 'At the Citadel’s Guild Board, each adventurer class receives a distinct weapon.',
+        concept:
+          'Go’s `switch` statement does NOT fall through by default—no `break` keyword is needed! Each `case` stops automatically when matched.',
+        codeExample: `switch role {
+case "knight":
+    fmt.Println("Iron Sword")
+default:
+    fmt.Println("Wooden Staff")
+}`,
+        instru

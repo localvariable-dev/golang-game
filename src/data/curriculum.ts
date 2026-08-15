@@ -334,4 +334,16 @@ func main() {
           return {
             passed: hasSwitch && hasOut,
             checks: [
-          
+              { label: 'Uses switch with default case', ok: hasSwitch },
+              { label: 'Outputs "Binary Hammer"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-2-3',
+        chapterId: 'control-citadel',
+        number: '2.3',
+        title: 'Training Loop',
+        xp: 30,
+        lo

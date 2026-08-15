@@ -295,4 +295,18 @@ case "knight":
 default:
     fmt.Println("Wooden Staff")
 }`,
-        instru
+        instructions: [
+          'Use a `switch` on `class := "gopher"`.',
+          'Add cases for `"gopher"` (`"Binary Hammer"`), `"mage"` (`"Arcane Staff"`), and `default` (`"Traveler Dagger"`).',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    class := "gopher"
+
+    // Switch on class below:
+    
+}
+`,

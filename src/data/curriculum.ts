@@ -346,4 +346,8 @@ func main() {
         number: '2.3',
         title: 'Training Loop',
         xp: 30,
-        lo
+        lore: 'Inside the courtyard, you must strike the training dummy 5 times in a row.',
+        concept:
+          'Go has only ONE looping keyword: `for`. It handles C-style loops (`for i := 1; i <= 5; i++`), while-style loops (`for x < 10`), and infinite loops (`for {}`).',
+        codeExample: `for i := 1; i <= 3; i++ {
+    f

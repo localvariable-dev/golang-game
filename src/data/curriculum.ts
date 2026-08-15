@@ -327,4 +327,11 @@ func main() {
     }
 }
 `,
-        hint: 'Use `switch class { case "gop
+        hint: 'Use `switch class { case "gopher": fmt.Println("Binary Hammer") ... }`.',
+        validate: (stdout, code) => {
+          const hasSwitch = /\bswitch\s+class\b/.test(code) && /\bdefault:/.test(code);
+          const hasOut = stdout.trim() === 'Binary Hammer';
+          return {
+            passed: hasSwitch && hasOut,
+            checks: [
+          

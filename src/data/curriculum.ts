@@ -350,4 +350,20 @@ func main() {
         concept:
           'Go has only ONE looping keyword: `for`. It handles C-style loops (`for i := 1; i <= 5; i++`), while-style loops (`for x < 10`), and infinite loops (`for {}`).',
         codeExample: `for i := 1; i <= 3; i++ {
-    f
+    fmt.Println("Step", i)
+}`,
+        instructions: [
+          'Write a `for` loop from `i := 1` to `i <= 5`.',
+          'Print `Strike 1` through `Strike 5` on separate lines.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    // Loop from 1 to 5:
+    
+}
+`,
+        solutionCode: `package main
+

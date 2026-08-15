@@ -310,3 +310,21 @@ func main() {
     
 }
 `,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    class := "gopher"
+
+    switch class {
+    case "gopher":
+        fmt.Println("Binary Hammer")
+    case "mage":
+        fmt.Println("Arcane Staff")
+    default:
+        fmt.Println("Traveler Dagger")
+    }
+}
+`,
+        hint: 'Use `switch class { case "gop

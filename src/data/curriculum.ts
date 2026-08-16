@@ -378,4 +378,13 @@ func main() {
         hint: 'Use `for i := 1; i <= 5; i++ { fmt.Println("Strike", i) }`.',
         validate: (stdout, code) => {
           const hasFor = /\bfor\s+i\s*:=/.test(code);
-          const expected = 'Strike 1\nStrike 2\nStri
+          const expected = 'Strike 1\nStrike 2\nStrike 3\nStrike 4\nStrike 5';
+          const matches = stdout.trim() === expected;
+          return {
+            passed: hasFor && matches,
+            checks: [
+              { label: 'Uses a for loop', ok: hasFor },
+              { label: 'Prints Strike 1 through Strike 5', ok: matches },
+            ],
+          };
+     

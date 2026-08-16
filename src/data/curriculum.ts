@@ -398,4 +398,10 @@ func main() {
         isBoss: true,
         lore: 'The FizzBuzz Dragon guards the Citadel vault! Chant the sequence from 1 to 15 to lull it to sleep.',
         concept:
-       
+          'Combine `for` loops with `if / else if / else` and the modulo operator `%` to check divisibility.',
+        codeExample: `if i%15 == 0 {
+    fmt.Println("FizzBuzz")
+}`,
+        instructions: [
+          'Loop `i` from `1` to `15` inclusive.',
+          'Print `"FizzBuzz"` if divisible by 3 and 5, `"Fizz"` if divisible 

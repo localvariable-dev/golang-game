@@ -387,4 +387,15 @@ func main() {
               { label: 'Prints Strike 1 through Strike 5', ok: matches },
             ],
           };
-     
+        },
+      },
+      {
+        id: 'go-2-4',
+        chapterId: 'control-citadel',
+        number: '2.4',
+        title: 'Boss: FizzBuzz Dragon',
+        xp: 50,
+        isBoss: true,
+        lore: 'The FizzBuzz Dragon guards the Citadel vault! Chant the sequence from 1 to 15 to lull it to sleep.',
+        concept:
+       

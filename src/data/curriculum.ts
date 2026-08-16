@@ -367,3 +367,15 @@ func main() {
 `,
         solutionCode: `package main
 
+import "fmt"
+
+func main() {
+    for i := 1; i <= 5; i++ {
+        fmt.Println("Strike", i)
+    }
+}
+`,
+        hint: 'Use `for i := 1; i <= 5; i++ { fmt.Println("Strike", i) }`.',
+        validate: (stdout, code) => {
+          const hasFor = /\bfor\s+i\s*:=/.test(code);
+          const expected = 'Strike 1\nStrike 2\nStri

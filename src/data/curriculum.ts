@@ -404,4 +404,23 @@ func main() {
 }`,
         instructions: [
           'Loop `i` from `1` to `15` inclusive.',
-          'Print `"FizzBuzz"` if divisible by 3 and 5, `"Fizz"` if divisible 
+          'Print `"FizzBuzz"` if divisible by 3 and 5, `"Fizz"` if divisible by 3, `"Buzz"` if divisible by 5, otherwise print `i`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    for i := 1; i <= 15; i++ {
+        // Defeat the FizzBuzz Dragon:
+        
+    }
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    for i := 1; i <= 15; i++ {
+     

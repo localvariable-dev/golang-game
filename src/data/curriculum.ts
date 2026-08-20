@@ -435,4 +435,13 @@ func main() {
     }
 }
 `,
-        hint: 'Check `i%15 == 0` first, then `i%3 == 0`, then `i%5 == 0`, else `fmt
+        hint: 'Check `i%15 == 0` first, then `i%3 == 0`, then `i%5 == 0`, else `fmt.Println(i)`.',
+        validate: (stdout) => {
+          const expected = [
+            '1', '2', 'Fizz', '4', 'Buzz',
+            'Fizz', '7', '8', 'Fizz', 'Buzz',
+            '11', 'Fizz', '13', '14', 'FizzBuzz',
+          ].join('\n');
+          const matches = stdout.trim() === expected;
+          return {
+           

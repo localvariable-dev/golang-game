@@ -444,4 +444,18 @@ func main() {
           ].join('\n');
           const matches = stdout.trim() === expected;
           return {
-           
+            passed: matches,
+            checks: [
+              { label: 'Prints 15 lines in exact FizzBuzz order', ok: matches },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'data-forge',
+    number: 3,
+    title: 'The Data Forge',
+    regionName: 'Emberpeak Smithy',
+    subtitle: 'Craft dynamic slices, 

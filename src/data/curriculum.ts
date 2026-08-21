@@ -458,4 +458,13 @@ func main() {
     number: 3,
     title: 'The Data Forge',
     regionName: 'Emberpeak Smithy',
-    subtitle: 'Craft dynamic slices, 
+    subtitle: 'Craft dynamic slices, iterate with range, index maps, and forge custom structs.',
+    accentColor: '#F59E0B',
+    exercises: [
+      {
+        id: 'go-3-1',
+        chapterId: 'data-forge',
+        number: '3.1',
+        title: 'Inventory Bag',
+        xp: 30,
+        lore: 'Your leather satchel needs to hold gear dynamically as you loot dunge

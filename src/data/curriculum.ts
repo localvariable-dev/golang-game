@@ -467,4 +467,10 @@ func main() {
         number: '3.1',
         title: 'Inventory Bag',
         xp: 30,
-        lore: 'Your leather satchel needs to hold gear dynamically as you loot dunge
+        lore: 'Your leather satchel needs to hold gear dynamically as you loot dungeons.',
+        concept:
+          'Unlike fixed-size arrays, a Go **slice** (`[]T`) can grow dynamically with the built-in `append(slice, item)` function.',
+        codeExample: `bag := []string{"Torch", "Rope"}
+bag = append(bag, "Compass")`,
+        instructions: [
+          'Start with `bag := []string{"Sword", "Potion"}

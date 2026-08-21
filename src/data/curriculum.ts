@@ -501,4 +501,11 @@ func main() {
         hint: 'Assign `bag = append(bag, "Shield")`, then `fmt.Println(bag, len(bag))`.',
         validate: (stdout, code) => {
           const usesAppend = /append\s*\(/.test(code);
-          const hasOut
+          const hasOut = stdout.includes('Sword') && stdout.includes('Shield') && stdout.includes('3');
+          return {
+            passed: usesAppend && hasOut,
+            checks: [
+              { label: 'Uses append()', ok: usesAppend },
+              { label: 'Prints updated slice with length 3', ok: hasOut },
+            ],
+          

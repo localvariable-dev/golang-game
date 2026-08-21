@@ -473,4 +473,23 @@ func main() {
         codeExample: `bag := []string{"Torch", "Rope"}
 bag = append(bag, "Compass")`,
         instructions: [
-          'Start with `bag := []string{"Sword", "Potion"}
+          'Start with `bag := []string{"Sword", "Potion"}`.',
+          'Use `append` to add `"Shield"` to `bag`.',
+          'Print `bag` and `len(bag)`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    bag := []string{"Sword", "Potion"}
+
+    // Append "Shield" and print bag + length
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+fu

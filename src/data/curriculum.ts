@@ -492,4 +492,13 @@ func main() {
 
 import "fmt"
 
-fu
+func main() {
+    bag := []string{"Sword", "Potion"}
+    bag = append(bag, "Shield")
+    fmt.Println(bag, len(bag))
+}
+`,
+        hint: 'Assign `bag = append(bag, "Shield")`, then `fmt.Println(bag, len(bag))`.',
+        validate: (stdout, code) => {
+          const usesAppend = /append\s*\(/.test(code);
+          const hasOut

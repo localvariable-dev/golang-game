@@ -519,4 +519,11 @@ func main() {
         xp: 30,
         lore: 'Count the total power of all enchanted gems in your chest.',
         concept:
-          'Use `for index, value := range slice` to iterate over slic
+          'Use `for index, value := range slice` to iterate over slices cleanly. If you do not need the index, replace it with the blank identifier `_`.',
+        codeExample: `for _, v := range nums {
+    total += v
+}`,
+        instructions: [
+          'Iterate over `gems := []int{10, 25, 15, 50}` using `range`.',
+          'Sum all values into `total` and print `Total power: 100`.',
+    

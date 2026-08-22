@@ -508,4 +508,15 @@ func main() {
               { label: 'Uses append()', ok: usesAppend },
               { label: 'Prints updated slice with length 3', ok: hasOut },
             ],
-          
+          };
+        },
+      },
+      {
+        id: 'go-3-2',
+        chapterId: 'data-forge',
+        number: '3.2',
+        title: 'Ranging the Armory',
+        xp: 30,
+        lore: 'Count the total power of all enchanted gems in your chest.',
+        concept:
+          'Use `for index, value := range slice` to iterate over slic

@@ -526,4 +526,27 @@ func main() {
         instructions: [
           'Iterate over `gems := []int{10, 25, 15, 50}` using `range`.',
           'Sum all values into `total` and print `Total power: 100`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    gems := []int{10, 25, 15, 50}
+    total := 0
+
+    // Sum gems using range
     
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    gems := []int{10, 25, 15, 50}
+    total := 0
+
+    for _, g := range gems {
+        total += g
+ 

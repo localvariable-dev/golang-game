@@ -549,4 +549,12 @@ func main() {
 
     for _, g := range gems {
         total += g
- 
+    }
+    fmt.Printf("Total power: %d\n", total)
+}
+`,
+        hint: 'Write `for _, g := range gems { total += g }`, then print `Total power: 100`.',
+        validate: (stdout, code) => {
+          const usesRange = /\brange\s+gems\b/.test(code);
+          const hasOut = stdout.trim() === 'Total power: 100';
+          return

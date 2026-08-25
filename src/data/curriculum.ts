@@ -612,3 +612,16 @@ func main() {
           const hasOut = stdout.trim() === '3 2';
           return {
             passed: hasMap && hasOut,
+            checks: [
+              { label: 'Declares map[string]int', ok: hasMap },
+              { label: 'Outputs "3 2"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-3-4',
+        chapterId: 'data-forge',
+        number: '3.4',
+        title: 'Boss: Hero Blueprint',
+        xp

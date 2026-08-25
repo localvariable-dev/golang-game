@@ -557,4 +557,16 @@ func main() {
         validate: (stdout, code) => {
           const usesRange = /\brange\s+gems\b/.test(code);
           const hasOut = stdout.trim() === 'Total power: 100';
-          return
+          return {
+            passed: usesRange && hasOut,
+            checks: [
+              { label: 'Uses for ... range gems', ok: usesRange },
+              { label: 'Outputs "Total power: 100"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-3-3',
+        chapterId: 'data-forge',
+        numbe

@@ -569,4 +569,10 @@ func main() {
       {
         id: 'go-3-3',
         chapterId: 'data-forge',
-        numbe
+        number: '3.3',
+        title: 'Potion Ledger',
+        xp: 35,
+        lore: 'The Emberpeak quartermaster tracks stock using key-value ledgers.',
+        concept:
+          'A `map[KeyType]ValueType` stores unordered key-value pairs. You can initialize one with a map literal `map[string]int{"Healing": 4}`.',
+        codeExample

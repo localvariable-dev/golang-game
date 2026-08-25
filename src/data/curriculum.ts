@@ -575,4 +575,13 @@ func main() {
         lore: 'The Emberpeak quartermaster tracks stock using key-value ledgers.',
         concept:
           'A `map[KeyType]ValueType` stores unordered key-value pairs. You can initialize one with a map literal `map[string]int{"Healing": 4}`.',
-        codeExample
+        codeExample: `stock := map[string]int{
+    "Arrows": 20,
+}
+stock["Bombs"] = 3`,
+        instructions: [
+          'Create `potions := map[string]int{"Healing": 3, "Mana": 5}`.',
+          'Add `"Stamina": 2` to the map.',
+          'Print `potions["Healing"]` and `potions["Stamina"]`.',
+        ],
+        starterCode: `package main

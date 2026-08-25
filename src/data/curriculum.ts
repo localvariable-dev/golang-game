@@ -624,4 +624,13 @@ func main() {
         chapterId: 'data-forge',
         number: '3.4',
         title: 'Boss: Hero Blueprint',
-        xp
+        xp: 50,
+        isBoss: true,
+        lore: 'Forge a custom data blueprint for every adventurer in Gopheria!',
+        concept:
+          'Go does not have classes; instead it uses `struct` types to group fields together cleanly.',
+        codeExample: `type Item struct {
+    Name  string
+    Value int
+}
+sword := Item{Name:

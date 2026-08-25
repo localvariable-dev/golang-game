@@ -606,4 +606,9 @@ func main() {
     fmt.Println(potions["Healing"], potions["Stamina"])
 }
 `,
-     
+        hint: 'Initialize `potions := map[string]int{"Healing": 3, "Mana": 5}`, set `potions["Stamina"] = 2`, and print `3 2`.',
+        validate: (stdout, code) => {
+          const hasMap = /map\[string\]int/.test(code);
+          const hasOut = stdout.trim() === '3 2';
+          return {
+            passed: hasMap && hasOut,

@@ -585,3 +585,25 @@ stock["Bombs"] = 3`,
           'Print `potions["Healing"]` and `potions["Stamina"]`.',
         ],
         starterCode: `package main
+
+import "fmt"
+
+func main() {
+    // Create the potions map and add Stamina
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    potions := map[string]int{
+        "Healing": 3,
+        "Mana":    5,
+    }
+    potions["Stamina"] = 2
+    fmt.Println(potions["Healing"], potions["Stamina"])
+}
+`,
+     

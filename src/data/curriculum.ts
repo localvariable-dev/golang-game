@@ -646,3 +646,22 @@ import "fmt"
 // Define Hero struct here
 
 func main() {
+    // Instantiate Hero and print stats
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type Hero struct {
+    Name string
+    HP   int
+}
+
+func main() {
+    h := Hero{Name: "Gopher", HP: 120}
+    fmt.Printf("%s has %d HP\n", h.Name, h.HP)
+}
+`,
+        hint: 'Define `type Hero struct { Name string; HP int }`, 

@@ -633,4 +633,16 @@ func main() {
     Name  string
     Value int
 }
-sword := Item{Name:
+sword := Item{Name: "Excalibur", Value: 500}`,
+        instructions: [
+          'Define `type Hero struct` with `Name string` and `HP int`.',
+          'Create `h := Hero{Name: "Gopher", HP: 120}`.',
+          'Print `Gopher has 120 HP`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+// Define Hero struct here
+
+func main() {

@@ -664,4 +664,11 @@ func main() {
     fmt.Printf("%s has %d HP\n", h.Name, h.HP)
 }
 `,
-        hint: 'Define `type Hero struct { Name string; HP int }`, 
+        hint: 'Define `type Hero struct { Name string; HP int }`, create `h := Hero{Name: "Gopher", HP: 120}`, and use `fmt.Printf`.',
+        validate: (stdout, code) => {
+          const hasStruct = /type\s+Hero\s+struct/.test(code);
+          const hasOut = stdout.trim() === 'Gopher has 120 HP';
+          return {
+            passed: hasStruct && hasOut,
+            checks: [
+        

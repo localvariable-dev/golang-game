@@ -671,4 +671,17 @@ func main() {
           return {
             passed: hasStruct && hasOut,
             checks: [
-        
+              { label: 'Defines Hero struct', ok: hasStruct },
+              { label: 'Outputs "Gopher has 120 HP"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'function-sanctum',
+    number: 4,
+    title: 'The Function Sanctum',
+    regionName: 'Astral Tower',
+    subtitle: 'Wield multi

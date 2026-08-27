@@ -693,4 +693,11 @@ func main() {
         number: '4.1',
         title: 'Dual Runes',
         xp: 35,
-        lore: 'In Go, functions can return more than one value—most famously 
+        lore: 'In Go, functions can return more than one value—most famously a result alongside an error or remainder.',
+        concept:
+          'List multiple return types in parentheses after the parameter list: `func divide(a, b int) (int, int)`.',
+        codeExample: `func swap(a, b string) (string, string) {
+    return b, a
+}`,
+        instructions: [
+          'Write `func divide(a, b int

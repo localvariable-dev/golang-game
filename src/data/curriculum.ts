@@ -714,4 +714,19 @@ func main() {
     
 }
 `,
-        solutionCode: `packa
+        solutionCode: `package main
+
+import "fmt"
+
+func divide(a, b int) (int, int) {
+    return a / b, a % b
+}
+
+func main() {
+    q, r := divide(17, 5)
+    fmt.Println(q, r)
+}
+`,
+        hint: 'Define `func divide(a, b int) (int, int) { return a / b, a % b }`.',
+        validate: (stdout, code) => {
+          const hasFunc = /func\s+divide\s*\(/.te

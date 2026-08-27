@@ -700,4 +700,18 @@ func main() {
     return b, a
 }`,
         instructions: [
-          'Write `func divide(a, b int
+          'Write `func divide(a, b int) (int, int)` returning `a / b, a % b`.',
+          'Call `q, r := divide(17, 5)` in `main()` and print `q, r`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+// Write divide(a, b int) (int, int)
+
+func main() {
+    // Call divide(17, 5) and print quotient and remainder
+    
+}
+`,
+        solutionCode: `packa

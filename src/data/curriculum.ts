@@ -684,4 +684,13 @@ func main() {
     number: 4,
     title: 'The Function Sanctum',
     regionName: 'Astral Tower',
-    subtitle: 'Wield multi
+    subtitle: 'Wield multiple return values, variadic parameters, pointers, and methods.',
+    accentColor: '#A78BFA',
+    exercises: [
+      {
+        id: 'go-4-1',
+        chapterId: 'function-sanctum',
+        number: '4.1',
+        title: 'Dual Runes',
+        xp: 35,
+        lore: 'In Go, functions can return more than one value—most famously 

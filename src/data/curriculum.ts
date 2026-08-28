@@ -748,4 +748,14 @@ func main() {
         xp: 35,
         lore: 'Summon a spell that accepts any number of damage runes at once.',
         concept:
-          'Prefix the final parameter type with `...` to make a **variadic function**. In
+          'Prefix the final parameter type with `...` to make a **variadic function**. Inside the function, it behaves like a slice `[]int`.',
+        codeExample: `func sum(nums ...int) int {
+    total := 0
+    for _, n := range nums {
+        total += n
+    }
+    return total
+}`,
+        instructions: [
+          'Write `func sumAll(nums ...int) int`.',
+          'Call `sumAll(4, 8, 15, 16)` in `main()` and 

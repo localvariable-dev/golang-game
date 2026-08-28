@@ -729,4 +729,15 @@ func main() {
 `,
         hint: 'Define `func divide(a, b int) (int, int) { return a / b, a % b }`.',
         validate: (stdout, code) => {
-          const hasFunc = /func\s+divide\s*\(/.te
+          const hasFunc = /func\s+divide\s*\(/.test(code);
+          const hasOut = stdout.trim() === '3 2';
+          return {
+            passed: hasFunc && hasOut,
+            checks: [
+              { label: 'Defines divide() with 2 return values', ok: hasFunc },
+              { label: 'Outputs "3 2"', ok: hasOut },
+            ],
+          };
+        },
+      },
+   

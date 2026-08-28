@@ -740,4 +740,12 @@ func main() {
           };
         },
       },
-   
+      {
+        id: 'go-4-2',
+        chapterId: 'function-sanctum',
+        number: '4.2',
+        title: 'Variadic Echo',
+        xp: 35,
+        lore: 'Summon a spell that accepts any number of damage runes at once.',
+        concept:
+          'Prefix the final parameter type with `...` to make a **variadic function**. In

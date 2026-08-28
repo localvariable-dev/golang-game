@@ -758,4 +758,23 @@ func main() {
 }`,
         instructions: [
           'Write `func sumAll(nums ...int) int`.',
-          'Call `sumAll(4, 8, 15, 16)` in `main()` and 
+          'Call `sumAll(4, 8, 15, 16)` in `main()` and print the result (`43`).',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+// Write sumAll(nums ...int) int
+
+func main() {
+    fmt.Println(sumAll(4, 8, 15, 16))
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func sumAll(nums ...int) int {
+    total := 0
+    for _, n := range nums {
+        total += n

@@ -778,3 +778,17 @@ func sumAll(nums ...int) int {
     total := 0
     for _, n := range nums {
         total += n
+    }
+    return total
+}
+
+func main() {
+    fmt.Println(sumAll(4, 8, 15, 16))
+}
+`,
+        hint: 'Loop over `nums` with `range` and return `total`.',
+        validate: (stdout, code) => {
+          const hasVariadic = /\.\.\.int/.test(code);
+          const hasOut = stdout.trim() === '43';
+          return {
+            p

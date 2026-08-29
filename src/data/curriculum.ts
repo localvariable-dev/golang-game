@@ -803,4 +803,8 @@ func main() {
         id: 'go-4-3',
         chapterId: 'function-sanctum',
         number: '4.3',
-   
+        title: 'The Memory Crystal',
+        xp: 40,
+        lore: 'Go passes arguments by value (copies). To heal a hero’s real HP, you need a pointer to their memory address!',
+        concept:
+          'Use `&x` to get a pointer to `x` (`*int`), and `*p` inside the function to dereference and modify the original value.',

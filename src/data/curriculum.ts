@@ -791,4 +791,16 @@ func main() {
           const hasVariadic = /\.\.\.int/.test(code);
           const hasOut = stdout.trim() === '43';
           return {
-            p
+            passed: hasVariadic && hasOut,
+            checks: [
+              { label: 'Uses variadic ...int parameter', ok: hasVariadic },
+              { label: 'Outputs "43"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-4-3',
+        chapterId: 'function-sanctum',
+        number: '4.3',
+   

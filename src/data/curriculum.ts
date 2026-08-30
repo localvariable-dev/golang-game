@@ -841,4 +841,11 @@ func main() {
     fmt.Println(hp)
 }
 `,
-        hint: 'Inside `heal`, write `*hp += amount`. In
+        hint: 'Inside `heal`, write `*hp += amount`. In `main()`, pass `&hp`.',
+        validate: (stdout, code) => {
+          const usesPointer = /\*int/.test(code) && /&hp/.test(code);
+          const hasOut = stdout.trim() === '85';
+          return {
+            passed: usesPointer && hasOut,
+            checks: [
+              { label: 'Uses *int pointer and &hp address'

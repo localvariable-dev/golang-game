@@ -819,4 +819,26 @@ func main() {
 
 import "fmt"
 
-// Write heal(hp *
+// Write heal(hp *int, amount int)
+
+func main() {
+    hp := 60
+    // Call heal(&hp, 25) and print hp
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func heal(hp *int, amount int) {
+    *hp += amount
+}
+
+func main() {
+    hp := 60
+    heal(&hp, 25)
+    fmt.Println(hp)
+}
+`,
+        hint: 'Inside `heal`, write `*hp += amount`. In

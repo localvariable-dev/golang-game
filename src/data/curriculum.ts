@@ -861,4 +861,11 @@ func main() {
         title: 'Boss: Guild Methods',
         xp: 50,
         isBoss: true,
-        lore: 'Bind behavior direc
+        lore: 'Bind behavior directly to your Hero struct with a pointer receiver method.',
+        concept:
+          'A **method** is a function with a special receiver argument between `func` and the method name: `func (g *Gopher) LevelUp()`.',
+        codeExample: `func (p *Player) GainXP(n int) {
+    p.XP += n
+}`,
+        instructions: [
+          'A

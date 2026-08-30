@@ -808,3 +808,15 @@ func main() {
         lore: 'Go passes arguments by value (copies). To heal a hero’s real HP, you need a pointer to their memory address!',
         concept:
           'Use `&x` to get a pointer to `x` (`*int`), and `*p` inside the function to dereference and modify the original value.',
+        codeExample: `func boost(score *int) {
+    *score += 10
+}`,
+        instructions: [
+          'Write `func heal(hp *int, amount int)` that adds `amount` to `*hp`.',
+          'Call `heal(&hp, 25)` on `hp := 60` and print `hp` (`85`).',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+// Write heal(hp *

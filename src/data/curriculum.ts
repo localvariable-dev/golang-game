@@ -848,4 +848,17 @@ func main() {
           return {
             passed: usesPointer && hasOut,
             checks: [
-              { label: 'Uses *int pointer and &hp address'
+              { label: 'Uses *int pointer and &hp address', ok: usesPointer },
+              { label: 'Outputs "85"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-4-4',
+        chapterId: 'function-sanctum',
+        number: '4.4',
+        title: 'Boss: Guild Methods',
+        xp: 50,
+        isBoss: true,
+        lore: 'Bind behavior direc

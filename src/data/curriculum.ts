@@ -910,3 +910,10 @@ func main() {
         hint: 'Write `func (g *Gopher) LevelUp() { g.Level++ }`.',
         validate: (stdout, code) => {
           const hasReceiver = /func\s*\(\s*\w+\s*\*Gopher\s*\)\s*LevelUp/.test(code);
+          const hasOut = stdout.trim() === 'Pixel is now level 2';
+          return {
+            passed: hasReceiver && hasOut,
+            checks: [
+              { label: 'Defines *Gopher pointer receiver method', ok: hasReceiver },
+              { label: 'Outputs "Pixel is now level 2"', ok: hasOut },
+            ],

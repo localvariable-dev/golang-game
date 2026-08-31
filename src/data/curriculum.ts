@@ -868,4 +868,15 @@ func main() {
     p.XP += n
 }`,
         instructions: [
-          'A
+          'Add a pointer receiver method `func (g *Gopher) LevelUp()` that increments `g.Level` by `1`.',
+          'Create `g := Gopher{Name: "Pixel", Level: 1}`, call `g.LevelUp()`, and print `Pixel is now level 2`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+type Gopher struct {
+    Name  string
+    Level int
+}
+

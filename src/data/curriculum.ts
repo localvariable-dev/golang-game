@@ -917,3 +917,18 @@ func main() {
               { label: 'Defines *Gopher pointer receiver method', ok: hasReceiver },
               { label: 'Outputs "Pixel is now level 2"', ok: hasOut },
             ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'concurrency-spire',
+    number: 5,
+    title: 'The Concurrency Spire',
+    regionName: 'Cloudspire Peak',
+    subtitle: 'Unleash Go’s superpower: lightweight goroutines, channels, and select.',
+    accentColor: '#00ADD8',
+    exercises: [
+      {
+        id: 'go-5-1

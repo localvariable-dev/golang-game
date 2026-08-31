@@ -880,3 +880,23 @@ type Gopher struct {
     Level int
 }
 
+// Add LevelUp() pointer receiver method
+
+func main() {
+    g := Gopher{Name: "Pixel", Level: 1}
+    g.LevelUp()
+    fmt.Printf("%s is now level %d\n", g.Name, g.Level)
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type Gopher struct {
+    Name  string
+    Level int
+}
+
+func (g *Gopher) LevelUp() {
+    g.Level++
+}

@@ -900,3 +900,13 @@ type Gopher struct {
 func (g *Gopher) LevelUp() {
     g.Level++
 }
+
+func main() {
+    g := Gopher{Name: "Pixel", Level: 1}
+    g.LevelUp()
+    fmt.Printf("%s is now level %d\n", g.Name, g.Level)
+}
+`,
+        hint: 'Write `func (g *Gopher) LevelUp() { g.Level++ }`.',
+        validate: (stdout, code) => {
+          const hasReceiver = /func\s*\(\s*\w+\s*\*Gopher\s*\)\s*LevelUp/.test(code);

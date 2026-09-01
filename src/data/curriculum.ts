@@ -938,4 +938,14 @@ func main() {
         xp: 40,
         lore: 'At the peak of Cloudspire, you learn to split your spirit into lightweight goroutines.',
         concept:
-          'Prefix any function call with `go` to run it concurrently in a goroutine. Use 
+          'Prefix any function call with `go` to run it concurrently in a goroutine. Use `sync.WaitGroup` so `main()` waits for goroutines to finish before exiting.',
+        codeExample: `var wg sync.WaitGroup
+wg.Add(1)
+go func() {
+    defer wg.Done()
+    fmt.Println("Running!")
+}()
+wg.Wait()`,
+        instructions: [
+          'Use `var wg sync.WaitGroup` and `wg.Add(1)`.',
+          'Launch a goroutine (`go

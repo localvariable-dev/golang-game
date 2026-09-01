@@ -948,4 +948,24 @@ go func() {
 wg.Wait()`,
         instructions: [
           'Use `var wg sync.WaitGroup` and `wg.Add(1)`.',
-          'Launch a goroutine (`go
+          'Launch a goroutine (`go func() { ... }()`) that calls `defer wg.Done()` and prints `Clone ready!`.',
+          'Call `wg.Wait()` in `main()`.',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+func main() {
+    var wg sync.WaitGroup
+    wg.Add(1)
+
+    // Launch your goroutine below:
+    
+
+    wg.Wait()
+}
+`,
+      

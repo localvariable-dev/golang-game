@@ -988,4 +988,11 @@ func main() {
 }
 `,
         hint: 'Write `go func() { defer wg.Done(); fmt.Println("Clone ready!") }()`.',
-        valida
+        validate: (stdout, code) => {
+          const hasGoroutine = /\bgo\s+func\s*\(/.test(code);
+          const hasOut = stdout.trim() === 'Clone ready!';
+          return {
+            passed: hasGoroutine && hasOut,
+            checks: [
+              { label: 'Launches a goroutine with go func()', ok: hasGoroutine },
+            

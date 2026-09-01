@@ -931,4 +931,11 @@ func main() {
     accentColor: '#00ADD8',
     exercises: [
       {
-        id: 'go-5-1
+        id: 'go-5-1',
+        chapterId: 'concurrency-spire',
+        number: '5.1',
+        title: 'Shadow Clones',
+        xp: 40,
+        lore: 'At the peak of Cloudspire, you learn to split your spirit into lightweight goroutines.',
+        concept:
+          'Prefix any function call with `go` to run it concurrently in a goroutine. Use 

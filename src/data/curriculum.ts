@@ -968,4 +968,24 @@ func main() {
     wg.Wait()
 }
 `,
-      
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+func main() {
+    var wg sync.WaitGroup
+    wg.Add(1)
+
+    go func() {
+        defer wg.Done()
+        fmt.Println("Clone ready!")
+    }()
+
+    wg.Wait()
+}
+`,
+        hint: 'Write `go func() { defer wg.Done(); fmt.Println("Clone ready!") }()`.',
+        valida

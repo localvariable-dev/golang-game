@@ -995,4 +995,15 @@ func main() {
             passed: hasGoroutine && hasOut,
             checks: [
               { label: 'Launches a goroutine with go func()', ok: hasGoroutine },
-            
+              { label: 'Outputs "Clone ready!"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-5-2',
+        chapterId: 'concurrency-spire',
+        number: '5.2',
+        title: 'Crystal Conduit',
+        xp: 40,
+        lore: 'Goroutines communicate safely without shared memory bugs by passing

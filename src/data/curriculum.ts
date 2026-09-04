@@ -1045,4 +1045,10 @@ func main() {
 `,
         hint: 'Launch `go func() { ch <- "Signal Received" }()`, then `fmt.Println(<-ch)`.',
         validate: (stdout, code) => {
-          con
+          const hasChan = /make\s*\(\s*chan\s+string\s*\)/.test(code) && /<-/.test(code);
+          const hasOut = stdout.trim() === 'Signal Received';
+          return {
+            passed: hasChan && hasOut,
+            checks: [
+              { label: 'Uses chan string with <- operator', ok: hasChan },
+              { label: 'Output

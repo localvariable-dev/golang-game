@@ -1028,4 +1028,21 @@ func main() {
     
 }
 `,
-        solut
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan string)
+
+    go func() {
+        ch <- "Signal Received"
+    }()
+
+    msg := <-ch
+    fmt.Println(msg)
+}
+`,
+        hint: 'Launch `go func() { ch <- "Signal Received" }()`, then `fmt.Println(<-ch)`.',
+        validate: (stdout, code) => {
+          con

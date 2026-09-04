@@ -1072,4 +1072,16 @@ close(jobs)
 for j := range jobs {
     fmt.Println(j)
 }`,
-  
+        instructions: [
+          'Create `ch := make(chan int, 3)`.',
+          'Send `10`, `20`, `30` into `ch`, then `close(ch)`.',
+          'Use `for v := range ch` to print each number.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan int, 3)
+
+    // Send 10, 20, 30, clos

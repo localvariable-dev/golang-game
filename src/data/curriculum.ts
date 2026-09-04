@@ -1084,4 +1084,24 @@ import "fmt"
 func main() {
     ch := make(chan int, 3)
 
-    // Send 10, 20, 30, clos
+    // Send 10, 20, 30, close(ch), and range over ch
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan int, 3)
+    ch <- 10
+    ch <- 20
+    ch <- 30
+    close(ch)
+
+    for v := range ch {
+        fmt.Println(v)
+    }
+}
+`,
+        hint: 'Send `ch <- 10`, `ch <- 20`, `ch <- 30`, call `close(ch)`, then `for 

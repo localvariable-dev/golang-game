@@ -1006,4 +1006,11 @@ func main() {
         number: '5.2',
         title: 'Crystal Conduit',
         xp: 40,
-        lore: 'Goroutines communicate safely without shared memory bugs by passing
+        lore: 'Goroutines communicate safely without shared memory bugs by passing messages through channels.',
+        concept:
+          'Create a channel with `ch := make(chan string)`. Send with `ch <- value` and receive with `msg := <-ch`.',
+        codeExample: `ch := make(chan string)
+go func() { ch <- "ping" }()
+fmt.Println(<-ch)`,
+        instructions: [
+          'Create `ch := make(chan stri

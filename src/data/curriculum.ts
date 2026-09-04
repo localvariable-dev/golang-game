@@ -1013,4 +1013,19 @@ func main() {
 go func() { ch <- "ping" }()
 fmt.Println(<-ch)`,
         instructions: [
-          'Create `ch := make(chan stri
+          'Create `ch := make(chan string)`.',
+          'In a goroutine, send `"Signal Received"` into `ch`.',
+          'Receive from `ch` in `main()` and print it.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan string)
+
+    // Send "Signal Received" in a goroutine, then receive & print
+    
+}
+`,
+        solut

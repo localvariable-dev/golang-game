@@ -1051,4 +1051,15 @@ func main() {
             passed: hasChan && hasOut,
             checks: [
               { label: 'Uses chan string with <- operator', ok: hasChan },
-              { label: 'Output
+              { label: 'Outputs "Signal Received"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-5-3',
+        chapterId: 'concurrency-spire',
+        number: '5.3',
+        title: 'Buffered Pipeline',
+        xp: 45,
+        lore: 'Queue multiple energy packets into a buffered channel, seal it, and drain every

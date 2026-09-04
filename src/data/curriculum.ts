@@ -1062,4 +1062,14 @@ func main() {
         number: '5.3',
         title: 'Buffered Pipeline',
         xp: 45,
-        lore: 'Queue multiple energy packets into a buffered channel, seal it, and drain every
+        lore: 'Queue multiple energy packets into a buffered channel, seal it, and drain every packet.',
+        concept:
+          'A buffered channel `make(chan int, 3)` holds up to 3 values without blocking. Call `close(ch)` when done sending so `for v := range ch` knows when to stop.',
+        codeExample: `jobs := make(chan int, 2)
+jobs <- 1
+jobs <- 2
+close(jobs)
+for j := range jobs {
+    fmt.Println(j)
+}`,
+  

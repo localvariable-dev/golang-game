@@ -1104,4 +1104,11 @@ func main() {
     }
 }
 `,
-        hint: 'Send `ch <- 10`, `ch <- 20`, `ch <- 30`, call `close(ch)`, then `for 
+        hint: 'Send `ch <- 10`, `ch <- 20`, `ch <- 30`, call `close(ch)`, then `for v := range ch { fmt.Println(v) }`.',
+        validate: (stdout, code) => {
+          const hasClose = /close\s*\(\s*ch\s*\)/.test(code);
+          const hasOut = stdout.trim() === '10\n20\n30';
+          return {
+            passed: hasClose && hasOut,
+            checks: [
+              { label: 'Closes the buffered chan

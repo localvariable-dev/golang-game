@@ -1131,4 +1131,19 @@ func main() {
 case a := <-ch1:
     fmt.Println(a)
 case b := <-ch2:
-    fmt.P
+    fmt.Println(b)
+}`,
+        instructions: [
+          'Use `select` to listen on both `fast` and `slow` channels.',
+          'Print whichever message arrives first (`"Fast portal won!"`).',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func main() {
+    fast := make(chan string)
+    slow := ma

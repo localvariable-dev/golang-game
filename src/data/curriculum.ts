@@ -1111,4 +1111,17 @@ func main() {
           return {
             passed: hasClose && hasOut,
             checks: [
-              { label: 'Closes the buffered chan
+              { label: 'Closes the buffered channel', ok: hasClose },
+              { label: 'Prints 10, 20, 30', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-5-4',
+        chapterId: 'concurrency-spire',
+        number: '5.4',
+        title: 'Final Boss: The Select Oracle',
+        xp: 75,
+        isBoss: true,
+        lore: 'Tw

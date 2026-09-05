@@ -1124,4 +1124,11 @@ func main() {
         title: 'Final Boss: The Select Oracle',
         xp: 75,
         isBoss: true,
-        lore: 'Tw
+        lore: 'Two portals open at once! Use Go’s `select` statement to capture the first message that arrives.',
+        concept:
+          '`select` lets a goroutine wait on multiple channel operations, executing whichever case is ready first.',
+        codeExample: `select {
+case a := <-ch1:
+    fmt.Println(a)
+case b := <-ch2:
+    fmt.P

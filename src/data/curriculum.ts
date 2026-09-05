@@ -1146,4 +1146,20 @@ import (
 
 func main() {
     fast := make(chan string)
-    slow := ma
+    slow := make(chan string)
+
+    go func() {
+        time.Sleep(10 * time.Millisecond)
+        fast <- "Fast portal won!"
+    }()
+
+    go func() {
+        time.Sleep(80 * time.Millisecond)
+        slow <- "Slow portal won!"
+    }()
+
+    // Use select to receive from whichever channel is ready first:
+    
+}
+`,
+        solutionCode: `pa

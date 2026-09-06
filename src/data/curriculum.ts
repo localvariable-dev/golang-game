@@ -1162,4 +1162,24 @@ func main() {
     
 }
 `,
-        solutionCode: `pa
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func main() {
+    fast := make(chan string)
+    slow := make(chan string)
+
+    go func() {
+        time.Sleep(10 * time.Millisecond)
+        fast <- "Fast portal won!"
+    }()
+
+    go func() {
+        time.Sleep(80 * time.Millisecond)
+        slow <- "Slow portal won!"
+    }()
+

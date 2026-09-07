@@ -1183,3 +1183,14 @@ func main() {
         slow <- "Slow portal won!"
     }()
 
+    select {
+    case msg := <-fast:
+        fmt.Println(msg)
+    case msg := <-slow:
+        fmt.Println(msg)
+    }
+}
+`,
+        hint: 'Write `select { case msg := <-fast: fmt.Println(msg); case msg := <-slow: fmt.Println(msg) }`.',
+        validate: (stdout, code) => {
+          const hasSelect = /\bselect\s*\{/.test(cod

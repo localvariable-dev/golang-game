@@ -1216,3 +1216,10 @@ func main() {
     exercises: [
       {
         id: 'go-6-1',
+        chapterId: 'effective-idioms',
+        number: '6.1',
+        title: 'Naming & Getters',
+        xp: 35,
+        lore: 'In the Scriptorium, scribes follow Effective Go naming rules: MixedCaps, exported capitals, and clean getters without "Get".',
+        concept:
+          'Effective Go recommends `MixedCaps` inste

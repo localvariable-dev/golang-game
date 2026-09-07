@@ -1193,4 +1193,14 @@ func main() {
 `,
         hint: 'Write `select { case msg := <-fast: fmt.Println(msg); case msg := <-slow: fmt.Println(msg) }`.',
         validate: (stdout, code) => {
-          const hasSelect = /\bselect\s*\{/.test(cod
+          const hasSelect = /\bselect\s*\{/.test(code);
+          const hasOut = stdout.trim() === 'Fast portal won!';
+          return {
+            passed: hasSelect && hasOut,
+            checks: [
+              { label: 'Uses select statement', ok: hasSelect },
+              { label: 'Captures "Fast portal won!"', ok: hasOut },
+            ],
+          };
+        },
+  

@@ -1222,4 +1222,11 @@ func main() {
         xp: 35,
         lore: 'In the Scriptorium, scribes follow Effective Go naming rules: MixedCaps, exported capitals, and clean getters without "Get".',
         concept:
-          'Effective Go recommends `MixedCaps` inste
+          'Effective Go recommends `MixedCaps` instead of underscores, and naming getters `Owner()` rather than `GetOwner()`. Exported identifiers begin with an uppercase letter.',
+        codeExample: `func (b *Banner) Owner() string {
+    return b.owner
+}
+func (b *Banner) SetOwner(name string) {
+    b.owner = name
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#gette

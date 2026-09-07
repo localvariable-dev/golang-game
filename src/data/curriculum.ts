@@ -1203,4 +1203,16 @@ func main() {
             ],
           };
         },
-  
+      },
+    ],
+  },
+  {
+    id: 'effective-idioms',
+    number: 6,
+    title: 'Effective Go: Idioms',
+    regionName: 'The Gofmt Scriptorium',
+    subtitle: 'Write idiomatic Go: MixedCaps naming, defer LIFO stacks, new vs make, and panic recovery.',
+    accentColor: '#F472B6',
+    exercises: [
+      {
+        id: 'go-6-1',

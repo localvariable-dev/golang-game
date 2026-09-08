@@ -1239,4 +1239,24 @@ func (b *Banner) SetOwner(name string) {
 
 import "fmt"
 
-type GuildPas
+type GuildPass struct {
+    owner string
+}
+
+// Add Owner() string and SetOwner(name string) methods
+
+func main() {
+    pass := GuildPass{owner: "Guest"}
+    pass.SetOwner("Gopher")
+    fmt.Println(pass.Owner())
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type GuildPass struct {
+    owner string
+}
+
+func (g *GuildPass) Owner(

@@ -1229,4 +1229,14 @@ func main() {
 func (b *Banner) SetOwner(name string) {
     b.owner = name
 }`,
-        docUrl: 'https://go.dev/doc/effective_go#gette
+        docUrl: 'https://go.dev/doc/effective_go#getters',
+        docLabel: 'Effective Go: Getters',
+        instructions: [
+          'Add `Owner() string` and `SetOwner(name string)` methods to `GuildPass` (do not use `GetOwner`).',
+          'Set the owner to `"Gopher"` and print `pass.Owner()`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+type GuildPas

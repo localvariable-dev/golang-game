@@ -1259,4 +1259,18 @@ type GuildPass struct {
     owner string
 }
 
-func (g *GuildPass) Owner(
+func (g *GuildPass) Owner() string {
+    return g.owner
+}
+
+func (g *GuildPass) SetOwner(name string) {
+    g.owner = name
+}
+
+func main() {
+    pass := GuildPass{owner: "Guest"}
+    pass.SetOwner("Gopher")
+    fmt.Println(pass.Owner())
+}
+`,
+        hint: 'Define `func (g *GuildPass) Owner() string` and `func (g *GuildPass) SetOwner(name string)`.',

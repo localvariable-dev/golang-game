@@ -1291,3 +1291,10 @@ func main() {
       },
       {
         id: 'go-6-2',
+        chapterId: 'effective-idioms',
+        number: '6.2',
+        title: 'The Defer Stack',
+        xp: 40,
+        lore: 'Torches must be extinguished in reverse order as you exit the archive.',
+        concept:
+          '`defer` schedules a call to run right before the surrounding function returns. Multiple deferred

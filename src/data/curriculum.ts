@@ -1281,3 +1281,13 @@ func main() {
           const noGetPrefix = !/GetOwner/.test(code);
           const hasOut = stdout.trim() === 'Gopher';
           return {
+            passed: hasMethods && noGetPrefix && hasOut,
+            checks: [
+              { label: 'Defines Owner() and SetOwner() without Get prefix', ok: hasMethods && noGetPrefix },
+              { label: 'Outputs "Gopher"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-6-2',

@@ -1274,3 +1274,10 @@ func main() {
 }
 `,
         hint: 'Define `func (g *GuildPass) Owner() string` and `func (g *GuildPass) SetOwner(name string)`.',
+        validate: (stdout, code) => {
+          const hasMethods =
+            /func\s*\([^)]+\)\s*Owner\s*\(\s*\)\s*string/.test(code) &&
+            /func\s*\([^)]+\)\s*SetOwner\s*\(/.test(code);
+          const noGetPrefix = !/GetOwner/.test(code);
+          const hasOut = stdout.trim() === 'Gopher';
+          return {

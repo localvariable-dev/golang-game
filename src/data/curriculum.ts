@@ -1315,4 +1315,16 @@ func main() {
     
 }
 `,
-        solutionCode: `package
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    defer fmt.Println("First")
+    defer fmt.Println("Second")
+    defer fmt.Println("Third")
+}
+`,
+        hint: 'Write `defer fmt.Println("First")`, `defer fmt.Println("Second")`, `defer fmt.Println("Third")`.',
+        validate: (stdout, code) => {
+          const deferCount = (code.ma

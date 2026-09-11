@@ -1297,4 +1297,10 @@ func main() {
         xp: 40,
         lore: 'Torches must be extinguished in reverse order as you exit the archive.',
         concept:
-          '`defer` schedules a call to run right before the surrounding function returns. Multiple deferred
+          '`defer` schedules a call to run right before the surrounding function returns. Multiple deferred calls execute in **LIFO (Last-In, First-Out)** order.',
+        codeExample: `defer fmt.Println("First deferred (runs last)")
+defer fmt.Println("Second deferred (runs first)")`,
+        docUrl: 'https://go.dev/doc/effective_go#defer',
+        docLabel: 'Effective Go: Defer',
+        instructions: [
+          'Defer three 

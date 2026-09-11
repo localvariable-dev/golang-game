@@ -1303,4 +1303,16 @@ defer fmt.Println("Second deferred (runs first)")`,
         docUrl: 'https://go.dev/doc/effective_go#defer',
         docLabel: 'Effective Go: Defer',
         instructions: [
-          'Defer three 
+          'Defer three `fmt.Println` calls in order: `"First"`, `"Second"`, `"Third"`.',
+          'Because `defer` is LIFO, the output must be `Third`, then `Second`, then `First`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    // Defer First, Second, Third in that order
+    
+}
+`,
+        solutionCode: `package

@@ -1327,4 +1327,10 @@ func main() {
 `,
         hint: 'Write `defer fmt.Println("First")`, `defer fmt.Println("Second")`, `defer fmt.Println("Third")`.',
         validate: (stdout, code) => {
-          const deferCount = (code.ma
+          const deferCount = (code.match(/\bdefer\b/g) || []).length >= 3;
+          const hasOut = stdout.trim() === 'Third\nSecond\nFirst';
+          return {
+            passed: deferCount && hasOut,
+            checks: [
+              { label: 'Uses 3 defer statements', ok: deferCount },
+              { label: 'Prints Third, Second, First (LIFO)', ok: has

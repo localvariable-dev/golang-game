@@ -1333,4 +1333,17 @@ func main() {
             passed: deferCount && hasOut,
             checks: [
               { label: 'Uses 3 defer statements', ok: deferCount },
-              { label: 'Prints Third, Second, First (LIFO)', ok: has
+              { label: 'Prints Third, Second, First (LIFO)', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-6-3',
+        chapterId: 'effective-idioms',
+        number: '6.3',
+        title: 'Allocation: new vs make',
+        xp: 40,
+        lore: 'Allocate memory like a true Go craftsman by choosing between `new` and `make`.',
+        concept:
+      

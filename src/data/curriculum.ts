@@ -1346,4 +1346,7 @@ func main() {
         xp: 40,
         lore: 'Allocate memory like a true Go craftsman by choosing between `new` and `make`.',
         concept:
-      
+          '`new(T)` allocates zeroed storage for `T` and returns `*T`. `make(T, args)` initializes slices, maps, and channels and returns an initialized value of type `T` (not a pointer).',
+        codeExample: `ptr := new(int)       // *int pointing to 0
+buf := make([]int, 0, 5) // len 0, cap 5`,
+        docUrl: 'https://go.dev

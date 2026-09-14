@@ -1360,4 +1360,19 @@ buf := make([]int, 0, 5) // len 0, cap 5`,
 import "fmt"
 
 func main() {
-    // Use new(i
+    // Use new(int) and make([]int, 0, 5)
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    p := new(int)
+    s := make([]int, 0, 5)
+    fmt.Println(*p, len(s), cap(s))
+}
+`,
+        hint: 'Write `p := new(int)`, `s := make([]int, 0, 5)`, and `fmt.Println(*p, len(s), cap(s))`.',
+        validate: (stdout, code)

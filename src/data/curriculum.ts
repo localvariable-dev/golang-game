@@ -1375,4 +1375,10 @@ func main() {
 }
 `,
         hint: 'Write `p := new(int)`, `s := make([]int, 0, 5)`, and `fmt.Println(*p, len(s), cap(s))`.',
-        validate: (stdout, code)
+        validate: (stdout, code) => {
+          const usesNewMake = /new\s*\(\s*int\s*\)/.test(code) && /make\s*\(\s*\[\]int/.test(code);
+          const hasOut = stdout.trim() === '0 0 5';
+          return {
+            passed: usesNewMake && hasOut,
+            checks: [
+              { label: 'Uses both new(int) and make([]int, ...)', ok: usesNewMake 

@@ -1381,4 +1381,17 @@ func main() {
           return {
             passed: usesNewMake && hasOut,
             checks: [
-              { label: 'Uses both new(int) and make([]int, ...)', ok: usesNewMake 
+              { label: 'Uses both new(int) and make([]int, ...)', ok: usesNewMake },
+              { label: 'Outputs "0 0 5"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-6-4',
+        chapterId: 'effective-idioms',
+        number: '6.4',
+        title: 'Boss: Panic & Recover',
+        xp: 60,
+        isBoss: true,
+        lore: 'A division-by-zero curse threate

@@ -1349,4 +1349,15 @@ func main() {
           '`new(T)` allocates zeroed storage for `T` and returns `*T`. `make(T, args)` initializes slices, maps, and channels and returns an initialized value of type `T` (not a pointer).',
         codeExample: `ptr := new(int)       // *int pointing to 0
 buf := make([]int, 0, 5) // len 0, cap 5`,
-        docUrl: 'https://go.dev
+        docUrl: 'https://go.dev/doc/effective_go#allocation_new',
+        docLabel: 'Effective Go: Allocation',
+        instructions: [
+          'Allocate `p := new(int)` and `s := make([]int, 0, 5)`.',
+          'Print `*p`, `len(s)`, and `cap(s)` (`0 0 5`).',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    // Use new(i

@@ -1394,4 +1394,8 @@ func main() {
         title: 'Boss: Panic & Recover',
         xp: 60,
         isBoss: true,
-        lore: 'A division-by-zero curse threate
+        lore: 'A division-by-zero curse threatens to crash the Scriptorium! Catch the panic with `recover()` inside a `defer`.',
+        concept:
+          'When `panic` is called, deferred functions still run. Calling `recover()` inside a `defer` captures the panic value and restores normal execution.',
+        codeExample: `defer func() {
+    if r := recover(); r !=

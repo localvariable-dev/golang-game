@@ -1398,4 +1398,12 @@ func main() {
         concept:
           'When `panic` is called, deferred functions still run. Calling `recover()` inside a `defer` captures the panic value and restores normal execution.',
         codeExample: `defer func() {
-    if r := recover(); r !=
+    if r := recover(); r != nil {
+        fmt.Println("Recovered:", r)
+    }
+}()`,
+        docUrl: 'https://go.dev/doc/effective_go#recover',
+        docLabel: 'Effective Go: Recover',
+        instructions: [
+          'Inside `safeDivide(a, b int)`, add a `defer func()` that calls `recover()` and prints `Recovered from panic` if `r != nil`.',
+     

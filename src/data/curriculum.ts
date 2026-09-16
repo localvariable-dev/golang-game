@@ -1406,4 +1406,21 @@ func main() {
         docLabel: 'Effective Go: Recover',
         instructions: [
           'Inside `safeDivide(a, b int)`, add a `defer func()` that calls `recover()` and prints `Recovered from panic` if `r != nil`.',
-     
+          'Call `safeDivide(10, 0)` in `main()` so the program exits cleanly.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func safeDivide(a, b int) {
+    // Add defer + recover() here
+
+    fmt.Println(a / b)
+}
+
+func main() {
+    safeDivide(10, 0)
+    fmt.Println("Still alive!")
+}
+`,
+        solutionCode: `pac

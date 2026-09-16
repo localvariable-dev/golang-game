@@ -1423,4 +1423,22 @@ func main() {
     fmt.Println("Still alive!")
 }
 `,
-        solutionCode: `pac
+        solutionCode: `package main
+
+import "fmt"
+
+func safeDivide(a, b int) {
+    defer func() {
+        if r := recover(); r != nil {
+            fmt.Println("Recovered from panic")
+        }
+    }()
+    fmt.Println(a / b)
+}
+
+func main() {
+    safeDivide(10, 0)
+    fmt.Println("Still alive!")
+}
+`,
+        hint: 'Add `defer func() { if r := recove

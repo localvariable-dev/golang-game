@@ -1441,4 +1441,9 @@ func main() {
     fmt.Println("Still alive!")
 }
 `,
-        hint: 'Add `defer func() { if r := recove
+        hint: 'Add `defer func() { if r := recover(); r != nil { fmt.Println("Recovered from panic") } }()` at the top of `safeDivide`.',
+        validate: (stdout, code) => {
+          const usesRecover = /\bdefer\b/.test(code) && /\brecover\s*\(\s*\)/.test(code);
+          const hasOut = stdout.trim() === 'Recovered from panic\nStill alive!';
+          return {
+      

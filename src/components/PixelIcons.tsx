@@ -20,4 +20,13 @@ export const PixelGopher: React.FC<{ className?: string }> = ({ className = 'w-1
     <rect x="3" y="3" width="10" height="9" fill="#00ADD8" />
     <rect x="2" y="5" width="12" height="6" fill="#00ADD8" />
     {/* Belly highlight */}
-    <rect x="5" y="9" width="6" height="4" fill="#67E8F9
+    <rect x="5" y="9" width="6" height="4" fill="#67E8F9" />
+    {/* Eyes */}
+    <rect x="4" y="4" width="3" height="3" fill="#FFFFFF" />
+    <rect x="9" y="4" width="3" height="3" fill="#FFFFFF" />
+    <rect x="5" y="5" width="2" height="2" fill="#0B101B" />
+    <rect x="10" y="5" width="2" height="2" fill="#0B101B" />
+    {/* Nose & Teeth */}
+    <rect x="7" y="7" width="2" height="1" fill="#FDE68A" />
+    <rect x="7" y="7" width="2" height="1" fill="#0B101B" />
+    <rect x="7" y="8" width="1" 

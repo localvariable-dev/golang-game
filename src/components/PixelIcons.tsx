@@ -29,4 +29,18 @@ export const PixelGopher: React.FC<{ className?: string }> = ({ className = 'w-1
     {/* Nose & Teeth */}
     <rect x="7" y="7" width="2" height="1" fill="#FDE68A" />
     <rect x="7" y="7" width="2" height="1" fill="#0B101B" />
-    <rect x="7" y="8" width="1" 
+    <rect x="7" y="8" width="1" height="2" fill="#FFFFFF" />
+    <rect x="8" y="8" width="1" height="2" fill="#FFFFFF" />
+    {/* Feet */}
+    <rect x="4" y="13" width="3" height="2" fill="#F59E0B" />
+    <rect x="9" y="13" width="3" height="2" fill="#F59E0B" />
+  </svg>
+);
+
+export const BadgePixelIcon: React.FC<{
+  icon: Badge['icon'];
+  unlocked: boolean;
+  color: string;
+}> = ({ icon, unlocked, color }) => {
+  const fill = unlocked ? color : '#334155';
+  const accent = u

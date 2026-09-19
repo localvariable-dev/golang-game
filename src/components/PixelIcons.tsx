@@ -43,4 +43,21 @@ export const BadgePixelIcon: React.FC<{
   color: string;
 }> = ({ icon, unlocked, color }) => {
   const fill = unlocked ? color : '#334155';
-  const accent = u
+  const accent = unlocked ? '#F1F5F9' : '#475569';
+
+  if (icon === 'gopher') {
+    return <PixelGopher className={`w-10 h-10 ${unlocked ? '' : 'opacity-40 grayscale'}`} />;
+  }
+
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      className="w-10 h-10"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      {icon === 'emerald' && (
+        <>
+          <rect x="6" y="2" width="4" height="12" fill={fill} />
+          <rect x="4"

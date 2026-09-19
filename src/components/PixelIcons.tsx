@@ -12,4 +12,12 @@ export const PixelGopher: React.FC<{ className?: string }> = ({ className = 'w-1
   >
     {/* Ears */}
     <rect x="3" y="1" width="2" height="2" fill="#00ADD8" />
-    <rect x="11" y="1" width="2" 
+    <rect x="11" y="1" width="2" height="2" fill="#00ADD8" />
+    <rect x="3" y="2" width="1" height="1" fill="#7DD3FC" />
+    <rect x="12" y="2" width="1" height="1" fill="#7DD3FC" />
+    {/* Head & Body */}
+    <rect x="4" y="2" width="8" height="11" fill="#00ADD8" />
+    <rect x="3" y="3" width="10" height="9" fill="#00ADD8" />
+    <rect x="2" y="5" width="12" height="6" fill="#00ADD8" />
+    {/* Belly highlight */}
+    <rect x="5" y="9" width="6" height="4" fill="#67E8F9

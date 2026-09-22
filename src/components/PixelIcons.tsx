@@ -92,4 +92,14 @@ export const BadgePixelIcon: React.FC<{
       )}
       {icon === 'bolt' && (
         <>
-          <rect x="8" y="1" width="4" 
+          <rect x="8" y="1" width="4" height="4" fill={fill} />
+          <rect x="5" y="5" width="6" height="3" fill={fill} />
+          <rect x="4" y="8" width="6" height="3" fill={fill} />
+          <rect x="4" y="11" width="3" height="4" fill={fill} />
+        </>
+      )}
+      {icon === 'bug' && (
+        <>
+          <rect x="5" y="4" width="6" height="8" fill={fill} />
+          <rect x="3" y="6" width="2" height="2" fill={accent} />
+          <rect x="11" y="6" width="2

@@ -112,4 +112,14 @@ export const BadgePixelIcon: React.FC<{
       {icon === 'crown' && (
         <>
           <rect x="2" y="5" width="2" height="7" fill={fill} />
-          <rect x="7" y=
+          <rect x="7" y="3" width="2" height="9" fill={fill} />
+          <rect x="12" y="5" width="2" height="7" fill={fill} />
+          <rect x="2" y="9" width="12" height="3" fill={fill} />
+          <rect x="7" y="5" width="2" height="2" fill={accent} />
+        </>
+      )}
+      {icon === 'scroll' && (
+        <>
+          <rect x="3" y="2" width="10" height="12" fill={fill} />
+          <rect x="2" y="2" width="2" height="3" fill={accent} />
+          <rect 

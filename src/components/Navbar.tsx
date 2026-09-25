@@ -15,4 +15,11 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeView,
   onNavigate,
-  progress
+  progress,
+  compilerOk,
+}) => {
+  const { level, rank, currentLevelXp, nextLevelXp, percent } = getLevelInfo(progress.xp);
+
+  const navItems: { id: AppView; label: string }[] = [
+    { id: 'map', label: 'World Map' },
+    { id: 'sandbox', lab

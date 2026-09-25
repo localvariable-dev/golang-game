@@ -28,4 +28,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-30 border-b-2 border-[#232F4B] bg-[#0B101B]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-cente
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="flex items-center gap-6">
+          <button
+            type="button"
+            onClick={() => onNavigate('map')}
+            className="flex items-center gap-2.5 t

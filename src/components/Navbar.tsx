@@ -22,4 +22,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navItems: { id: AppView; label: string }[] = [
     { id: 'map', label: 'World Map' },
-    { id: 'sandbox', lab
+    { id: 'sandbox', label: 'Sandbox' },
+    { id: 'profile', label: 'Badges' },
+  ];
+
+  return (
+    <header className="sticky top-0 z-30 border-b-2 border-[#232F4B] bg-[#0B101B]/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-7xl items-cente

@@ -33,4 +33,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('map')}
-            className="flex items-center gap-2.5 t
+            className="flex items-center gap-2.5 text-left"
+            aria-label="Codédex Go Home"
+          >
+            <PixelGopher className="h-9 w-9 shrink-0" />
+            <div>
+              <span className="font-pixel block text-base tracking-tight text-white">
+           

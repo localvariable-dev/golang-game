@@ -39,4 +39,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             <PixelGopher className="h-9 w-9 shrink-0" />
             <div>
               <span className="font-pixel block text-base tracking-tight text-white">
-           
+                Codédex
+              </span>
+              <span className="font-pixel block text-[11px] text-[#00ADD8]">
+                Go Edition
+              </span>
+            </div>
+          </button>
+
+          <nav aria-label="Primar

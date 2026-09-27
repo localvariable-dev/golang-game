@@ -47,4 +47,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </button>
 
-          <nav aria-label="Primar
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1.5 sm:flex">
+            {navItems.map((item) => {
+              const isActive =
+                activeView === item.id || (activeView === 'learn' && item.id === 'map');
+             

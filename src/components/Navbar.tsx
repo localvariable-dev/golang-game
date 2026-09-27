@@ -60,4 +60,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                     isActive
                       ? 'bg-[#1D2842] text-[#00ADD8] border border-[#00ADD8]/40'
                       : 'text-[#94A3B8] hover:bg-[#141C2E] hover:text-white'
-                  }`
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <div
+            className="hidd

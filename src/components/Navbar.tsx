@@ -51,4 +51,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             {navItems.map((item) => {
               const isActive =
                 activeView === item.id || (activeView === 'learn' && item.id === 'map');
-             
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`min-h-[40px] rounded-md px-3.5 py-2 text-sm font-sem

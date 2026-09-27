@@ -56,4 +56,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onNavigate(item.id)}
-                  className={`min-h-[40px] rounded-md px-3.5 py-2 text-sm font-sem
+                  className={`min-h-[40px] rounded-md px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#1D2842] text-[#00ADD8] border border-[#00ADD8]/40'
+                      : 'text-[#94A3B8] hover:bg-[#141C2E] hover:text-white'
+                  }`

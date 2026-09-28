@@ -71,4 +71,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <div className="flex items-center gap-3">
           <div
-            className="hidd
+            className="hidden items-center gap-2 rounded-md border border-[#232F4B] bg-[#141C2E] px-2.5 py-1.5 text-xs font-medium md:flex"
+            title="Local Go Compiler Status"
+          >
+            <span
+              className={`h-2 w-2 rounded-full

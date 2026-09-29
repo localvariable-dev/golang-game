@@ -75,4 +75,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="Local Go Compiler Status"
           >
             <span
-              className={`h-2 w-2 rounded-full
+              className={`h-2 w-2 rounded-full ${
+                compilerOk === true
+                  ? 'bg-[#34D399]'
+                  : compilerOk === false
+                  ? 'bg-[#FB7185]'
+                  : 'bg-[#FBBF24]'
+              }`}
+            />
+            <sp

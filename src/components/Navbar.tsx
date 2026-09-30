@@ -100,4 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div className="text-left">
               <div className="flex items-center gap-2">
-                <span className="font-pixel
+                <span className="font-pixel text-xs text-[#FBBF24]">Lv.{level}</span>
+                <span className="text-xs font-semibold text-[#CBD5E1]">{rank}</span>
+              </div>
+              <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-[#0B101B

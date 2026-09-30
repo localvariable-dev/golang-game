@@ -90,3 +90,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'Browser Go Mode'
                 : 'Checking Go...'}
             </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('profile')}
+            className="flex items-center gap-3 rounded-lg border-2 border-[#232F4B] bg-[#141C2E] px-3 py-1.5 hover:border

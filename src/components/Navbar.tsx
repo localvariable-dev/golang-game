@@ -95,4 +95,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('profile')}
-            className="flex items-center gap-3 rounded-lg border-2 border-[#232F4B] bg-[#141C2E] px-3 py-1.5 hover:border
+            className="flex items-center gap-3 rounded-lg border-2 border-[#232F4B] bg-[#141C2E] px-3 py-1.5 hover:border-[#FBBF24]/50"
+            aria-label={`Player level ${level}, ${progress.xp} XP`}
+          >
+            <div className="text-left">
+              <div className="flex items-center gap-2">
+                <span className="font-pixel

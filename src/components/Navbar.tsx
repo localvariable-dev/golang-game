@@ -83,4 +83,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   : 'bg-[#FBBF24]'
               }`}
             />
-            <sp
+            <span className="text-[#CBD5E1]">
+              {compilerOk === true
+                ? 'Go Compiler Ready'
+                : compilerOk === false
+                ? 'Browser Go Mode'
+                : 'Checking Go...'}
+            </span>

@@ -119,4 +119,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Nav */}
       <nav
-        aria-label="
+        aria-label="Mobile navigation"
+        className="flex border-t border-[#232F4B] bg-[#0B101B] px-2 py-1.5 sm:hidden"
+      >
+        {navItems.map((item) => {
+          const isActive =
+            activeView === item.id || (activeView === 'learn

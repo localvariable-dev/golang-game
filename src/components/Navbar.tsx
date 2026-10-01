@@ -110,4 +110,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 />
               </div>
             </div>
-            <span cla
+            <span className="font-pixel hidden text-xs text-[#94A3B8] sm:inline">
+              {currentLevelXp}/{nextLevelXp} XP
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Nav */}
+      <nav
+        aria-label="

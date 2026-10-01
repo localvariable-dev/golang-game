@@ -103,4 +103,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="font-pixel text-xs text-[#FBBF24]">Lv.{level}</span>
                 <span className="text-xs font-semibold text-[#CBD5E1]">{rank}</span>
               </div>
-              <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-[#0B101B
+              <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-[#0B101B]">
+                <div
+                  className="h-full bg-[#FBBF24] transition-all duration-300"
+                  style={{ width: `${percent}%` }}
+                />
+              </div>
+            </div>
+            <span cla

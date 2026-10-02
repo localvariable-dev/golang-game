@@ -130,4 +130,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              className={`flex-1 min-h-[44px] rounded-md text-xs
+              className={`flex-1 min-h-[44px] rounded-md text-xs font-semibold ${
+                isActive ? 'bg-[#1D2842] text-[#00ADD8]' : 'text-[#94A3B8]'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
+    </header>
+  );
+};

@@ -9,4 +9,14 @@ interface WorldMapProps {
   onOpenSandbox: () => void;
 }
 
-ex
+export const WorldMap: React.FC<WorldMapProps> = ({
+  progress,
+  onSelectExercise,
+  onOpenSandbox,
+}) => {
+  const completedCount = progress.completedIds.length;
+  const totalCount = ALL_EXERCISES.length;
+  const overallPercent = Math.round((completedCount / totalCount) * 100);
+
+  const nextIncomplete =
+    ALL_EXERCIS

@@ -19,4 +19,14 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   const overallPercent = Math.round((completedCount / totalCount) * 100);
 
   const nextIncomplete =
-    ALL_EXERCIS
+    ALL_EXERCISES.find((ex) => !progress.completedIds.includes(ex.id)) ?? ALL_EXERCISES[0];
+
+  const ctaLabel =
+    completedCount === 0
+      ? 'Start Chapter 1: First Spell'
+      : completedCount === totalCount
+      ? 'Replay Final Boss'
+      : `Continue ${nextIncomplete.number}: ${nextIncomplete.title}`;
+
+  return (
+    <main c

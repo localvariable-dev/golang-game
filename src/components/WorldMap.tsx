@@ -29,4 +29,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       : `Continue ${nextIncomplete.number}: ${nextIncomplete.title}`;
 
   return (
-    <main c
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      {/* Hero Quest Banner */}
+      <section className="rpg-card relative overflow-hidden rounded-xl p-6 sm:p-8">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-xl">
+        

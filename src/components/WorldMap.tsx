@@ -40,4 +40,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             <h1 className="font-pixel mt-2 text-2xl leading-snug text-white sm:text-3xl">
               Learn Go Through an Interactive RPG
             </h1>
-            <p className="mt-3 t
+            <p className="mt-3 text-base leading-relaxed text-[#CBD5E1]">
+              Write real Go code in your browser, format with gofmt, compile with the Go
+              toolchain, earn XP, and master Effective Go across {CHAPTERS.length} regions.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+          

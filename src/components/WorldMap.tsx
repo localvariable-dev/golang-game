@@ -53,4 +53,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               >
                 {ctaLabel}
               </button>
-      
+              <button
+                type="button"
+                onClick={onOpenSandbox}
+                className="rpg-btn min-h-[44px] rounded-lg border-2 border-[#2D3B5E] bg-[#1A243B] px-4 py-2.5 text-sm font-semibold text-[#E2E8F0] hover:border-[#00ADD8]"
+              >
+                Open Go Sandbox
+              <

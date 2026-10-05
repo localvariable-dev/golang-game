@@ -46,4 +46,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-          
+              <button
+                type="button"
+                onClick={() => onSelectExercise(nextIncomplete.id)}
+                className="rpg-btn min-h-[44px] rounded-lg bg-[#00ADD8] px-5 py-2.5 text-sm font-bold text-[#071018] hover:bg-[#22C1EA]"
+              >
+                {ctaLabel}
+              </button>
+      

@@ -34,4 +34,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       <section className="rpg-card relative overflow-hidden rounded-xl p-6 sm:p-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-xl">
-        
+            <p className="font-pixel text-xs text-[#00ADD8]">
+              The Legend of Go // {CHAPTERS.length} Regions
+            </p>
+            <h1 className="font-pixel mt-2 text-2xl leading-snug text-white sm:text-3xl">
+              Learn Go Through an Interactive RPG
+            </h1>
+            <p className="mt-3 t

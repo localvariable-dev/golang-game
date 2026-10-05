@@ -72,4 +72,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                   {completedCount}/{totalCount}
                 </span>
               </div>
-              <div className="mt-2 h-2
+              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#141C2E]">
+                <div
+                  className="h-full bg-[#34D399] transition-all duration-300"
+                  style={{ width: `${overallPercent}%` }}
+                />
+              </div>
+              <p className="mt-2 text-xs text-[#94A3B8]">
+           

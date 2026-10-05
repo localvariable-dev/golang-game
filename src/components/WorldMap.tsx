@@ -66,4 +66,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           <div className="flex w-full items-center gap-4 rounded-xl border-2 border-[#232F4B] bg-[#0B101B] p-4 md:w-auto md:min-w-[250px]">
             <PixelGopher className="h-16 w-16 shrink-0" />
             <div className="flex-1">
-              <div className="flex ite
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-pixel text-xs text-[#FBBF24]">Quest Log</span>
+                <span className="font-pixel text-xs text-[#94A3B8]">
+                  {completedCount}/{totalCount}
+                </span>
+              </div>
+              <div className="mt-2 h-2

@@ -59,4 +59,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 className="rpg-btn min-h-[44px] rounded-lg border-2 border-[#2D3B5E] bg-[#1A243B] px-4 py-2.5 text-sm font-semibold text-[#E2E8F0] hover:border-[#00ADD8]"
               >
                 Open Go Sandbox
-              <
+              </button>
+            </div>
+          </div>
+
+          <div className="flex w-full items-center gap-4 rounded-xl border-2 border-[#232F4B] bg-[#0B101B] p-4 md:w-auto md:min-w-[250px]">
+            <PixelGopher className="h-16 w-16 shrink-0" />
+            <div className="flex-1">
+              <div className="flex ite

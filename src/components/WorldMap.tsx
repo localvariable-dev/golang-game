@@ -79,4 +79,13 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 />
               </div>
               <p className="mt-2 text-xs text-[#94A3B8]">
-           
+                {progress.xp} XP earned across {CHAPTERS.length} chapters
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Regions Quest Path */}
+      <section aria-label="Go Curriculum Regions" className="mt-10 space-y-6">
+        <div className="flex items-baseline justify-betwe

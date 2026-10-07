@@ -97,4 +97,13 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
         <div className="space-y-6">
           {CHAPTERS.map((chapter) => {
-            const chapterDone 
+            const chapterDone = chapter.exercises.filter((e) =>
+              progress.completedIds.includes(e.id)
+            ).length;
+            const chapterTotal = chapter.exercises.length;
+            const isChapterComplete = chapterDone === chapterTotal;
+
+            return (
+              <article
+                key={chapter.id}
+        

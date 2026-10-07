@@ -88,4 +88,13 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
       {/* Regions Quest Path */}
       <section aria-label="Go Curriculum Regions" className="mt-10 space-y-6">
-        <div className="flex items-baseline justify-betwe
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-pixel text-lg text-white">World Map</h2>
+          <span className="text-sm text-[#94A3B8]">
+            Select any quest node to open the Go IDE
+          </span>
+        </div>
+
+        <div className="space-y-6">
+          {CHAPTERS.map((chapter) => {
+            const chapterDone 

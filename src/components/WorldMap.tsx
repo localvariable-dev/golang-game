@@ -112,4 +112,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                   <div>
                     <div className="flex items-center gap-2.5">
                       <span
-         
+                        className="font-pixel rounded px-2 py-0.5 text-xs text-[#0B101B]"
+                        style={{ backgroundColor: chapter.accentColor }}
+                      >
+                        Ch. {chapter.number}
+                      </span>
+                      <span className="text-xs font-semibold tracki

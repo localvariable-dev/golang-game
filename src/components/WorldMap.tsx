@@ -106,4 +106,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             return (
               <article
                 key={chapter.id}
-        
+                className="rpg-card rounded-xl p-5 sm:p-6"
+              >
+                <div className="flex flex-col justify-between gap-4 border-b border-[#232F4B] pb-4 sm:flex-row sm:items-center">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <span
+         

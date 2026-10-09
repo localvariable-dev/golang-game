@@ -117,4 +117,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                       >
                         Ch. {chapter.number}
                       </span>
-                      <span className="text-xs font-semibold tracki
+                      <span className="text-xs font-semibold tracking-wide text-[#94A3B8]">
+                        {chapter.regionName}
+                      </span>
+                      {isChapterComplete && (
+                        <span className="font-pixel text-xs text-[#34D399]">
+                          Cleared
+                        </span>
+                      )}
+      

@@ -125,4 +125,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                           Cleared
                         </span>
                       )}
-      
+                    </div>
+                    <h3 className="font-pixel mt-2 text-lg text-white">
+                      {chapter.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#94A3B8]">{chapter.subtitle}</p>
+                  </div>
+
+                  <div className="shrink-0 text-lef

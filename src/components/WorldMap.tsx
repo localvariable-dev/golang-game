@@ -132,4 +132,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                     <p className="mt-1 text-sm text-[#94A3B8]">{chapter.subtitle}</p>
                   </div>
 
-                  <div className="shrink-0 text-lef
+                  <div className="shrink-0 text-left sm:text-right">
+                    <span className="font-pixel text-xs text-[#CBD5E1]">
+                      {chapterDone}/{chapterTotal} Quests
+                    </span>
+                    <div className="mt-1.5 h-2 w-32 overflow-hidden rounded-full bg-[#0B101B]">
+                      <div
+                    

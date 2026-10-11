@@ -152,4 +152,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {chapter.exercises.map((exercise) => {
                     const isDone = progress.completedIds.includes(exercise.id);
-                    const isCurrent = ne
+                    const isCurrent = nextIncomplete.id === exercise.id && !isDone;
+
+                    return (
+                      <button
+                        key={exercise.id}
+                        type="button"
+                        onClick={() => onSelectExercise(exercise.id)}
+                        className={`group flex min-h-[60px] items-

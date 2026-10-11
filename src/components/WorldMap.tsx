@@ -145,4 +145,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                         }}
                       />
                     </div>
-       
+                  </div>
+                </div>
+
+                {/* Quest Nodes */}
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {chapter.exercises.map((exercise) => {
+                    const isDone = progress.completedIds.includes(exercise.id);
+                    const isCurrent = ne

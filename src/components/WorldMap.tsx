@@ -138,4 +138,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                     </span>
                     <div className="mt-1.5 h-2 w-32 overflow-hidden rounded-full bg-[#0B101B]">
                       <div
-                    
+                        className="h-full transition-all duration-300"
+                        style={{
+                          width: `${Math.round((chapterDone / chapterTotal) * 100)}%`,
+                          backgroundColor: chapter.accentColor,
+                        }}
+                      />
+                    </div>
+       

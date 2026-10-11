@@ -159,4 +159,8 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                         key={exercise.id}
                         type="button"
                         onClick={() => onSelectExercise(exercise.id)}
-                        className={`group flex min-h-[60px] items-
+                        className={`group flex min-h-[60px] items-center justify-between gap-3 rounded-lg border-2 px-4 py-3 text-left transition-colors ${
+                          isDone
+                            ? 'border-[#34D399]/50 bg-[#0F2421] hover:border-[#34D399]'
+                            : isCurrent
+                            ? 'border-[#00ADD8] bg-[#102436] hover:bg

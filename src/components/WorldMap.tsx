@@ -181,4 +181,8 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                           </span>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <s
+                              <span className="truncate text-sm font-semibold text-white group-hover:text-[#67E8F9]">
+                                {exercise.title}
+                              </span>
+                              {exercise.isBoss && (
+                                <span className="font-pixel shrink-0 rounded bg-[#FBBF24]/20 px

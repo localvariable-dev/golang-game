@@ -169,4 +169,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span
-                            className={`font-pixel flex h-8 w-8 s
+                            className={`font-pixel flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs ${
+                              isDone
+                                ? 'bg-[#34D399] text-[#071018]'
+                                : isCurrent
+                                ? 'bg-[#00ADD8] text-[#071018]'
+                                : 'bg-[#1D2842] text-[

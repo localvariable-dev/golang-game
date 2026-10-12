@@ -163,4 +163,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                           isDone
                             ? 'border-[#34D399]/50 bg-[#0F2421] hover:border-[#34D399]'
                             : isCurrent
-                            ? 'border-[#00ADD8] bg-[#102436] hover:bg
+                            ? 'border-[#00ADD8] bg-[#102436] hover:bg-[#132C42]'
+                            : 'border-[#232F4B] bg-[#0B101B] hover:border-[#3B4E7A]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`font-pixel flex h-8 w-8 s

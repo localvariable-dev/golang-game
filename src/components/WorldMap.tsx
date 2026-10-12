@@ -174,4 +174,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                                 ? 'bg-[#34D399] text-[#071018]'
                                 : isCurrent
                                 ? 'bg-[#00ADD8] text-[#071018]'
-                                : 'bg-[#1D2842] text-[
+                                : 'bg-[#1D2842] text-[#CBD5E1]'
+                            }`}
+                          >
+                            {isDone ? 'OK' : exercise.number}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <s

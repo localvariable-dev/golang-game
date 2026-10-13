@@ -185,4 +185,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                                 {exercise.title}
                               </span>
                               {exercise.isBoss && (
-                                <span className="font-pixel shrink-0 rounded bg-[#FBBF24]/20 px
+                                <span className="font-pixel shrink-0 rounded bg-[#FBBF24]/20 px-1.5 py-0.5 text-[10px] text-[#FBBF24]">
+                                  BOSS
+                                </span>
+                              )}
+                            </div>
+                            <span className="text-xs text-[#94A3B8]">
+                              {isDone
+                        

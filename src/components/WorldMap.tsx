@@ -192,4 +192,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                             </div>
                             <span className="text-xs text-[#94A3B8]">
                               {isDone
-                        
+                                ? 'Completed'
+                                : isCurrent
+                                ? 'Next recommended quest'
+                                : 'Available'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <span className="font-p

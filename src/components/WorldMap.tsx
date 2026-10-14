@@ -200,4 +200,18 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                           </div>
                         </div>
 
-                        <span className="font-p
+                        <span className="font-pixel shrink-0 text-xs text-[#FBBF24]">
+                          +{exercise.xp} XP
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </main>
+  );
+};

@@ -25,4 +25,10 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
   onSelectExercise,
   onBackToMap,
 }) => {
-  const initialCode = progress.savedCode[exercise.id] ?? exercise.starterCod
+  const initialCode = progress.savedCode[exercise.id] ?? exercise.starterCode;
+  const [code, setCode] = useState(initialCode);
+  const [running, setRunning] = useState(false);
+  const [runResult, setRunResult] = useState<RunResult | null>(null);
+  const [checks, setChecks] = useState<CheckResult[] | null>(null);
+  const [justPassed, setJustPassed] = useState(false);
+  const [showHint, setShowHint] = useState(f

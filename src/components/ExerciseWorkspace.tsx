@@ -31,4 +31,10 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
   const [runResult, setRunResult] = useState<RunResult | null>(null);
   const [checks, setChecks] = useState<CheckResult[] | null>(null);
   const [justPassed, setJustPassed] = useState(false);
-  const [showHint, setShowHint] = useState(f
+  const [showHint, setShowHint] = useState(false);
+
+  const chapter = CHAPTERS.find((c) => c.id === exercise.chapterId);
+  const currentIndex = ALL_EXERCISES.findIndex((e) => e.id === exercise.id);
+  const prevExercise = currentIndex > 0 ? ALL_EXERCISES[currentIndex - 1] : null;
+  const nextExercise =
+    currentIndex < ALL_EXERCISES.length - 1 ? ALL_EXERCISES[currentIndex + 1] :

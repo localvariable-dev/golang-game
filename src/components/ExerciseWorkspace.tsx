@@ -37,4 +37,18 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
   const currentIndex = ALL_EXERCISES.findIndex((e) => e.id === exercise.id);
   const prevExercise = currentIndex > 0 ? ALL_EXERCISES[currentIndex - 1] : null;
   const nextExercise =
-    currentIndex < ALL_EXERCISES.length - 1 ? ALL_EXERCISES[currentIndex + 1] :
+    currentIndex < ALL_EXERCISES.length - 1 ? ALL_EXERCISES[currentIndex + 1] : null;
+  const isCompleted = progress.completedIds.includes(exercise.id);
+
+  const handleCodeChange = (value: string) => {
+    setCode(value);
+    onSaveCode(exercise.id, value);
+  };
+
+  const handleRun = useCallback(async () => {
+    if (running) return;
+    setRunning(true);
+    setJustPassed(false);
+
+    try {
+      const data = awai

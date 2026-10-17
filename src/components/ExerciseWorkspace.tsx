@@ -76,4 +76,15 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
         stdout: '',
         stderr: 'Could not reach the local Go runner server on /api/run.',
         exitCode: 1,
-        durat
+        durationMs: 0,
+      });
+    } finally {
+      setRunning(false);
+    }
+  }, [code, exercise, onCompleteExercise, onRecordCompilerError, running]);
+
+  // Cmd+Enter / Ctrl+Enter shortcut to run
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault(

@@ -64,4 +64,16 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
         );
       } else {
         const validation = exercise.validate(data.stdout, code);
-        setChecks(val
+        setChecks(validation.checks);
+        if (validation.passed) {
+          setJustPassed(true);
+          onCompleteExercise(exercise.id, exercise.xp);
+        }
+      }
+    } catch {
+      setRunResult({
+        ok: false,
+        stdout: '',
+        stderr: 'Could not reach the local Go runner server on /api/run.',
+        exitCode: 1,
+        durat

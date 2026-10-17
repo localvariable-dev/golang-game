@@ -51,4 +51,17 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
     setJustPassed(false);
 
     try {
-      const data = awai
+      const data = await runGoCode(code);
+      setRunResult(data);
+
+      if (!data.ok) {
+        onRecordCompilerError();
+        setChecks(
+          exercise.instructions.map((label) => ({
+            label,
+            ok: false,
+          }))
+        );
+      } else {
+        const validation = exercise.validate(data.stdout, code);
+        setChecks(val

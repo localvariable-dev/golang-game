@@ -87,4 +87,16 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-        e.preventDefault(
+        e.preventDefault();
+        void handleRun();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleRun]);
+
+  const handleReset = () => {
+    setCode(exercise.starterCode);
+    onSaveCode(exercise.id, exercise.starterCode);
+    setRunResult(null);
+    setChecks(nu

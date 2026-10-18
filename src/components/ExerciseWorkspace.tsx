@@ -99,4 +99,17 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
     setCode(exercise.starterCode);
     onSaveCode(exercise.id, exercise.starterCode);
     setRunResult(null);
-    setChecks(nu
+    setChecks(null);
+    setJustPassed(false);
+  };
+
+  const handleLoadSolution = () => {
+    setCode(exercise.solutionCode);
+    onSaveCode(exercise.id, exercise.solutionCode);
+  };
+
+  const handleFormat = async () => {
+    const formatted = await formatGoCode(code);
+    if (formatted !== null) {
+      setCode(formatted);
+      onSaveCode(exercise.id,

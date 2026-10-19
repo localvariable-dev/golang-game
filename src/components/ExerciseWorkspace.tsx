@@ -112,4 +112,13 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
     const formatted = await formatGoCode(code);
     if (formatted !== null) {
       setCode(formatted);
-      onSaveCode(exercise.id,
+      onSaveCode(exercise.id, formatted);
+    }
+  };
+
+  return (
+    <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:h-[calc(100vh-74px)] lg:flex-row">
+      {/* Left Pane: Quest Lore & Instructions */}
+      <aside className="rpg-card flex w-full flex-col justify-between overflow-y-auto rounded-xl p-5 lg:w-[44%]">
+        <div>
+        

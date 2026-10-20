@@ -121,4 +121,12 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
       {/* Left Pane: Quest Lore & Instructions */}
       <aside className="rpg-card flex w-full flex-col justify-between overflow-y-auto rounded-xl p-5 lg:w-[44%]">
         <div>
-        
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232F4B] pb-3">
+            <button
+              type="button"
+              onClick={onBackToMap}
+              className="text-xs font-semibold text-[#94A3B8] hover:text-[#00ADD8]"
+            >
+              &larr; World Map
+            </button>
+  

@@ -129,4 +129,10 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             >
               &larr; World Map
             </button>
-  
+            <div className="flex items-center gap-2">
+              {isCompleted && (
+                <span className="font-pixel rounded bg-[#34D399]/20 px-2 py-0.5 text-[10px] text-[#34D399]">
+                  COMPLETED
+                </span>
+              )}
+              <span className="font-pixel rounded bg-[#FBBF24]/20 px-2 py-0.

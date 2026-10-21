@@ -145,4 +145,15 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             <p className="text-xs font-semibold text-[#00ADD8]">
               Chapter {chapter?.number}: {chapter?.title}
             </p>
-            <h1 className="font-pixel mt-
+            <h1 className="font-pixel mt-1 text-xl text-white">
+              {exercise.number} {exercise.title}
+            </h1>
+          </div>
+
+          {/* Lore */}
+          <p className="mt-3 rounded-lg border border-[#232F4B] bg-[#0B101B] p-3.5 text-sm italic leading-relaxed text-[#CBD5E1]">
+            {exercise.lore}
+          </p>
+
+          {/* Concept */}
+      

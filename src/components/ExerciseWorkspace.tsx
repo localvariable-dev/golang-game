@@ -164,3 +164,13 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                   href={exercise.docUrl}
                   target="_blank"
                   rel="noreferrer"
+                  className="text-xs font-semibold text-[#00ADD8] hover:underline"
+                >
+                  {exercise.docLabel ?? 'Go Docs'} ↗
+                </a>
+              )}
+            </div>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#E2E8F0]">
+              {exercise.concept}
+            </p>
+  

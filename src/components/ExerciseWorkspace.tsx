@@ -173,4 +173,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             <p className="mt-1.5 text-sm leading-relaxed text-[#E2E8F0]">
               {exercise.concept}
             </p>
-  
+            {exercise.codeExample && (
+              <pre className="font-mono-code mt-2.5 overflow-x-auto rounded-lg border border-[#232F4B] bg-[#0B101B] p-3 text-xs leading-relaxed text-[#7DD3FC]">
+                <code>{exercise.codeExample}</code>
+              </pre>
+            )}
+          </div>
+
+          {/* Instructions / Objec

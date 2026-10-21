@@ -180,4 +180,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             )}
           </div>
 
-          {/* Instructions / Objec
+          {/* Instructions / Objectives */}
+          <div className="mt-5">
+            <h2 className="font-pixel text-xs text-[#34D399]">Mission Objectives</h2>
+            <ul className="mt-2 space-y-2">
+              {exercise.instructions.map((inst, idx) => {
+                const check = checks?.[idx];
+                const isOk = check?.ok ?? false;
+             

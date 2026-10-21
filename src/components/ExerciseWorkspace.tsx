@@ -156,4 +156,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
           </p>
 
           {/* Concept */}
-      
+          <div className="mt-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-pixel text-xs text-[#FBBF24]">Concept</h2>
+              {exercise.docUrl && (
+                <a
+                  href={exercise.docUrl}
+                  target="_blank"
+                  rel="noreferrer"

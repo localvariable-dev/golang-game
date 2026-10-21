@@ -135,4 +135,14 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                   COMPLETED
                 </span>
               )}
-              <span className="font-pixel rounded bg-[#FBBF24]/20 px-2 py-0.
+              <span className="font-pixel rounded bg-[#FBBF24]/20 px-2 py-0.5 text-[10px] text-[#FBBF24]">
+                +{exercise.xp} XP
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <p className="text-xs font-semibold text-[#00ADD8]">
+              Chapter {chapter?.number}: {chapter?.title}
+            </p>
+            <h1 className="font-pixel mt-

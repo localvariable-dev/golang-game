@@ -187,4 +187,10 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
               {exercise.instructions.map((inst, idx) => {
                 const check = checks?.[idx];
                 const isOk = check?.ok ?? false;
-             
+                return (
+                  <li
+                    key={inst}
+                    className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 text-sm ${
+                      isOk
+                        ? 'border-[#34D399]/50 bg-[#0F2421] text-[#D1FAE5]'
+                        : 'border-[#232F4B] bg-[#0B101B]/60 text-[#CBD5E1]

@@ -193,4 +193,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                     className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 text-sm ${
                       isOk
                         ? 'border-[#34D399]/50 bg-[#0F2421] text-[#D1FAE5]'
-                        : 'border-[#232F4B] bg-[#0B101B]/60 text-[#CBD5E1]
+                        : 'border-[#232F4B] bg-[#0B101B]/60 text-[#CBD5E1]'
+                    }`}
+                  >
+                    <span
+                      className={`font-pixel mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded text-[10px] ${
+                        isOk
+                          ? 'bg-[#34D399] text-[#071018]'
+                          : 'bg-[#1D2842] text-[#94A3B

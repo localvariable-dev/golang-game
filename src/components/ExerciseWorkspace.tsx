@@ -200,4 +200,17 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                       className={`font-pixel mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded text-[10px] ${
                         isOk
                           ? 'bg-[#34D399] text-[#071018]'
-                          : 'bg-[#1D2842] text-[#94A3B
+                          : 'bg-[#1D2842] text-[#94A3B8]'
+                      }`}
+                    >
+                      {isOk ? 'OK' : idx + 1}
+                    </span>
+                    <span>{inst}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Hint & Solution Controls */}
+          <div className="mt-5 

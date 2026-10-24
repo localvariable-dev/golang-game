@@ -213,4 +213,10 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
           </div>
 
           {/* Hint & Solution Controls */}
-          <div className="mt-5 
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowHint((prev) => !prev)}
+              className="min-h-[38px] rounded-lg border border-[#232F4B] bg-[#0B101B] px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] hover:border-[#FBBF24]"
+            >
+              {showHin

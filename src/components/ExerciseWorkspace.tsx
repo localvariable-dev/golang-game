@@ -219,4 +219,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
               onClick={() => setShowHint((prev) => !prev)}
               className="min-h-[38px] rounded-lg border border-[#232F4B] bg-[#0B101B] px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] hover:border-[#FBBF24]"
             >
-              {showHin
+              {showHint ? 'Hide Hint' : 'Show Hint'}
+            </button>
+            <button
+              type="button"
+              onClick={handleLoadSolution}
+              className="min-h-[38px] rounded-lg border border-[#232F4B] bg-[#0B101B] px-3 py-1.5 text-xs font-semibold text-[#94A3B8] hover:border-[#00ADD8] hover:text-white"
+            >
+    

@@ -226,4 +226,13 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
               onClick={handleLoadSolution}
               className="min-h-[38px] rounded-lg border border-[#232F4B] bg-[#0B101B] px-3 py-1.5 text-xs font-semibold text-[#94A3B8] hover:border-[#00ADD8] hover:text-white"
             >
-    
+              Load Solution
+            </button>
+          </div>
+
+          {showHint && (
+            <div className="mt-3 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-3 text-xs leading-relaxed text-[#FDE68A]">
+              <strong className="font-pixel mr-1.5">Hint:</strong>
+              {exercise.hint}
+            </div>
+ 

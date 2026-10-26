@@ -235,4 +235,13 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
               <strong className="font-pixel mr-1.5">Hint:</strong>
               {exercise.hint}
             </div>
- 
+          )}
+        </div>
+
+        {/* Bottom Prev/Next Navigation */}
+        <div className="mt-6 flex items-center justify-between border-t border-[#232F4B] pt-4">
+          <button
+            type="button"
+            disabled={!prevExercise}
+            onClick={() => prevExercise && onSelectExercise(prevExercise.id)}
+           

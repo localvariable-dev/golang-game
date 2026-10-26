@@ -244,4 +244,9 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             type="button"
             disabled={!prevExercise}
             onClick={() => prevExercise && onSelectExercise(prevExercise.id)}
-           
+            className="min-h-[40px] rounded-lg border border-[#232F4B] bg-[#0B101B] px-3.5 py-2 text-xs font-semibold text-[#CBD5E1] hover:border-[#00ADD8] disabled:opacity-40"
+          >
+            &larr; Prev
+          </button>
+          <span className="font-pixel text-xs text-[#94A3B8]">
+            {currentIndex + 1} / {ALL_EXERCISES.lengt

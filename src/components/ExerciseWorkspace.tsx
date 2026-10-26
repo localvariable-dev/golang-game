@@ -255,4 +255,15 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             type="button"
             disabled={!nextExercise}
             onClick={() => nextExercise && onSelectExercise(nextExercise.id)}
-            className="min-h-[40px] rounded-lg border border-[#232F4B] bg-[#0B101B] px-3.5 py-2 text-xs font-semibold text-[#CBD5E1] hover:border-[#00ADD8] di
+            className="min-h-[40px] rounded-lg border border-[#232F4B] bg-[#0B101B] px-3.5 py-2 text-xs font-semibold text-[#CBD5E1] hover:border-[#00ADD8] disabled:opacity-40"
+          >
+            Next &rarr;
+          </button>
+        </div>
+      </aside>
+
+      {/* Right Pane: Code Editor + Terminal */}
+      <section className="flex w-full flex-col gap-4 lg:w-[56%]">
+        {/* Editor Card */}
+        <div className="rpg-card flex flex-1 flex-col overflow-hidden rounded-xl">
+      

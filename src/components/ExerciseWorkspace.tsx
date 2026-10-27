@@ -280,4 +280,12 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => void handleFormat()}
-                clas
+                className="min-h-[36px] rounded-md border border-[#232F4B] px-3 py-1 text-xs font-semibold text-[#CBD5E1] hover:border-[#00ADD8] hover:text-white"
+                title="Format with gofmt"
+              >
+                gofmt
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+ 

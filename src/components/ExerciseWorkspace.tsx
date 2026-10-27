@@ -270,4 +270,14 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             <div className="flex items-center gap-2">
               <span className="font-mono-code rounded bg-[#141C2E] px-2.5 py-1 text-xs font-semibold text-[#00ADD8]">
                 main.go
-              </s
+              </span>
+              <span className="hidden text-xs text-[#64748B] sm:inline">
+                Cmd/Ctrl + Enter to run
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void handleFormat()}
+                clas

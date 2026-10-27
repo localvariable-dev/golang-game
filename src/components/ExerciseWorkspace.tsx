@@ -266,4 +266,8 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
       <section className="flex w-full flex-col gap-4 lg:w-[56%]">
         {/* Editor Card */}
         <div className="rpg-card flex flex-1 flex-col overflow-hidden rounded-xl">
-      
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#232F4B] bg-[#0B101B] px-4 py-2.5">
+            <div className="flex items-center gap-2">
+              <span className="font-mono-code rounded bg-[#141C2E] px-2.5 py-1 text-xs font-semibold text-[#00ADD8]">
+                main.go
+              </s

@@ -288,4 +288,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleReset}
- 
+                className="min-h-[36px] rounded-md border border-[#232F4B] px-3 py-1 text-xs font-semibold text-[#94A3B8] hover:text-white"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                disabled={running}
+                onClick={() => void handleRun()}

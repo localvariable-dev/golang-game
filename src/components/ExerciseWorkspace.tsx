@@ -296,3 +296,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                 type="button"
                 disabled={running}
                 onClick={() => void handleRun()}
+                className="rpg-btn min-h-[36px] rounded-md bg-[#00ADD8] px-4 py-1 text-xs font-bold text-[#071018] hover:bg-[#22C1EA] disabled:opacity-60"
+              >
+                {running ? 'Running...' : 'Run Code'}
+              </button>
+            </div>
+          </div>
+
+          <div className="min-h-[260px] flex-1 overf

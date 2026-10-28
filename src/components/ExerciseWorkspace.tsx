@@ -303,4 +303,14 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             </div>
           </div>
 
-          <div className="min-h-[260px] flex-1 overf
+          <div className="min-h-[260px] flex-1 overflow-auto bg-[#282c34]">
+            <CodeMirror
+              value={code}
+              height="100%"
+              theme={oneDark}
+              extensions={[go()]}
+              onChange={handleCodeChange}
+              basicSetup={{
+                lineNumbers: true,
+                highlightActiveLineGutter: true,
+                f

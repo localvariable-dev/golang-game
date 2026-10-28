@@ -313,4 +313,14 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
               basicSetup={{
                 lineNumbers: true,
                 highlightActiveLineGutter: true,
-                f
+                foldGutter: false,
+                autocompletion: true,
+              }}
+              className="h-full text-sm"
+            />
+          </div>
+        </div>
+
+        {/* Terminal Output Card */}
+        <div className="rpg-card flex h-56 flex-col overflow-hidden rounded-xl">
+          <div className="flex items-center justify-betwee

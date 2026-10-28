@@ -337,4 +337,10 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             {running ? (
               <p className="text-[#FBBF24]">Compiling and running main.go...</p>
             ) : !runResult ? (
-              <p 
+              <p className="text-[#64748B]">
+                Click Run Code or press Cmd/Ctrl + Enter to execute your Go program.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {justPassed && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#34

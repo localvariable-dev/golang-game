@@ -328,4 +328,13 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             {runResult && (
               <span className="font-mono-code text-xs text-[#94A3B8]">
                 {runResult.ok ? 'Exit 0' : `Exit ${runResult.exitCode}`} ·{' '}
-                {ru
+                {runResult.durationMs}ms
+              </span>
+            )}
+          </div>
+
+          <div className="font-mono-code flex-1 overflow-y-auto bg-[#070A12] p-4 text-xs leading-relaxed">
+            {running ? (
+              <p className="text-[#FBBF24]">Compiling and running main.go...</p>
+            ) : !runResult ? (
+              <p 

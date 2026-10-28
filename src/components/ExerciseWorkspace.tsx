@@ -323,4 +323,9 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
 
         {/* Terminal Output Card */}
         <div className="rpg-card flex h-56 flex-col overflow-hidden rounded-xl">
-          <div className="flex items-center justify-betwee
+          <div className="flex items-center justify-between border-b border-[#232F4B] bg-[#0B101B] px-4 py-2">
+            <span className="font-pixel text-xs text-[#94A3B8]">Terminal Output</span>
+            {runResult && (
+              <span className="font-mono-code text-xs text-[#94A3B8]">
+                {runResult.ok ? 'Exit 0' : `Exit ${runResult.exitCode}`} ·{' '}
+                {ru

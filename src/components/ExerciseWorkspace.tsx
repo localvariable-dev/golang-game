@@ -350,4 +350,13 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                     {nextExercise && (
                       <button
                         type="button"
-                        onClick={() => o
+                        onClick={() => onSelectExercise(nextExercise.id)}
+                        className="rounded bg-[#34D399] px-2.5 py-1 font-sans text-xs font-bold text-[#071018]"
+                      >
+                        Next: {nextExercise.title} &rarr;
+                      </button>
+                    )}
+                  </div>
+                )}
+
+          

@@ -343,4 +343,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             ) : (
               <div className="space-y-3">
                 {justPassed && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#34
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#34D399]/60 bg-[#0F2421] px-3 py-2 text-[#34D399]">
+                    <span className="font-pixel text-xs">
+                      Quest Complete! +{exercise.xp} XP
+                    </span>
+                    {nextExercise && (
+                      <button
+                        type="button"
+                        onClick={() => o

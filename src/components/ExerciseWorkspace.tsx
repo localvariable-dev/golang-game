@@ -359,4 +359,13 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                   </div>
                 )}
 
-          
+                {runResult.stdout && (
+                  <pre className="whitespace-pre-wrap text-[#F1F5F9]">
+                    {runResult.stdout}
+                  </pre>
+                )}
+
+                {runResult.stderr && (
+                  <pre className="whitespace-pre-wrap text-[#FB7185]">
+                    {runResult.stderr}
+     

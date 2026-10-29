@@ -368,4 +368,12 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                 {runResult.stderr && (
                   <pre className="whitespace-pre-wrap text-[#FB7185]">
                     {runResult.stderr}
-     
+                  </pre>
+                )}
+
+                {runResult.ok && !runResult.stdout && !runResult.stderr && (
+                  <p className="text-[#94A3B8]">(Program exited with no output)</p>
+                )}
+
+                {runResult.ok && !justPassed && checks && (
+                  <div className="rounded-lg border borde

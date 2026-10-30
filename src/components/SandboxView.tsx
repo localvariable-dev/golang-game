@@ -57,3 +57,17 @@ export const SandboxView: React.FC = () => {
     }
   };
 
+  return (
+    <main className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-pixel text-xl text-white">Go Sandbox</h1>
+          <p className="mt-1 text-sm text-[#94A3B8]">
+            Experiment freely with goroutines, channels, structs, and the Go standard library.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor="sandbox-template" className="text-xs font-semibold text-[#94A3B8]">
+            Template:
+     

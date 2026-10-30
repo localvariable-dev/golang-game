@@ -376,4 +376,16 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
                 )}
 
                 {runResult.ok && !justPassed && checks && (
-                  <div className="rounded-lg border borde
+                  <div className="rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-2.5 text-[#FDE68A]">
+                    Compiled cleanly, but not all mission objectives matched yet. Check the
+                    objectives on the left!
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

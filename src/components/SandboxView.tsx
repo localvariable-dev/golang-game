@@ -33,4 +33,27 @@ export const SandboxView: React.FC = () => {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.c
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault();
+        void handleRun();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleRun]);
+
+  const handleTemplateChange = (id: string) => {
+    const found = SANDBOX_TEMPLATES.find((t) => t.id === id);
+    if (!found) return;
+    setSelectedTemplate(id);
+    setCode(found.code);
+    setRunResult(null);
+  };
+
+  const handleFormat = async () => {
+    const formatted = await formatGoCode(code);
+    if (formatted !== null) {
+      setCode(formatted);
+    }
+  };
+

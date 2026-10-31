@@ -86,4 +86,19 @@ export const SandboxView: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleFormat()}
-            className="min-h
+            className="min-h-[40px] rounded-lg border-2 border-[#232F4B] bg-[#141C2E] px-3 py-2 text-xs font-semibold text-[#CBD5E1] hover:border-[#00ADD8] hover:text-white"
+          >
+            gofmt
+          </button>
+          <button
+            type="button"
+            disabled={running}
+            onClick={() => void handleRun()}
+            className="rpg-btn min-h-[40px] rounded-lg bg-[#00ADD8] px-4 py-2 text-xs font-bold text-[#071018] hover:bg-[#22C1EA] disabled:opacity-60"
+          >
+            {running ? 'Running...' : 'Run Code'}
+          </button>
+        </div>
+      </div>
+
+      <div className="grid gap-4

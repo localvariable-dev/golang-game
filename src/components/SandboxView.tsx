@@ -70,4 +70,20 @@ export const SandboxView: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <label htmlFor="sandbox-template" className="text-xs font-semibold text-[#94A3B8]">
             Template:
-     
+          </label>
+          <select
+            id="sandbox-template"
+            value={selectedTemplate}
+            onChange={(e) => handleTemplateChange(e.target.value)}
+            className="min-h-[40px] rounded-lg border-2 border-[#232F4B] bg-[#141C2E] px-3 py-1.5 text-xs font-semibold text-white"
+          >
+            {SANDBOX_TEMPLATES.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => void handleFormat()}
+            className="min-h

@@ -101,4 +101,17 @@ export const SandboxView: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid gap-4
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rpg-card flex h-[480px] flex-col overflow-hidden rounded-xl">
+          <div className="flex items-center justify-between border-b border-[#232F4B] bg-[#0B101B] px-4 py-2.5">
+            <span className="font-mono-code text-xs font-semibold text-[#00ADD8]">
+              main.go
+            </span>
+            <span className="text-xs text-[#64748B]">Cmd/Ctrl + Enter</span>
+          </div>
+          <div className="flex-1 overflow-auto bg-[#282c34]">
+            <CodeMirror
+              value={code}
+              height="100%"
+              theme={oneDark}
+    

@@ -141,4 +141,23 @@ export const SandboxView: React.FC = () => {
             ) : (
               <div className="space-y-2">
                 {runResult.stdout && (
-                 
+                  <pre className="whitespace-pre-wrap text-[#F1F5F9]">
+                    {runResult.stdout}
+                  </pre>
+                )}
+                {runResult.stderr && (
+                  <pre className="whitespace-pre-wrap text-[#FB7185]">
+                    {runResult.stderr}
+                  </pre>
+                )}
+                {runResult.ok && !runResult.stdout && !runResult.stderr && (
+                  <p className="text-[#94A3B8]">(Program exited with no output)</p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+};

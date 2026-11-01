@@ -126,4 +126,19 @@ export const SandboxView: React.FC = () => {
             <span className="font-pixel text-xs text-[#94A3B8]">Output</span>
             {runResult && (
               <span className="font-mono-code text-xs text-[#94A3B8]">
-                {runResult.ok ? 'Exit 0' : `Exit ${runResult.exitCode
+                {runResult.ok ? 'Exit 0' : `Exit ${runResult.exitCode}`} ·{' '}
+                {runResult.durationMs}ms
+              </span>
+            )}
+          </div>
+          <div className="font-mono-code flex-1 overflow-y-auto bg-[#070A12] p-4 text-xs leading-relaxed">
+            {running ? (
+              <p className="text-[#FBBF24]">Compiling and running main.go...</p>
+            ) : !runResult ? (
+              <p className="text-[#64748B]">
+                Run your Go snippet to see stdout and compiler diagnostics here.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {runResult.stdout && (
+                 

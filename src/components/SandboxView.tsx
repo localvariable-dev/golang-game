@@ -114,4 +114,16 @@ export const SandboxView: React.FC = () => {
               value={code}
               height="100%"
               theme={oneDark}
-    
+              extensions={[go()]}
+              onChange={(val) => setCode(val)}
+              className="h-full text-sm"
+            />
+          </div>
+        </div>
+
+        <div className="rpg-card flex h-[480px] flex-col overflow-hidden rounded-xl">
+          <div className="flex items-center justify-between border-b border-[#232F4B] bg-[#0B101B] px-4 py-2.5">
+            <span className="font-pixel text-xs text-[#94A3B8]">Output</span>
+            {runResult && (
+              <span className="font-mono-code text-xs text-[#94A3B8]">
+                {runResult.ok ? 'Exit 0' : `Exit ${runResult.exitCode

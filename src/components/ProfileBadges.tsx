@@ -9,4 +9,14 @@ interface ProfileBadgesProps {
   onResetProgress: () => void;
 }
 
-export const ProfileBadges: React.FC<P
+export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
+  progress,
+  onUpdateUsername,
+  onResetProgress,
+}) => {
+  const [nameInput, setNameInput] = useState(progress.username);
+  const [savedNotice, setSavedNotice] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const { level, rank, currentLevelXp, nextLevelXp, percent } = getLevelInfo(progress.xp);
+  const unlockedCount = BADGES.filter((b) =

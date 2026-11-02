@@ -19,4 +19,18 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
   const [confirmReset, setConfirmReset] = useState(false);
 
   const { level, rank, currentLevelXp, nextLevelXp, percent } = getLevelInfo(progress.xp);
-  const unlockedCount = BADGES.filter((b) =
+  const unlockedCount = BADGES.filter((b) => b.isUnlocked(progress)).length;
+
+  const handleSaveName = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = nameInput.trim();
+    if (!trimmed) return;
+    onUpdateUsername(trimmed);
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 2000);
+  };
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      {/* Player Card */}
+      

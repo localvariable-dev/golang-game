@@ -33,4 +33,9 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Player Card */}
-      
+      <section className="rpg-card rounded-xl p-6 sm:p-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-[#00ADD8]/50 bg-[#0B101B]">
+              <PixelGopher className="h-14 w-14" />
+            </

@@ -47,4 +47,12 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
                 <span className="font-pixel rounded bg-[#FBBF24]/20 px-2 py-0.5 text-xs text-[#FBBF24]">
                   Lv.{level} {rank}
                 </span>
-          
+              </div>
+              <p className="mt-1 text-sm text-[#94A3B8]">
+                {progress.completedIds.length} of {ALL_EXERCISES.length} Go quests completed
+                {' · '}
+                {progress.xp} Total XP
+              </p>
+              <div className="mt-3 flex items-center gap-3">
+                <div className="h-2.5 w-48 overflow-hidden rounded-full bg-[#0B101B]">
+       

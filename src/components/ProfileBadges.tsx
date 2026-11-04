@@ -38,4 +38,13 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
           <div className="flex items-center gap-4">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-[#00ADD8]/50 bg-[#0B101B]">
               <PixelGopher className="h-14 w-14" />
-            </
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-pixel text-xl text-white sm:text-2xl">
+                  {progress.username}
+                </h1>
+                <span className="font-pixel rounded bg-[#FBBF24]/20 px-2 py-0.5 text-xs text-[#FBBF24]">
+                  Lv.{level} {rank}
+                </span>
+          

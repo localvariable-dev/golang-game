@@ -55,4 +55,16 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
               </p>
               <div className="mt-3 flex items-center gap-3">
                 <div className="h-2.5 w-48 overflow-hidden rounded-full bg-[#0B101B]">
-       
+                  <div
+                    className="h-full bg-[#FBBF24] transition-all duration-300"
+                    style={{ width: `${percent}%` }}
+                  />
+                </div>
+                <span className="font-pixel text-xs text-[#CBD5E1]">
+                  {currentLevelXp}/{nextLevelXp} XP
+                </span>
+              </div>
+            </div>
+          </div>
+
+   

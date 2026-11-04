@@ -67,4 +67,13 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
             </div>
           </div>
 
-   
+          <form onSubmit={handleSaveName} className="flex flex-col gap-2 sm:items-end">
+            <label htmlFor="adventurer-name" className="text-xs font-semibold text-[#94A3B8]">
+              Adventurer Name
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="adventurer-name"
+                type="text"
+                maxLength={24}
+          

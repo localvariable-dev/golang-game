@@ -82,4 +82,16 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
               />
               <button
                 type="submit"
-                className="rpg-btn min-h-[40px] rounded-lg bg-[#00ADD8] px-3.5 p
+                className="rpg-btn min-h-[40px] rounded-lg bg-[#00ADD8] px-3.5 py-1.5 text-xs font-bold text-[#071018] hover:bg-[#22C1EA]"
+              >
+                {savedNotice ? 'Saved' : 'Save'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      {/* Badges Vault */}
+      <section className="mt-8">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-pixel text-lg text-white">Ach

@@ -105,4 +105,10 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
             const unlocked = badge.isUnlocked(progress);
             return (
               <div
-                key={bad
+                key={badge.id}
+                className={`rpg-card flex flex-col items-start rounded-xl p-4 transition-opacity ${
+                  unlocked ? 'border-[#FBBF24]/50' : 'opacity-65'
+                }`}
+              >
+                <div className="flex w-full items-center justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#232F4B] bg-

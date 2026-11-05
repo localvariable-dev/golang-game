@@ -76,4 +76,10 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
                 id="adventurer-name"
                 type="text"
                 maxLength={24}
-          
+                value={nameInput}
+                onChange={(e) => setNameInput(e.target.value)}
+                className="min-h-[40px] rounded-lg border-2 border-[#232F4B] bg-[#0B101B] px-3 py-1.5 text-sm text-white focus:border-[#00ADD8] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rpg-btn min-h-[40px] rounded-lg bg-[#00ADD8] px-3.5 p

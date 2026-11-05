@@ -94,4 +94,15 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
       {/* Badges Vault */}
       <section className="mt-8">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-pixel text-lg text-white">Ach
+          <h2 className="font-pixel text-lg text-white">Achievement Badges</h2>
+          <span className="font-pixel text-xs text-[#FBBF24]">
+            {unlockedCount}/{BADGES.length} Unlocked
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {BADGES.map((badge) => {
+            const unlocked = badge.isUnlocked(progress);
+            return (
+              <div
+                key={bad

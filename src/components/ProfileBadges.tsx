@@ -130,4 +130,16 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
                 </div>
                 <h3 className="font-pixel mt-3 text-sm text-white">{badge.title}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
-                  {b
+                  {badge.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Reset Progress */}
+      <section className="mt-10 flex items-center justify-between rounded-xl border border-[#232F4B] bg-[#141C2E]/60 p-4">
+        <div>
+          <h3 className="text-sm font-semibold text-white">Reset Quest Progress</h3>
+          <p className="te

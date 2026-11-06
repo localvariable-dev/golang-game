@@ -121,4 +121,13 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
                   <span
                     className={`font-pixel rounded px-2 py-0.5 text-[10px] ${
                       unlocked
-                        ? 'bg-[#34D399]/20 tex
+                        ? 'bg-[#34D399]/20 text-[#34D399]'
+                        : 'bg-[#1D2842] text-[#94A3B8]'
+                    }`}
+                  >
+                    {unlocked ? 'UNLOCKED' : 'LOCKED'}
+                  </span>
+                </div>
+                <h3 className="font-pixel mt-3 text-sm text-white">{badge.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                  {b

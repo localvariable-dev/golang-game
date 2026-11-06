@@ -111,4 +111,14 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#232F4B] bg-
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#232F4B] bg-[#0B101B]">
+                    <BadgePixelIcon
+                      icon={badge.icon}
+                      unlocked={unlocked}
+                      color={badge.color}
+                    />
+                  </div>
+                  <span
+                    className={`font-pixel rounded px-2 py-0.5 text-[10px] ${
+                      unlocked
+                        ? 'bg-[#34D399]/20 tex

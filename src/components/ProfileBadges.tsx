@@ -151,3 +151,15 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
             type="button"
             onClick={() => setConfirmReset(true)}
             className="min-h-[40px] rounded-lg border border-[#FB7185]/40 px-3.5 py-2 text-xs font-semibold text-[#FB7185] hover:bg-[#FB7185]/10"
+          >
+            Reset Progress
+          </button>
+        ) : (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onResetProgress();
+                setConfirmReset(false);
+              }}
+              className="min-h-[40px] rounded-lg bg-[#FB7185] px-3.5 py-2 text-xs font-bold text-[#0B1

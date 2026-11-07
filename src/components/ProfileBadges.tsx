@@ -142,4 +142,12 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
       <section className="mt-10 flex items-center justify-between rounded-xl border border-[#232F4B] bg-[#141C2E]/60 p-4">
         <div>
           <h3 className="text-sm font-semibold text-white">Reset Quest Progress</h3>
-          <p className="te
+          <p className="text-xs text-[#94A3B8]">
+            Clears your XP, completed quests, and saved code from this browser.
+          </p>
+        </div>
+        {!confirmReset ? (
+          <button
+            type="button"
+            onClick={() => setConfirmReset(true)}
+            className="min-h-[40px] rounded-lg border border-[#FB7185]/40 px-3.5 py-2 text-xs font-semibold text-[#FB7185] hover:bg-[#FB7185]/10"

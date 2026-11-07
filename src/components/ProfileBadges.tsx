@@ -162,4 +162,20 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
                 onResetProgress();
                 setConfirmReset(false);
               }}
-              className="min-h-[40px] rounded-lg bg-[#FB7185] px-3.5 py-2 text-xs font-bold text-[#0B1
+              className="min-h-[40px] rounded-lg bg-[#FB7185] px-3.5 py-2 text-xs font-bold text-[#0B101B]"
+            >
+              Confirm Reset
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmReset(false)}
+              className="min-h-[40px] rounded-lg border border-[#232F4B] px-3 py-2 text-xs text-[#CBD5E1]"
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+};

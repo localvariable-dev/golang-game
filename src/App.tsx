@@ -23,4 +23,34 @@ function loadProgress(): PlayerProgress {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
-    const parsed = JSON.parse(raw) as
+    const parsed = JSON.parse(raw) as Partial<PlayerProgress>;
+    return {
+      ...DEFAULT_PROGRESS,
+      ...parsed,
+      completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : [],
+      savedCode:
+        parsed.savedCode && typeof parsed.savedCode === 'object' ? parsed.savedCode : {},
+    };
+  } catch {
+    return DEFAULT_PROGRESS;
+  }
+}
+
+export function App() {
+  const [progress, setProgress] = useState<PlayerProgress>(loadProgress);
+  const [activeView, setActiveView] = useState<AppView>('map');
+  const [activeExerciseId, setActiveExerciseId] = useState<string>(
+    () => loadProgress().lastActiveExerciseId || ALL_EXERCISES[0].id
+  );
+  const [compilerOk, setCompilerOk] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [progress]);
+
+  useEffect(() => {
+   

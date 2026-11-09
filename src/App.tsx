@@ -53,4 +53,32 @@ export function App() {
   }, [progress]);
 
   useEffect(() => {
-   
+    fetch('/api/health')
+      .then((res) => res.json())
+      .then((data) => setCompilerOk(Boolean(data?.ok)))
+      .catch(() => setCompilerOk(false));
+  }, []);
+
+  const handleSelectExercise = useCallback((exerciseId: string) => {
+    setActiveExerciseId(exerciseId);
+    setProgress((prev) => ({ ...prev, lastActiveExerciseId: exerciseId }));
+    setActiveView('learn');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleSaveCode = useCallback((exerciseId: string, code: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      savedCode: { ...prev.savedCode, [exerciseId]: code },
+    }));
+  }, []);
+
+  const handleCompleteExercise = useCallback((exerciseId: string, xp: number) => {
+    setProgress((prev) => {
+      if (prev.completedIds.includes(exerciseId)) {
+        return prev;
+      }
+      return {
+        ...prev,
+        xp: prev.xp + xp,
+        c

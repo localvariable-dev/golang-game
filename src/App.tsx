@@ -81,4 +81,38 @@ export function App() {
       return {
         ...prev,
         xp: prev.xp + xp,
-        c
+        completedIds: [...prev.completedIds, exerciseId],
+      };
+    });
+  }, []);
+
+  const handleRecordCompilerError = useCallback(() => {
+    setProgress((prev) => ({
+      ...prev,
+      compilerErrorsSeen: prev.compilerErrorsSeen + 1,
+    }));
+  }, []);
+
+  const handleUpdateUsername = useCallback((username: string) => {
+    setProgress((prev) => ({ ...prev, username }));
+  }, []);
+
+  const handleResetProgress = useCallback(() => {
+    setProgress(DEFAULT_PROGRESS);
+    setActiveExerciseId(ALL_EXERCISES[0].id);
+  }, []);
+
+  const activeExercise =
+    ALL_EXERCISES.find((e) => e.id === activeExerciseId) ?? ALL_EXERCISES[0];
+
+  return (
+    <div className="min-h-screen bg-[#0B101B] text-[#F1F5F9]">
+      <Navbar
+        activeView={activeView}
+        onNavigate={setActiveView}
+        progress={progress}
+        compilerOk={compilerOk}
+      />
+
+      {activeView === 'map' && (
+        <Worl

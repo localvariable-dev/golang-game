@@ -1446,4 +1446,30 @@ func main() {
           const usesRecover = /\bdefer\b/.test(code) && /\brecover\s*\(\s*\)/.test(code);
           const hasOut = stdout.trim() === 'Recovered from panic\nStill alive!';
           return {
-      
+            passed: usesRecover && hasOut,
+            checks: [
+              { label: 'Uses defer with recover()', ok: usesRecover },
+              { label: 'Recovers and prints "Still alive!"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'interfaces-embedding',
+    number: 7,
+    title: 'Interfaces & Embedding',
+    regionName: 'The Trait Pavilion',
+    subtitle: 'Master Go’s implicit interfaces, type switches, struct embedding, and error values.',
+    accentColor: '#FB923C',
+    exercises: [
+      {
+        id: 'go-7-1',
+        chapterId: 'interfaces-embedding',
+        number: '7.1',
+        title: 'Implicit Interfaces',
+        xp: 40,
+        lore: 'In Go, you never declare that a type implements an interface—if it has the methods, it belongs to the guild.',
+        concept:
+          'Interfaces in Go are satisfied **implicitly**. Any type that defin

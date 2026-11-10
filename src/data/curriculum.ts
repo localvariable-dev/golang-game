@@ -1472,4 +1472,43 @@ func main() {
         xp: 40,
         lore: 'In Go, you never declare that a type implements an interface—if it has the methods, it belongs to the guild.',
         concept:
-          'Interfaces in Go are satisfied **implicitly**. Any type that defin
+          'Interfaces in Go are satisfied **implicitly**. Any type that defines all methods listed in an interface automatically implements it.',
+        codeExample: `type Speaker interface {
+    Speak() string
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#interfaces',
+        docLabel: 'Effective Go: Interfaces',
+        instructions: [
+          'Define `type Describer interface { Describe() string }`.',
+          'Add `func (p Potion) Describe() string` returning `"Restores 50 HP"`.',
+          'Pass `Potion{}` into `announce(d Describer)` and print the result.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+type Describer interface {
+    Describe() string
+}
+
+type Potion struct{}
+
+// Implement Describe() string on Potion
+
+func announce(d Describer) {
+    fmt.Println(d.Describe())
+}
+
+func main() {
+    announce(Potion{})
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type Describer interface {
+    Describe() string
+}
+
+type Potion struct

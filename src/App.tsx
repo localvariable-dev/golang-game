@@ -115,4 +115,37 @@ export function App() {
       />
 
       {activeView === 'map' && (
-        <Worl
+        <WorldMap
+          progress={progress}
+          onSelectExercise={handleSelectExercise}
+          onOpenSandbox={() => setActiveView('sandbox')}
+        />
+      )}
+
+      {activeView === 'learn' && (
+        <ExerciseWorkspace
+          key={activeExercise.id}
+          exercise={activeExercise}
+          progress={progress}
+          onSaveCode={handleSaveCode}
+          onCompleteExercise={handleCompleteExercise}
+          onRecordCompilerError={handleRecordCompilerError}
+          onSelectExercise={handleSelectExercise}
+          onBackToMap={() => setActiveView('map')}
+        />
+      )}
+
+      {activeView === 'sandbox' && <SandboxView />}
+
+      {activeView === 'profile' && (
+        <ProfileBadges
+          progress={progress}
+          onUpdateUsername={handleUpdateUsername}
+          onResetProgress={handleResetProgress}
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;

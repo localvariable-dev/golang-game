@@ -1511,4 +1511,37 @@ type Describer interface {
     Describe() string
 }
 
-type Potion struct
+type Potion struct{}
+
+func (p Potion) Describe() string {
+    return "Restores 50 HP"
+}
+
+func announce(d Describer) {
+    fmt.Println(d.Describe())
+}
+
+func main() {
+    announce(Potion{})
+}
+`,
+        hint: 'Add `func (p Potion) Describe() string { return "Restores 50 HP" }`.',
+        validate: (stdout, code) => {
+          const hasMethod = /func\s*\(\s*\w+\s+Potion\s*\)\s*Describe\s*\(\s*\)\s*string/.test(code);
+          const hasOut = stdout.trim() === 'Restores 50 HP';
+          return {
+            passed: hasMethod && hasOut,
+            checks: [
+              { label: 'Potion implements Describer implicitly', ok: hasMethod },
+              { label: 'Outputs "Restores 50 HP"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-7-2',
+        chapterId: 'interfaces-embedding',
+        number: '7.2',
+        title: 'Type Switches',
+        xp: 45,
+        lore: 'A shapesh

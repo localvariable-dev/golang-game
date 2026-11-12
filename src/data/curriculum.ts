@@ -1544,4 +1544,35 @@ func main() {
         number: '7.2',
         title: 'Type Switches',
         xp: 45,
-        lore: 'A shapesh
+        lore: 'A shapeshifting artifact enters the Pavilion. Inspect its dynamic type at runtime.',
+        concept:
+          'A **type switch** (`switch v := x.(type)`) inspects the concrete type held inside an interface value (`any` / `interface{}`).',
+        codeExample: `switch v := x.(type) {
+case int:
+    fmt.Printf("int: %d\\n", v)
+case string:
+    fmt.Printf("string: %s\\n", v)
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#type_switch',
+        docLabel: 'Effective Go: Type Switch',
+        instructions: [
+          'Complete `inspect(x any)` using `switch v := x.(type)`.',
+          'Print `Number: <v>` for `int`, `Text: <v>` for `string`, and `Unknown` for `default`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func inspect(x any) {
+    // Use switch v := x.(type)
+    
+}
+
+func main() {
+    inspect(42)
+    inspect("Rune")
+    inspect(true)
+}
+`,
+        solutionCode: `package main
+

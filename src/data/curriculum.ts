@@ -1576,3 +1576,38 @@ func main() {
 `,
         solutionCode: `package main
 
+import "fmt"
+
+func inspect(x any) {
+    switch v := x.(type) {
+    case int:
+        fmt.Printf("Number: %d\n", v)
+    case string:
+        fmt.Printf("Text: %s\n", v)
+    default:
+        fmt.Println("Unknown")
+    }
+}
+
+func main() {
+    inspect(42)
+    inspect("Rune")
+    inspect(true)
+}
+`,
+        hint: 'Write `switch v := x.(type)` with `case int:`, `case string:`, and `default:`.',
+        validate: (stdout, code) => {
+          const hasTypeSwitch = /\.\s*\(\s*type\s*\)/.test(code);
+          const hasOut = stdout.trim() === 'Number: 42\nText: Rune\nUnknown';
+          return {
+            passed: hasTypeSwitch && hasOut,
+            checks: [
+              { label: 'Uses .(type) switch', ok: hasTypeSwitch },
+              { label: 'Prints Number: 42, Text: Rune, Unknown', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-7-3',
+        chapterId: 'inter

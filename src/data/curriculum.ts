@@ -1610,4 +1610,31 @@ func main() {
       },
       {
         id: 'go-7-3',
-        chapterId: 'inter
+        chapterId: 'interfaces-embedding',
+        number: '7.3',
+        title: 'Struct Embedding',
+        xp: 45,
+        lore: 'Go favors composition over inheritance. Embed `Stats` directly inside `Knight`!',
+        concept:
+          'When you embed a struct without a field name inside another struct, its fields and methods are **promoted** directly to the outer struct.',
+        codeExample: `type Engine struct { Power int }
+type Car struct {
+    Engine // embedded
+}
+c := Car{Engine: Engine{Power: 200}}
+fmt.Println(c.Power)`,
+        docUrl: 'https://go.dev/doc/effective_go#embedding',
+        docLabel: 'Effective Go: Embedding',
+        instructions: [
+          'Embed `Stats` inside `Knight` (without giving it a field name).',
+          'Access `k.HP` directly and call `k.Banner()` in `main()`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+type Stats struct {
+    HP int
+}
+
+func (s Stats) Ban

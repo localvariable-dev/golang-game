@@ -1637,4 +1637,49 @@ type Stats struct {
     HP int
 }
 
-func (s Stats) Ban
+func (s Stats) Banner() {
+    fmt.Printf("HP=%d\n", s.HP)
+}
+
+type Knight struct {
+    Name string
+    // Embed Stats here
+}
+
+func main() {
+    k := Knight{Name: "Arthur", Stats: Stats{HP: 150}}
+    fmt.Print(k.Name, " ")
+    k.Banner()
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type Stats struct {
+    HP int
+}
+
+func (s Stats) Banner() {
+    fmt.Printf("HP=%d\n", s.HP)
+}
+
+type Knight struct {
+    Name string
+    Stats
+}
+
+func main() {
+    k := Knight{Name: "Arthur", Stats: Stats{HP: 150}}
+    fmt.Print(k.Name, " ")
+    k.Banner()
+}
+`,
+        hint: 'Add `Stats` on its own line inside `type Knight struct { ... }`.',
+        validate: (stdout, code) => {
+          const hasEmbed = /type\s+Knight\s+struct\s*\{[\s\S]*\bStats\b/.test(code);
+          const hasOut = stdout.trim() === 'Arthur HP=150';
+          return {
+            passed: hasEmbed && hasOut,
+            checks: [
+              { label: 'Em

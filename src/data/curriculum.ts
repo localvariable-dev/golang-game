@@ -1704,4 +1704,47 @@ func (e NotFoundError) Error() string {
 }`,
         docUrl: 'https://go.dev/doc/effective_go#errors',
         docLabel: 'Effective Go: Errors',
-        in
+        instructions: [
+          'Implement `func (e QuestError) Error() string` returning `fmt.Sprintf("Code %d: %s", e.Code, e.Msg)`.',
+          'Call `enterDungeon(1)` in `main()`, check `if err != nil`, and print `err`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+type QuestError struct {
+    Code int
+    Msg  string
+}
+
+// Implement Error() string on QuestError
+
+func enterDungeon(level int) error {
+    if level < 5 {
+        return QuestError{Code: 403, Msg: "Level too low"}
+    }
+    return nil
+}
+
+func main() {
+    if err := enterDungeon(1); err != nil {
+        fmt.Println(err)
+    }
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type QuestError struct {
+    Code int
+    Msg  string
+}
+
+func (e QuestError) Error() string {
+    return fmt.Sprintf("Code %d: %s", e.Code, e.Msg)
+}
+
+func enterDungeon(level int) error {
+    if level < 5 {
+        return QuestError{Code: 403, M

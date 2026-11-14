@@ -1747,4 +1747,35 @@ func (e QuestError) Error() string {
 
 func enterDungeon(level int) error {
     if level < 5 {
-        return QuestError{Code: 403, M
+        return QuestError{Code: 403, Msg: "Level too low"}
+    }
+    return nil
+}
+
+func main() {
+    if err := enterDungeon(1); err != nil {
+        fmt.Println(err)
+    }
+}
+`,
+        hint: 'Add `func (e QuestError) Error() string { return fmt.Sprintf("Code %d: %s", e.Code, e.Msg) }`.',
+        validate: (stdout, code) => {
+          const hasErrorMethod = /func\s*\(\s*\w+\s+QuestError\s*\)\s*Error\s*\(\s*\)\s*string/.test(code);
+          const hasOut = stdout.trim() === 'Code 403: Level too low';
+          return {
+            passed: hasErrorMethod && hasOut,
+            checks: [
+              { label: 'QuestError implements error interface', ok: hasErrorMethod },
+              { label: 'Outputs "Code 403: Level too low"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'modern-generics',
+    number: 8,
+    title: 'Modern Go & Generics',
+    regionName: 'Type-Safe Observatory',
+    subtit

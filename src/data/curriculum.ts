@@ -1682,4 +1682,26 @@ func main() {
           return {
             passed: hasEmbed && hasOut,
             checks: [
-              { label: 'Em
+              { label: 'Embeds Stats in Knight', ok: hasEmbed },
+              { label: 'Promotes Banner() and prints "Arthur HP=150"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-7-4',
+        chapterId: 'interfaces-embedding',
+        number: '7.4',
+        title: 'Boss: Custom Error Values',
+        xp: 65,
+        isBoss: true,
+        lore: 'Errors are values in Go! Forge a custom `QuestError` type that satisfies the built-in `error` interface.',
+        concept:
+          'Any type with an `Error() string` method implements Go’s built-in `error` interface. Functions return `(result, error)` and callers check `if err != nil`.',
+        codeExample: `type NotFoundError struct{ Item string }
+func (e NotFoundError) Error() string {
+    return "missing: " + e.Item
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#errors',
+        docLabel: 'Effective Go: Errors',
+        in

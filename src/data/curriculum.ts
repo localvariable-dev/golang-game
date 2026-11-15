@@ -1797,4 +1797,39 @@ func main() {
         docLabel: 'Go Docs: Generics Tutorial',
         instructions: [
           'Write `func First[T any](items []T) T` returning `items[0]`.',
-          'Call `First` on both `[]string{"Go", 
+          'Call `First` on both `[]string{"Go", "Rust"}` and `[]int{100, 200}` and print them.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+// Write generic First[T any](items []T) T
+
+func main() {
+    langs := []string{"Go", "Rust"}
+    scores := []int{100, 200}
+    fmt.Println(First(langs), First(scores))
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func First[T any](items []T) T {
+    return items[0]
+}
+
+func main() {
+    langs := []string{"Go", "Rust"}
+    scores := []int{100, 200}
+    fmt.Println(First(langs), First(scores))
+}
+`,
+        hint: 'Write `func First[T any](items []T) T { return items[0] }`.',
+        validate: (stdout, code) => {
+          const hasGeneric = /func\s+First\s*\[\s*T\s+any\s*\]/.test(code);
+          const hasOut = stdout.trim() === 'Go 100';
+          return {
+            passed: hasGeneric && hasOut,
+            checks: [
+              { label: 'Defines generic First[T any]', ok:

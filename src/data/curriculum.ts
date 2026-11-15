@@ -1778,4 +1778,23 @@ func main() {
     number: 8,
     title: 'Modern Go & Generics',
     regionName: 'Type-Safe Observatory',
-    subtit
+    subtitle: 'Write reusable generic functions, type constraints, Stringers, and concurrent fan-out.',
+    accentColor: '#2DD4BF',
+    exercises: [
+      {
+        id: 'go-8-1',
+        chapterId: 'modern-generics',
+        number: '8.1',
+        title: 'Generic Functions',
+        xp: 45,
+        lore: 'At the Observatory, you craft a single telescope function that works on slices of any type.',
+        concept:
+          'Go 1.18+ supports **type parameters** in square brackets: `func First[T any](items []T) T`. Type inference lets you call `First(names)` without specifying `[string]`.',
+        codeExample: `func Identity[T any](v T) T {
+    return v
+}`,
+        docUrl: 'https://go.dev/doc/tutorial/generics',
+        docLabel: 'Go Docs: Generics Tutorial',
+        instructions: [
+          'Write `func First[T any](items []T) T` returning `items[0]`.',
+          'Call `First` on both `[]string{"Go", 

@@ -1913,4 +1913,45 @@ func main() {
         codeExample: `func (r Rune) String() string {
     return fmt.Sprintf("[%s +%d]", r.Name, r.Power)
 }`,
-        docUrl: 'https://go.dev/doc/effecti
+        docUrl: 'https://go.dev/doc/effective_go#printing',
+        docLabel: 'Effective Go: Printing',
+        instructions: [
+          'Implement `func (r Rune) String() string` on `Rune`.',
+          'Return `fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power)` so `fmt.Println(r)` prints `Rune(Spark:99)`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+type Rune struct {
+    Name  string
+    Power int
+}
+
+// Implement String() string on Rune
+
+func main() {
+    r := Rune{Name: "Spark", Power: 99}
+    fmt.Println(r)
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type Rune struct {
+    Name  string
+    Power int
+}
+
+func (r Rune) String() string {
+    return fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power)
+}
+
+func main() {
+    r := Rune{Name: "Spark", Power: 99}
+    fmt.Println(r)
+}
+`,
+        hint: 'Add `func (r Rune) String() string { return fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power) }`.',
+        validate: (stdout, code) 

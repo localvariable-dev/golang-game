@@ -1856,4 +1856,38 @@ func main() {
         docLabel: 'Go Docs: Type Constraints',
         instructions: [
           'Write `func SumNumbers[K comparable, V int64 | float64](m map[K]V) V`.',
-          'Sum `ints` and `floats` in `main()` and print
+          'Sum `ints` and `floats` in `main()` and print `42 15.5`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+// Write SumNumbers[K comparable, V int64 | float64](m map[K]V) V
+
+func main() {
+    ints := map[string]int64{"a": 20, "b": 22}
+    floats := map[string]float64{"x": 10.5, "y": 5.0}
+    fmt.Println(SumNumbers(ints), SumNumbers(floats))
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func SumNumbers[K comparable, V int64 | float64](m map[K]V) V {
+    var sum V
+    for _, v := range m {
+        sum += v
+    }
+    return sum
+}
+
+func main() {
+    ints := map[string]int64{"a": 20, "b": 22}
+    floats := map[string]float64{"x": 10.5, "y": 5.0}
+    fmt.Println(SumNumbers(ints), SumNumbers(floats))
+}
+`,
+        hint: 'Declare `var sum V`, loop `for _, v := range m { sum += v }`, and `return sum`.',
+        validate: (stdout, code) => {
+          const hasConstraint = /comparable/.test(code) && /int64\s*\|\s*float64/.tes

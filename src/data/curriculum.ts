@@ -1890,4 +1890,27 @@ func main() {
 `,
         hint: 'Declare `var sum V`, loop `for _, v := range m { sum += v }`, and `return sum`.',
         validate: (stdout, code) => {
-          const hasConstraint = /comparable/.test(code) && /int64\s*\|\s*float64/.tes
+          const hasConstraint = /comparable/.test(code) && /int64\s*\|\s*float64/.test(code);
+          const hasOut = stdout.trim() === '42 15.5';
+          return {
+            passed: hasConstraint && hasOut,
+            checks: [
+              { label: 'Uses comparable and int64 | float64 constraint', ok: hasConstraint },
+              { label: 'Outputs "42 15.5"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-8-3',
+        chapterId: 'modern-generics',
+        number: '8.3',
+        title: 'The Stringer Interface',
+        xp: 50,
+        lore: 'Teach `fmt.Println` how to display your custom `Rune` type automatically.',
+        concept:
+          'Effective Go highlights `fmt.Stringer`: if a type implements `String() string`, the `fmt` package uses it whenever printing that value.',
+        codeExample: `func (r Rune) String() string {
+    return fmt.Sprintf("[%s +%d]", r.Name, r.Power)
+}`,
+        docUrl: 'https://go.dev/doc/effecti

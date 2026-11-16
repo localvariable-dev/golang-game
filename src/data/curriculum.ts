@@ -1832,4 +1832,28 @@ func main() {
           return {
             passed: hasGeneric && hasOut,
             checks: [
-              { label: 'Defines generic First[T any]', ok:
+              { label: 'Defines generic First[T any]', ok: hasGeneric },
+              { label: 'Outputs "Go 100"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-8-2',
+        chapterId: 'modern-generics',
+        number: '8.2',
+        title: 'Type Constraints',
+        xp: 50,
+        lore: 'Restrict a generic sum function to numeric types using union constraints.',
+        concept:
+          'You can constrain type parameters with `comparable` (for map keys) and type unions like `int64 | float64`.',
+        codeExample: `func SumNumbers[K comparable, V int64 | float64](m map[K]V) V {
+    var s V
+    for _, v := range m { s += v }
+    return s
+}`,
+        docUrl: 'https://go.dev/doc/tutorial/generics',
+        docLabel: 'Go Docs: Type Constraints',
+        instructions: [
+          'Write `func SumNumbers[K comparable, V int64 | float64](m map[K]V) V`.',
+          'Sum `ints` and `floats` in `main()` and print

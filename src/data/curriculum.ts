@@ -2014,4 +2014,34 @@ func main() {
     for i := 0; i < 3; i++ {
         total += <-ch
     }
-    fmt.Printf("Total: %d
+    fmt.Printf("Total: %d\n", total)
+}
+`,
+        hint: 'Pass `i` as an argument `go func(n int) { ch <- n * n }(i)`, then loop 3 times adding `<-ch` to `total`.',
+        validate: (stdout, code) => {
+          const hasGoAndChan = /\bgo\s+func/.test(code) && /<-/.test(code);
+          const hasOut = stdout.trim() === 'Total: 14';
+          return {
+            passed: hasGoAndChan && hasOut,
+            checks: [
+              { label: 'Uses goroutines and channel communication', ok: hasGoAndChan },
+              { label: 'Outputs "Total: 14"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+];
+
+export const ALL_EXERCISES = CHAPTERS.flatMap((c) => c.exercises);
+
+export function getLevelInfo(xp: number): {
+  level: number;
+  rank: RankTier;
+  currentLevelXp: number;
+  nextLevelXp: number;
+  percent: number;
+} {
+  // 100 XP per level, capped at level 25 (matching Codédex's 1–25 tier curve)
+  c

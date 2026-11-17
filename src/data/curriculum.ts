@@ -1975,4 +1975,43 @@ func main() {
         isBoss: true,
         lore: 'Embody Go’s famous proverb from Effective Go: "Do not communicate by sharing memory; instead, share memory by communicating."',
         concept:
-          'Spawn multiple goroutines that compute values and send results over a shared channel, then aggregate them in `main()`.
+          'Spawn multiple goroutines that compute values and send results over a shared channel, then aggregate them in `main()`.',
+        codeExample: `ch := make(chan int, 3)
+for i := 1; i <= 3; i++ {
+    go func(n int) { ch <- n * n }(i)
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#concurrency',
+        docLabel: 'Effective Go: Concurrency',
+        instructions: [
+          'Spawn 3 goroutines for `i := 1; i <= 3; i++`, each sending `i * i` into `ch`.',
+          'Receive 3 values from `ch`, sum them (`1 + 4 + 9 = 14`), and print `Total: 14`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan int, 3)
+
+    // Launch 3 goroutines sending i*i into ch, then sum 3 results
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan int, 3)
+
+    for i := 1; i <= 3; i++ {
+        go func(n int) {
+            ch <- n * n
+        }(i)
+    }
+
+    total := 0
+    for i := 0; i < 3; i++ {
+        total += <-ch
+    }
+    fmt.Printf("Total: %d

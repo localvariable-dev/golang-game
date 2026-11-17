@@ -1954,4 +1954,25 @@ func main() {
 }
 `,
         hint: 'Add `func (r Rune) String() string { return fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power) }`.',
-        validate: (stdout, code) 
+        validate: (stdout, code) => {
+          const hasStringer = /func\s*\(\s*\w+\s+Rune\s*\)\s*String\s*\(\s*\)\s*string/.test(code);
+          const hasOut = stdout.trim() === 'Rune(Spark:99)';
+          return {
+            passed: hasStringer && hasOut,
+            checks: [
+              { label: 'Implements fmt.Stringer on Rune', ok: hasStringer },
+              { label: 'Outputs "Rune(Spark:99)"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-8-4',
+        chapterId: 'modern-generics',
+        number: '8.4',
+        title: 'Final Boss: Concurrent Fan-Out',
+        xp: 80,
+        isBoss: true,
+        lore: 'Embody Go’s famous proverb from Effective Go: "Do not communicate by sharing memory; instead, share memory by communicating."',
+        concept:
+          'Spawn multiple goroutines that compute values and send results over a shared channel, then aggregate them in `main()`.

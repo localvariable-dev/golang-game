@@ -2044,4 +2044,31 @@ export function getLevelInfo(xp: number): {
   percent: number;
 } {
   // 100 XP per level, capped at level 25 (matching Codédex's 1–25 tier curve)
-  c
+  const level = Math.min(25, Math.floor(xp / 100) + 1);
+  const currentLevelXp = xp % 100;
+  const nextLevelXp = 100;
+  const percent = level === 25 ? 100 : Math.min(100, Math.round((currentLevelXp / nextLevelXp) * 100));
+
+  let rank: RankTier = 'Bronze';
+  if (level >= 21) rank = 'Diamond';
+  else if (level >= 16) rank = 'Platinum';
+  else if (level >= 11) rank = 'Gold';
+  else if (level >= 6) rank = 'Silver';
+
+  return { level, rank, currentLevelXp, nextLevelXp, percent };
+}
+
+export const BADGES: Badge[] = [
+  {
+    id: 'hello-gopher',
+    title: 'Hello, Gopher!',
+    description: 'Complete your very first Go exercise in Gopheria.',
+    icon: 'gopher',
+    color: '#00ADD8',
+    isUnlocked: (p: PlayerProgress) => p.completedIds.length >= 1,
+  },
+  {
+    id: 'meadow-explorer',
+    title: 'Meadow Explorer',
+    description: 'Complete all 4 quests in Chapter 1: Hello, Gopheria.',
+    icon: 'emerald

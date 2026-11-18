@@ -2100,4 +2100,31 @@ export const BADGES: Badge[] = [
     description: 'Complete all 4 quests in Chapter 4: The Function Sanctum.',
     icon: 'wand',
     color: '#A78BFA',
-    isUnlo
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[3].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'concurrency-commander',
+    title: 'Concurrency Commander',
+    description: 'Conquer goroutines, channels, and select in Chapter 5.',
+    icon: 'bolt',
+    color: '#00ADD8',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[4].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'bug-squasher',
+    title: 'Bug Squasher',
+    description: 'Encounter a Go compiler error and keep coding.',
+    icon: 'bug',
+    color: '#FB7185',
+    isUnlocked: (p: PlayerProgress) => p.compilerErrorsSeen >= 1 && p.completedIds.length >= 1,
+  },
+  {
+    id: 'idiom-scribe',
+    title: 'Idiom Scribe',
+    description: 'Complete Chapter 6: Effective Go Idioms & Lifecycle.',
+    icon: 'scroll',
+    color: '#F472B6',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[5].exerc

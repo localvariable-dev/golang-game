@@ -2071,4 +2071,33 @@ export const BADGES: Badge[] = [
     id: 'meadow-explorer',
     title: 'Meadow Explorer',
     description: 'Complete all 4 quests in Chapter 1: Hello, Gopheria.',
-    icon: 'emerald
+    icon: 'emerald',
+    color: '#34D399',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[0].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'citadel-guardian',
+    title: 'Control Master',
+    description: 'Complete all 4 quests in Chapter 2: The Control Citadel.',
+    icon: 'shield',
+    color: '#38BDF8',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[1].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'data-smith',
+    title: 'Data Smith',
+    description: 'Complete all 4 quests in Chapter 3: The Data Forge.',
+    icon: 'anvil',
+    color: '#F59E0B',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[2].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'pointer-wizard',
+    title: 'Pointer Wizard',
+    description: 'Complete all 4 quests in Chapter 4: The Function Sanctum.',
+    icon: 'wand',
+    color: '#A78BFA',
+    isUnlo

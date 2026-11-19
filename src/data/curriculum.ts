@@ -2210,4 +2210,55 @@ type Spell struct {
 }
 
 func (s Spell) Cast() {
-    fmt.Printf(
+    fmt.Printf("Casting %s (-%d Mana)\\n", s.Name, s.Cost)
+}
+
+func main() {
+    fireball := Spell{Name: "Gopher Beam", Cost: 15}
+    fireball.Cast()
+}
+`,
+  },
+  {
+    id: 'interfaces',
+    label: 'Interfaces & Embedding',
+    code: `package main
+
+import "fmt"
+
+type Named struct{ Name string }
+func (n Named) String() string { return "Hero: " + n.Name }
+
+type Paladin struct{ Named }
+
+func main() {
+    p := Paladin{Named: Named{Name: "Gopher"}}
+    fmt.Println(p)
+}
+`,
+  },
+  {
+    id: 'generics',
+    label: 'Go Generics',
+    code: `package main
+
+import "fmt"
+
+func Filter[T any](items []T, keep func(T) bool) []T {
+    var out []T
+    for _, item := range items {
+        if keep(item) {
+            out = append(out, item)
+        }
+    }
+    return out
+}
+
+func main() {
+    nums := []int{1, 2, 3, 4, 5, 6}
+    evens := Filter(nums, func(n int) bool { return n%2 == 0 })
+    fmt.Println("Evens:", evens)
+}
+`,
+  },
+];

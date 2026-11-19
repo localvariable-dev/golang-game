@@ -2127,4 +2127,31 @@ export const BADGES: Badge[] = [
     icon: 'scroll',
     color: '#F472B6',
     isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[5].exerc
+      CHAPTERS[5].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'interface-architect',
+    title: 'Interface Architect',
+    description: 'Master implicit interfaces, embedding, and errors in Chapter 7.',
+    icon: 'layers',
+    color: '#FB923C',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[6].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'generic-sage',
+    title: 'Generic Sage',
+    description: 'Complete Chapter 8: Modern Go & Generics.',
+    icon: 'prism',
+    color: '#2DD4BF',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[7].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'grand-gopher',
+    title: 'Grandmaster of Go',
+    description: 'Complete every single quest across all 8 regions of Gopheria.',
+    icon: 'crown',
+    color: '#FBBF24',
+    isUnlocked: (p: PlayerProgress) =>
+      ALL_EXERCISES.every((e) => p.complete

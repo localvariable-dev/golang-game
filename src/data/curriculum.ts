@@ -2154,4 +2154,60 @@ export const BADGES: Badge[] = [
     icon: 'crown',
     color: '#FBBF24',
     isUnlocked: (p: PlayerProgress) =>
-      ALL_EXERCISES.every((e) => p.complete
+      ALL_EXERCISES.every((e) => p.completedIds.includes(e.id)),
+  },
+];
+
+export const SANDBOX_TEMPLATES: { id: string; label: string; code: string }[] = [
+  {
+    id: 'hello',
+    label: 'Hello Gopher',
+    code: `package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Welcome to the Codédex Go Sandbox!")
+}
+`,
+  },
+  {
+    id: 'goroutines',
+    label: 'Goroutines & Channels',
+    code: `package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func worker(id int, ch chan string) {
+    time.Sleep(time.Duration(id*25) * time.Millisecond)
+    ch <- fmt.Sprintf("Worker %d finished", id)
+}
+
+func main() {
+    ch := make(chan string, 3)
+    for i := 1; i <= 3; i++ {
+        go worker(i, ch)
+    }
+    for i := 1; i <= 3; i++ {
+        fmt.Println(<-ch)
+    }
+}
+`,
+  },
+  {
+    id: 'structs',
+    label: 'Structs & Methods',
+    code: `package main
+
+import "fmt"
+
+type Spell struct {
+    Name string
+    Cost int
+}
+
+func (s Spell) Cast() {
+    fmt.Printf(

@@ -19,4 +19,31 @@ function checkBasicSyntax(code: string): string | null {
     if (ch === '}') braces--;
     if (ch === '(') parens++;
     if (ch === ')') parens--;
-    if (braces < 0) return 'main.go: synta
+    if (braces < 0) return 'main.go: syntax error: unexpected }';
+    if (parens < 0) return 'main.go: syntax error: unexpected )';
+  }
+  if (braces !== 0) return 'main.go: syntax error: unexpected EOF, expecting }';
+  if (parens !== 0) return 'main.go: syntax error: unexpected EOF, expecting )';
+  return null;
+}
+
+function normalizeCode(s: string): string {
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function simulateGoExecution(code: string): RunResult {
+  const start = performance.now();
+  const syntaxErr = checkBasicSyntax(code);
+  if (syntaxErr) {
+    return {
+      ok: false,
+      stdout: '',
+      stderr: syntaxErr,
+      exitCode: 1,
+      durationMs: Math.max(4, Math.round(performance.now() - start)),
+    };
+  }
+
+  const norm = normalizeCode(code);
+
+  // Check against known curriculum sol

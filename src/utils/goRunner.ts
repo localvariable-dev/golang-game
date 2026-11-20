@@ -89,4 +89,29 @@ function simulateGoExecution(code: string): RunResult {
         stdout: knownOutputs[ex.id],
         stderr: '',
         exitCode: 0,
-        duratio
+        durationMs: Math.max(8, Math.round(performance.now() - start)),
+      };
+    }
+  }
+
+  const sandboxOutputs: Record<string, string> = {
+    hello: 'Welcome to the Codédex Go Sandbox!\n',
+    goroutines: 'Worker 1 finished\nWorker 2 finished\nWorker 3 finished\n',
+    structs: 'Casting Gopher Beam (-15 Mana)\n',
+    interfaces: 'Hero: Gopher\n',
+    generics: 'Evens: [2 4 6]\n',
+  };
+
+  for (const tpl of SANDBOX_TEMPLATES) {
+    if (normalizeCode(tpl.code) === norm && sandboxOutputs[tpl.id]) {
+      return {
+        ok: true,
+        stdout: sandboxOutputs[tpl.id],
+        stderr: '',
+        exitCode: 0,
+        durationMs: Math.max(8, Math.round(performance.now() - start)),
+      };
+    }
+  }
+
+  // Generic fmt.Println("...") / defer fmt.Println("...") evaluator

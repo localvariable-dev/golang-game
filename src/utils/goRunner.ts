@@ -114,4 +114,31 @@ function simulateGoExecution(code: string): RunResult {
     }
   }
 
-  // Generic fmt.Println("...") / defer fmt.Println("...") evaluator
+  // Generic fmt.Println("...") / defer fmt.Println("...") evaluator for custom user code
+  const lines = stripComments(code).split('\n');
+  const out: string[] = [];
+  const deferred: string[] = [];
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    const deferMatch = line.match(/^defer\s+fmt\.Println\s*\(\s*"([^"]*)"\s*\)/);
+    if (deferMatch) {
+      deferred.push(deferMatch[1]);
+      continue;
+    }
+    const printMatch = line.match(/^fmt\.Println\s*\(\s*"([^"]*)"\s*\)/);
+    if (printMatch) {
+      out.push(printMatch[1]);
+    }
+  }
+
+  for (let i = deferred.length - 1; i >= 0; i--) {
+    out.push(deferred[i]);
+  }
+
+  return {
+    ok: true,
+    stdout: out.length > 0 ? out.join('\n') + '\n' : '',
+    stderr: '',
+    exitCode: 0,
+    durationMs: Math.max(6, Math.round(performance.now() - start)),

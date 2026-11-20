@@ -46,4 +46,22 @@ function simulateGoExecution(code: string): RunResult {
 
   const norm = normalizeCode(code);
 
-  // Check against known curriculum sol
+  // Check against known curriculum solutions & sandbox templates for exact output
+  const knownOutputs: Record<string, string> = {
+    'go-1-1': 'Hello, Gopheria!\n',
+    'go-1-2': 'Gopher 1\n',
+    'go-1-3': 'Potion: Mana | Potency: 12.5 | Ready: true\n',
+    'go-1-4': 'Remaining gold: 85\n',
+    'go-2-1': 'Cross the bridge!\n',
+    'go-2-2': 'Binary Hammer\n',
+    'go-2-3': 'Strike 1\nStrike 2\nStrike 3\nStrike 4\nStrike 5\n',
+    'go-2-4': '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n',
+    'go-3-1': '[Sword Potion Shield] 3\n',
+    'go-3-2': 'Total power: 100\n',
+    'go-3-3': '3 2\n',
+    'go-3-4': 'Gopher has 120 HP\n',
+    'go-4-1': '3 2\n',
+    'go-4-2': '43\n',
+    'go-4-3': '85\n',
+    'go-4-4': 'Pixel is now level 2\n',
+    'go-5-1': 'Clone ready!\n',

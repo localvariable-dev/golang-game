@@ -65,3 +65,28 @@ function simulateGoExecution(code: string): RunResult {
     'go-4-3': '85\n',
     'go-4-4': 'Pixel is now level 2\n',
     'go-5-1': 'Clone ready!\n',
+    'go-5-2': 'Signal Received\n',
+    'go-5-3': '10\n20\n30\n',
+    'go-5-4': 'Fast portal won!\n',
+    'go-6-1': 'Gopher\n',
+    'go-6-2': 'Third\nSecond\nFirst\n',
+    'go-6-3': '0 0 5\n',
+    'go-6-4': 'Recovered from panic\nStill alive!\n',
+    'go-7-1': 'Restores 50 HP\n',
+    'go-7-2': 'Number: 42\nText: Rune\nUnknown\n',
+    'go-7-3': 'Arthur HP=150\n',
+    'go-7-4': 'Code 403: Level too low\n',
+    'go-8-1': 'Go 100\n',
+    'go-8-2': '42 15.5\n',
+    'go-8-3': 'Rune(Spark:99)\n',
+    'go-8-4': 'Total: 14\n',
+  };
+
+  for (const ex of ALL_EXERCISES) {
+    if (normalizeCode(ex.solutionCode) === norm && knownOutputs[ex.id]) {
+      return {
+        ok: true,
+        stdout: knownOutputs[ex.id],
+        stderr: '',
+        exitCode: 0,
+        duratio

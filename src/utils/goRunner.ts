@@ -142,3 +142,29 @@ function simulateGoExecution(code: string): RunResult {
     stderr: '',
     exitCode: 0,
     durationMs: Math.max(6, Math.round(performance.now() - start)),
+  };
+}
+
+export async function runGoCode(code: string): Promise<RunResult> {
+  try {
+    const res = await fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      return (await res.json()) as RunResult;
+    }
+  } catch {
+    // Static hosting (GitHub Pages): fall back to browser Go simulator
+  }
+  return simulateGoExecution(code);
+}
+
+export async function formatGoCode(code: string): Promise<string | null> {
+  try {
+    const res = await fetch('/api/format', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      

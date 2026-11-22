@@ -167,4 +167,31 @@ export async function formatGoCode(code: string): Promise<string | null> {
     const res = await fetch('/api/format', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      
+      body: JSON.stringify({ code }),
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const data = await res.json();
+      if (data?.ok && typeof data.formatted === 'string') {
+        return data.formatted;
+      }
+    }
+  } catch {
+    // Static hosting fallback: basic indentation formatter
+  }
+
+  let indent = 0;
+  const formattedLines = code.split('\n').map((raw) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    if (trimmed.startsWith('}')) {
+      indent = Math.max(0, indent - 1);
+    }
+    const line = '\t'.repeat(indent) + trimmed;
+    if (trimmed.endsWith('{')) {
+      indent++;
+    }
+    return line;
+  });
+  return formattedLines.join('\n');
+}

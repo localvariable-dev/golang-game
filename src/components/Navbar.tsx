@@ -34,12 +34,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={() => onNavigate('map')}
             className="flex items-center gap-2.5 text-left"
-            aria-label="Codédex Go Home"
+            aria-label="Code-Wild Go Home"
           >
             <PixelGopher className="h-9 w-9 shrink-0" />
             <div>
               <span className="font-pixel block text-base tracking-tight text-white">
-                Codédex
+                Code-Wild
               </span>
               <span className="font-pixel block text-[11px] text-[#00ADD8]">
                 Go Edition
@@ -101,7 +101,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="text-left">
               <div className="flex items-center gap-2">
                 <span className="font-pixel text-xs text-[#FBBF24]">Lv.{level}</span>
-                <span className="text-xs font-semibold text-[#CBD5E1]">{rank}</span>
+                <span className="text-xs font-semibold text-[#CBD5E1]">
+                  {progress.username} · {rank}
+                </span>
               </div>
               <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-[#0B101B]">
                 <div

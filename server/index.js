@@ -48,10 +48,10 @@ app.post('/api/run', async (req, res) => {
   const start = Date.now();
 
   try {
-    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedex-go-'));
+    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'code-wild-go-'));
     await fs.writeFile(
       path.join(tmpDir, 'go.mod'),
-      'module codedex/quest\n\ngo 1.21\n',
+      'module codewild/quest\n\ngo 1.21\n',
       'utf8'
     );
     await fs.writeFile(path.join(tmpDir, 'main.go'), code, 'utf8');
@@ -150,5 +150,5 @@ app.post('/api/format', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Codédex Go runner listening on http://localhost:${PORT}`);
+  console.log(`Code-Wild Go runner listening on http://localhost:${PORT}`);
 });

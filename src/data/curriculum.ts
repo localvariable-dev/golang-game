@@ -3949,7 +3949,7 @@ export const SANDBOX_TEMPLATES: { id: string; label: string; code: string }[] = 
 import "fmt"
 
 func main() {
-    fmt.Println("Welcome to the Codédex Go Sandbox!")
+    fmt.Println("Welcome to the Code-Wild Go Sandbox!")
 }
 `,
   },

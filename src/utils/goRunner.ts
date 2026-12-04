@@ -115,7 +115,7 @@ function simulateGoExecution(code: string): RunResult {
   }
 
   const sandboxOutputs: Record<string, string> = {
-    hello: 'Welcome to the Codédex Go Sandbox!\n',
+    hello: 'Welcome to the Code-Wild Go Sandbox!\n',
     goroutines: 'Worker 1 finished\nWorker 2 finished\nWorker 3 finished\n',
     structs: 'Casting Gopher Beam (-15 Mana)\n',
     interfaces: 'Hero: Gopher\n',

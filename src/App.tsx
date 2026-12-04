@@ -4,14 +4,16 @@ import { Navbar } from './components/Navbar';
 import type { AppView } from './components/Navbar';
 import { ProfileBadges } from './components/ProfileBadges';
 import { SandboxView } from './components/SandboxView';
+import { WelcomeModal } from './components/WelcomeModal';
 import { WorldMap } from './components/WorldMap';
 import { ALL_EXERCISES } from './data/curriculum';
 import type { PlayerProgress } from './types';
 
-const STORAGE_KEY = 'codedex-go-progress-v1';
+const STORAGE_KEY = 'code-wild-go-progress-v1';
 
 const DEFAULT_PROGRESS: PlayerProgress = {
   username: 'Gopher',
+  hasOnboarded: false,
   xp: 0,
   completedIds: [],
   savedCode: {},
@@ -94,7 +96,7 @@ export function App() {
   }, []);
 
   const handleUpdateUsername = useCallback((username: string) => {
-    setProgress((prev) => ({ ...prev, username }));
+    setProgress((prev) => ({ ...prev, username, hasOnboarded: true }));
   }, []);
 
   const handleResetProgress = useCallback(() => {
@@ -143,6 +145,10 @@ export function App() {
           onUpdateUsername={handleUpdateUsername}
           onResetProgress={handleResetProgress}
         />
+      )}
+
+      {!progress.hasOnboarded && (
+        <WelcomeModal onSubmitName={handleUpdateUsername} />
       )}
     </div>
   );

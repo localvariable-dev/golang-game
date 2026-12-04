@@ -50,6 +50,7 @@ export interface Badge {
 
 export interface PlayerProgress {
   username: string;
+  hasOnboarded: boolean;
   xp: number;
   completedIds: string[];
   savedCode: Record<string, string>;

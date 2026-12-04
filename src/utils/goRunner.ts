@@ -80,6 +80,18 @@ function simulateGoExecution(code: string): RunResult {
     'go-8-2': '42 15.5\n',
     'go-8-3': 'Rune(Spark:99)\n',
     'go-8-4': 'Total: 14\n',
+    'go-9-1': '{"name":"Gopher","level":9}\n',
+    'go-9-2': 'Quest: Build API (100 XP)\n',
+    'go-9-3': '201 {"status":"ok"}\n',
+    'go-9-4': 'Hero ID: 42\n',
+    'go-10-1': 'Gopheria OK\n',
+    'go-10-2': 'req-777\n',
+    'go-10-3': '<p>&lt;script&gt;xss&lt;/script&gt;</p>\n',
+    'go-10-4': '504 Request Timed Out\n',
+    'go-11-1': '[{"name":"Merlin","role":"mage"}]\n',
+    'go-11-2': '150\n',
+    'go-11-3': '404 {"error":"quest not found"}\n',
+    'go-11-4': 'POST=201 GET=[{"title":"Deploy Go"}]\n',
   };
 
   for (const ex of ALL_EXERCISES) {
@@ -100,6 +112,8 @@ function simulateGoExecution(code: string): RunResult {
     structs: 'Casting Gopher Beam (-15 Mana)\n',
     interfaces: 'Hero: Gopher\n',
     generics: 'Evens: [2 4 6]\n',
+    'http-json': '200 {"status":"ready"}\n',
+    servemux: 'Welcome to Gopheria!\n',
   };
 
   for (const tpl of SANDBOX_TEMPLATES) {

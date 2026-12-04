@@ -143,6 +143,31 @@ export const BadgePixelIcon: React.FC<{
           <rect x="2" y="11" width="12" height="2" fill={accent} fillOpacity="0.6" />
         </>
       )}
+      {icon === 'globe' && (
+        <>
+          <rect x="5" y="2" width="6" height="12" fill={fill} />
+          <rect x="3" y="4" width="10" height="8" fill={fill} />
+          <rect x="3" y="7" width="10" height="2" fill={accent} fillOpacity="0.7" />
+          <rect x="7" y="2" width="2" height="12" fill={accent} fillOpacity="0.5" />
+        </>
+      )}
+      {icon === 'filter' && (
+        <>
+          <rect x="2" y="3" width="12" height="2" fill={fill} />
+          <rect x="4" y="5" width="8" height="3" fill={fill} />
+          <rect x="6" y="8" width="4" height="5" fill={accent} />
+        </>
+      )}
+      {icon === 'server' && (
+        <>
+          <rect x="3" y="2" width="10" height="3" fill={fill} />
+          <rect x="3" y="6" width="10" height="3" fill={fill} />
+          <rect x="3" y="10" width="10" height="3" fill={fill} />
+          <rect x="4" y="3" width="2" height="1" fill={accent} />
+          <rect x="4" y="7" width="2" height="1" fill={accent} />
+          <rect x="4" y="11" width="2" height="1" fill={accent} />
+        </>
+      )}
     </svg>
   );
 };

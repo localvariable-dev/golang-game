@@ -2032,6 +2032,1029 @@ func main() {
       },
     ],
   },
+  {
+    id: 'http-json-craft',
+    number: 9,
+    title: 'HTTP & JSON Craft',
+    regionName: 'The Gateway Harbor',
+    subtitle: 'Build REST handlers, encode/decode JSON with struct tags, and route with Go 1.22+ ServeMux.',
+    accentColor: '#60A5FA',
+    exercises: [
+      {
+        id: 'go-9-1',
+        chapterId: 'http-json-craft',
+        number: '9.1',
+        title: 'JSON Marshaling',
+        xp: 50,
+        lore: 'At Gateway Harbor, API responses travel as compact JSON payloads.',
+        concept:
+          'Use `encoding/json` with struct tags like `` `json:"name"` `` to control JSON field names. `json.Marshal` serializes a struct into `[]byte`.',
+        codeExample: `type Item struct {
+    ID   int    \`json:"id"\`
+    Name string \`json:"name"\`
+}
+data, _ := json.Marshal(Item{ID: 1, Name: "Key"})`,
+        docUrl: 'https://go.dev/doc/tutorial/web-service-gin',
+        docLabel: 'Go Docs: RESTful API & JSON',
+        instructions: [
+          'Define `HeroDTO` with `Name string` (`json:"name"`) and `Level int` (`json:"level"`).',
+          'Marshal `HeroDTO{Name: "Gopher", Level: 9}` with `json.Marshal` and print `string(b)`.',
+        ],
+        starterCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+)
+
+type HeroDTO struct {
+    // Add Name and Level with json struct tags
+}
+
+func main() {
+    h := HeroDTO{Name: "Gopher", Level: 9}
+    b, err := json.Marshal(h)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(string(b))
+}
+`,
+        solutionCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+)
+
+type HeroDTO struct {
+    Name  string \`json:"name"\`
+    Level int    \`json:"level"\`
+}
+
+func main() {
+    h := HeroDTO{Name: "Gopher", Level: 9}
+    b, err := json.Marshal(h)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(string(b))
+}
+`,
+        hint: 'Add Name string `json:"name"` and Level int `json:"level"` inside HeroDTO.',
+        validate: (stdout, code) => {
+          const hasTags = /json:"name"/.test(code) && /json:"level"/.test(code);
+          const hasOut = stdout.trim() === '{"name":"Gopher","level":9}';
+          return {
+            passed: hasTags && hasOut,
+            checks: [
+              { label: 'Defines json:"name" and json:"level" struct tags', ok: hasTags },
+              { label: 'Outputs {"name":"Gopher","level":9}', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-9-2',
+        chapterId: 'http-json-craft',
+        number: '9.2',
+        title: 'JSON Decoding & Validation',
+        xp: 50,
+        lore: 'Incoming client payloads must be decoded and validated before touching your domain logic.',
+        concept:
+          '`json.NewDecoder(r).Decode(&dst)` streams JSON from any `io.Reader` (such as `r.Body`) into a Go struct.',
+        codeExample: `var req CreateOrder
+if err := json.NewDecoder(body).Decode(&req); err != nil {
+    return err
+}`,
+        docUrl: 'https://go.dev/doc/tutorial/web-service-gin',
+        docLabel: 'Go Docs: Decoding JSON',
+        instructions: [
+          'Decode `payload` using `json.NewDecoder(strings.NewReader(payload)).Decode(&req)`.',
+          'Print `fmt.Printf("Quest: %s (%d XP)\\n", req.Title, req.XP)`.',
+        ],
+        starterCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "strings"
+)
+
+type CreateQuest struct {
+    Title string \`json:"title"\`
+    XP    int    \`json:"xp"\`
+}
+
+func main() {
+    payload := \`{"title":"Build API","xp":100}\`
+    var req CreateQuest
+
+    // Decode payload into req and print formatted output
+    
+}
+`,
+        solutionCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "strings"
+)
+
+type CreateQuest struct {
+    Title string \`json:"title"\`
+    XP    int    \`json:"xp"\`
+}
+
+func main() {
+    payload := \`{"title":"Build API","xp":100}\`
+    var req CreateQuest
+
+    if err := json.NewDecoder(strings.NewReader(payload)).Decode(&req); err != nil {
+        panic(err)
+    }
+    fmt.Printf("Quest: %s (%d XP)\n", req.Title, req.XP)
+}
+`,
+        hint: 'Call `json.NewDecoder(strings.NewReader(payload)).Decode(&req)` and check `err != nil`.',
+        validate: (stdout, code) => {
+          const usesDecoder = /json\.NewDecoder/.test(code);
+          const hasOut = stdout.trim() === 'Quest: Build API (100 XP)';
+          return {
+            passed: usesDecoder && hasOut,
+            checks: [
+              { label: 'Uses json.NewDecoder()', ok: usesDecoder },
+              { label: 'Outputs "Quest: Build API (100 XP)"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-9-3',
+        chapterId: 'http-json-craft',
+        number: '9.3',
+        title: 'HTTP Handlers & httptest',
+        xp: 55,
+        lore: 'Test your HTTP handlers in milliseconds without binding a TCP port using `net/http/httptest`.',
+        concept:
+          'Always set `w.Header().Set("Content-Type", "application/json")` BEFORE calling `w.WriteHeader(status)`. `httptest.NewRecorder()` captures status, headers, and body.',
+        codeExample: `rec := httptest.NewRecorder()
+req := httptest.NewRequest(http.MethodGet, "/health", nil)
+handler(rec, req)`,
+        docUrl: 'https://go.dev/doc/articles/wiki/',
+        docLabel: 'Go Docs: Writing Web Applications',
+        instructions: [
+          'In `healthHandler`, set `Content-Type` to `application/json`, write status `http.StatusCreated` (201), and write `{"status":"ok"}`.',
+          'Invoke it with `httptest.NewRecorder()` and print `rec.Code` and `rec.Body.String()`.',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+    // Set header, status 201, and write {"status":"ok"}
+    
+}
+
+func main() {
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodPost, "/health", nil)
+    healthHandler(rec, req)
+    fmt.Println(rec.Code, rec.Body.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+    w.Header().Set("Content-Type", "application/json")
+    w.WriteHeader(http.StatusCreated)
+    w.Write([]byte(\`{"status":"ok"}\`))
+}
+
+func main() {
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodPost, "/health", nil)
+    healthHandler(rec, req)
+    fmt.Println(rec.Code, rec.Body.String())
+}
+`,
+        hint: 'Set w.Header().Set("Content-Type", "application/json"), call w.WriteHeader(http.StatusCreated), and w.Write([]byte(`{"status":"ok"}`)).',
+        validate: (stdout, code) => {
+          const hasHeaderAndStatus =
+            /Header\(\)\.Set/.test(code) && /StatusCreated/.test(code);
+          const hasOut = stdout.trim() === '201 {"status":"ok"}';
+          return {
+            passed: hasHeaderAndStatus && hasOut,
+            checks: [
+              { label: 'Sets Content-Type header and StatusCreated', ok: hasHeaderAndStatus },
+              { label: 'Outputs \'201 {"status":"ok"}\'', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-9-4',
+        chapterId: 'http-json-craft',
+        number: '9.4',
+        title: 'Boss: Go 1.22+ Method Routing',
+        xp: 70,
+        isBoss: true,
+        lore: 'Modern Go’s standard `http.ServeMux` supports HTTP method matching and `{id}` path parameters out of the box!',
+        concept:
+          'Register routes like `mux.HandleFunc("GET /heroes/{id}", fn)` and extract path wildcards with `r.PathValue("id")`.',
+        codeExample: `mux := http.NewServeMux()
+mux.HandleFunc("GET /users/{id}", func(w http.ResponseWriter, r *http.Request) {
+    id := r.PathValue("id")
+    fmt.Fprintf(w, "user=%s", id)
+})`,
+        docUrl: 'https://go.dev/doc/articles/wiki/',
+        docLabel: 'Go Docs: net/http ServeMux',
+        instructions: [
+          'Register `"GET /heroes/{id}"` on `mux := http.NewServeMux()`.',
+          'Read `id := r.PathValue("id")` and write `Hero ID: <id>` to `w`.',
+          'Test with `GET /heroes/42` via `httptest` and print `rec.Body.String()`.',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func main() {
+    mux := http.NewServeMux()
+
+    // Register "GET /heroes/{id}" using r.PathValue("id")
+    
+
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodGet, "/heroes/42", nil)
+    mux.ServeHTTP(rec, req)
+    fmt.Println(rec.Body.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func main() {
+    mux := http.NewServeMux()
+
+    mux.HandleFunc("GET /heroes/{id}", func(w http.ResponseWriter, r *http.Request) {
+        id := r.PathValue("id")
+        fmt.Fprintf(w, "Hero ID: %s", id)
+    })
+
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodGet, "/heroes/42", nil)
+    mux.ServeHTTP(rec, req)
+    fmt.Println(rec.Body.String())
+}
+`,
+        hint: 'Use `mux.HandleFunc("GET /heroes/{id}", func(w http.ResponseWriter, r *http.Request) { fmt.Fprintf(w, "Hero ID: %s", r.PathValue("id")) })`.',
+        validate: (stdout, code) => {
+          const hasRoute = /"GET \/heroes\/\{id\}"/.test(code) && /PathValue\s*\(\s*"id"\s*\)/.test(code);
+          const hasOut = stdout.trim() === 'Hero ID: 42';
+          return {
+            passed: hasRoute && hasOut,
+            checks: [
+              { label: 'Uses Go 1.22+ "GET /heroes/{id}" and r.PathValue', ok: hasRoute },
+              { label: 'Outputs "Hero ID: 42"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'middleware-context',
+    number: 10,
+    title: 'Middleware, Templates & Context',
+    regionName: 'The Proxy Citadel',
+    subtitle: 'Wrap handlers with middleware, propagate request context, render XSS-safe HTML, and enforce timeouts.',
+    accentColor: '#C084FC',
+    exercises: [
+      {
+        id: 'go-10-1',
+        chapterId: 'middleware-context',
+        number: '10.1',
+        title: 'HTTP Middleware Pattern',
+        xp: 55,
+        lore: 'Every request entering the Proxy Citadel passes through composable middleware layers.',
+        concept:
+          'Standard Go middleware is a function taking `http.Handler` and returning `http.Handler`, running cross-cutting logic before or after `next.ServeHTTP(w, r)`.',
+        codeExample: `func logger(next http.Handler) http.Handler {
+    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        w.Header().Set("X-Trace", "1")
+        next.ServeHTTP(w, r)
+    })
+}`,
+        docUrl: 'https://go.dev/doc/articles/wiki/',
+        docLabel: 'Go Docs: Handler Composition',
+        instructions: [
+          'Complete `withGuildHeader(next http.Handler) http.Handler` to set header `X-Guild` to `Gopheria`.',
+          'Call `next.ServeHTTP(w, r)` and print `rec.Header().Get("X-Guild")` + `rec.Body.String()`.',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func withGuildHeader(next http.Handler) http.Handler {
+    // Return http.HandlerFunc setting X-Guild: Gopheria
+    return next
+}
+
+func main() {
+    base := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        w.Write([]byte("OK"))
+    })
+
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodGet, "/", nil)
+    withGuildHeader(base).ServeHTTP(rec, req)
+    fmt.Println(rec.Header().Get("X-Guild"), rec.Body.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func withGuildHeader(next http.Handler) http.Handler {
+    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        w.Header().Set("X-Guild", "Gopheria")
+        next.ServeHTTP(w, r)
+    })
+}
+
+func main() {
+    base := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        w.Write([]byte("OK"))
+    })
+
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodGet, "/", nil)
+    withGuildHeader(base).ServeHTTP(rec, req)
+    fmt.Println(rec.Header().Get("X-Guild"), rec.Body.String())
+}
+`,
+        hint: 'Return `http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Header().Set("X-Guild", "Gopheria"); next.ServeHTTP(w, r) })`.',
+        validate: (stdout, code) => {
+          const hasMiddleware = /next\.ServeHTTP\s*\(\s*w\s*,\s*r\s*\)/.test(code);
+          const hasOut = stdout.trim() === 'Gopheria OK';
+          return {
+            passed: hasMiddleware && hasOut,
+            checks: [
+              { label: 'Calls next.ServeHTTP(w, r) inside middleware', ok: hasMiddleware },
+              { label: 'Outputs "Gopheria OK"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-10-2',
+        chapterId: 'middleware-context',
+        number: '10.2',
+        title: 'Request Context Values',
+        xp: 55,
+        lore: 'Attach a request-scoped trace ID to `r.Context()` so downstream handlers can read it safely.',
+        concept:
+          'Use a private key type (to avoid collisions) with `context.WithValue(r.Context(), key, val)` and `r.WithContext(ctx)`.',
+        codeExample: `type ctxKey string
+const traceKey ctxKey = "trace"
+ctx := context.WithValue(r.Context(), traceKey, "req-99")`,
+        docUrl: 'https://go.dev/doc/',
+        docLabel: 'Go Docs: context package',
+        instructions: [
+          'Create `ctx := context.WithValue(req.Context(), reqIDKey, "req-777")`.',
+          'Pass `req.WithContext(ctx)` into `handler` and print `req-777`.',
+        ],
+        starterCode: `package main
+
+import (
+    "context"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+type ctxKey string
+
+const reqIDKey ctxKey = "reqID"
+
+func handler(w http.ResponseWriter, r *http.Request) {
+    id, _ := r.Context().Value(reqIDKey).(string)
+    fmt.Fprint(w, id)
+}
+
+func main() {
+    req := httptest.NewRequest(http.MethodGet, "/", nil)
+    // Attach req-777 to context and call handler(rec, req.WithContext(ctx))
+    rec := httptest.NewRecorder()
+    
+    fmt.Println(rec.Body.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "context"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+type ctxKey string
+
+const reqIDKey ctxKey = "reqID"
+
+func handler(w http.ResponseWriter, r *http.Request) {
+    id, _ := r.Context().Value(reqIDKey).(string)
+    fmt.Fprint(w, id)
+}
+
+func main() {
+    req := httptest.NewRequest(http.MethodGet, "/", nil)
+    rec := httptest.NewRecorder()
+    ctx := context.WithValue(req.Context(), reqIDKey, "req-777")
+    handler(rec, req.WithContext(ctx))
+    fmt.Println(rec.Body.String())
+}
+`,
+        hint: 'Write `ctx := context.WithValue(req.Context(), reqIDKey, "req-777")` and `handler(rec, req.WithContext(ctx))`.',
+        validate: (stdout, code) => {
+          const usesCtx = /context\.WithValue/.test(code) && /WithContext/.test(code);
+          const hasOut = stdout.trim() === 'req-777';
+          return {
+            passed: usesCtx && hasOut,
+            checks: [
+              { label: 'Uses context.WithValue and req.WithContext', ok: usesCtx },
+              { label: 'Outputs "req-777"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-10-3',
+        chapterId: 'middleware-context',
+        number: '10.3',
+        title: 'XSS-Safe html/template',
+        xp: 60,
+        lore: 'The Citadel renders user-submitted guild titles—`html/template` automatically escapes dangerous `<script>` tags!',
+        concept:
+          'Unlike `text/template`, Go’s `html/template` is context-aware and escapes HTML characters (`<`, `>`) to prevent Cross-Site Scripting (XSS).',
+        codeExample: `tmpl := template.Must(template.New("p").Parse("<h1>{{.}}</h1>"))
+tmpl.Execute(&buf, "<script>alert(1)</script>")`,
+        docUrl: 'https://go.dev/doc/articles/wiki/',
+        docLabel: 'Go Docs: html/template',
+        instructions: [
+          'Parse `"<p>{{.}}</p>"` using `template.New("badge").Parse(...)`.',
+          'Execute it with `"<script>xss</script>"` into `var buf bytes.Buffer` and print `buf.String()`.',
+        ],
+        starterCode: `package main
+
+import (
+    "bytes"
+    "fmt"
+    "html/template"
+)
+
+func main() {
+    var buf bytes.Buffer
+    // Parse "<p>{{.}}</p>" and execute with "<script>xss</script>"
+    
+    fmt.Println(buf.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "bytes"
+    "fmt"
+    "html/template"
+)
+
+func main() {
+    var buf bytes.Buffer
+    tmpl := template.Must(template.New("badge").Parse("<p>{{.}}</p>"))
+    if err := tmpl.Execute(&buf, "<script>xss</script>"); err != nil {
+        panic(err)
+    }
+    fmt.Println(buf.String())
+}
+`,
+        hint: 'Use `tmpl := template.Must(template.New("badge").Parse("<p>{{.}}</p>"))` and `tmpl.Execute(&buf, "<script>xss</script>")`.',
+        validate: (stdout, code) => {
+          const usesHtmlTemplate = /html\/template/.test(code) && /\.Execute\s*\(/.test(code);
+          const hasOut = stdout.trim() === '<p>&lt;script&gt;xss&lt;/script&gt;</p>';
+          return {
+            passed: usesHtmlTemplate && hasOut,
+            checks: [
+              { label: 'Uses html/template Execute()', ok: usesHtmlTemplate },
+              { label: 'Escapes <script> to &lt;script&gt;', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-10-4',
+        chapterId: 'middleware-context',
+        number: '10.4',
+        title: 'Boss: Graceful Timeouts',
+        xp: 75,
+        isBoss: true,
+        lore: 'A slow upstream database must never hang your web server! Enforce a deadline with `context.WithTimeout`.',
+        concept:
+          '`ctx, cancel := context.WithTimeout(context.Background(), d)` cancels `ctx.Done()` after `d`. Always `defer cancel()` to avoid leaking timers.',
+        codeExample: `select {
+case res := <-work:
+    fmt.Println(res)
+case <-ctx.Done():
+    fmt.Println("504 Gateway Timeout")
+}`,
+        docUrl: 'https://go.dev/doc/',
+        docLabel: 'Go Docs: Context Deadlines',
+        instructions: [
+          'Create `ctx, cancel := context.WithTimeout(context.Background(), 15*time.Millisecond)` and `defer cancel()`.',
+          'Use `select` to wait on `done` (which takes 80ms) vs `<-ctx.Done()` and print `504 Request Timed Out`.',
+        ],
+        starterCode: `package main
+
+import (
+    "context"
+    "fmt"
+    "time"
+)
+
+func main() {
+    ctx, cancel := context.WithTimeout(context.Background(), 15*time.Millisecond)
+    defer cancel()
+
+    done := make(chan string, 1)
+    go func() {
+        time.Sleep(80 * time.Millisecond)
+        done <- "DB OK"
+    }()
+
+    // Select between done and <-ctx.Done()
+    
+}
+`,
+        solutionCode: `package main
+
+import (
+    "context"
+    "fmt"
+    "time"
+)
+
+func main() {
+    ctx, cancel := context.WithTimeout(context.Background(), 15*time.Millisecond)
+    defer cancel()
+
+    done := make(chan string, 1)
+    go func() {
+        time.Sleep(80 * time.Millisecond)
+        done <- "DB OK"
+    }()
+
+    select {
+    case res := <-done:
+        fmt.Println(res)
+    case <-ctx.Done():
+        fmt.Println("504 Request Timed Out")
+    }
+}
+`,
+        hint: 'Write `select { case res := <-done: fmt.Println(res); case <-ctx.Done(): fmt.Println("504 Request Timed Out") }`.',
+        validate: (stdout, code) => {
+          const hasCtxDone = /ctx\.Done\s*\(\s*\)/.test(code) && /\bselect\s*\{/.test(code);
+          const hasOut = stdout.trim() === '504 Request Timed Out';
+          return {
+            passed: hasCtxDone && hasOut,
+            checks: [
+              { label: 'Selects on <-ctx.Done()', ok: hasCtxDone },
+              { label: 'Outputs "504 Request Timed Out"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'production-web',
+    number: 11,
+    title: 'Production Web Patterns',
+    regionName: 'The Microservice Spire',
+    subtitle: 'Query filtering, thread-safe repositories with sync.RWMutex, JSON error envelopes, and full REST services.',
+    accentColor: '#FBBF24',
+    exercises: [
+      {
+        id: 'go-11-1',
+        chapterId: 'production-web',
+        number: '11.1',
+        title: 'Query Params & Filtering',
+        xp: 55,
+        lore: 'Clients filter the Guild Roster using URL query strings like `/heroes?role=mage`.',
+        concept:
+          '`r.URL.Query().Get("key")` safely returns the query parameter value (or `""` if absent) without panicking.',
+        codeExample: `role := r.URL.Query().Get("role")`,
+        docUrl: 'https://go.dev/doc/tutorial/web-service-gin',
+        docLabel: 'Go Docs: Query Parameters',
+        instructions: [
+          'Read `role := r.URL.Query().Get("role")` inside `listHeroes`.',
+          'Filter `roster` by `h.Role == role` (when `role != ""`) and encode the matching slice as JSON.',
+        ],
+        starterCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+type Member struct {
+    Name string \`json:"name"\`
+    Role string \`json:"role"\`
+}
+
+var roster = []Member{
+    {Name: "Merlin", Role: "mage"},
+    {Name: "Arthur", Role: "knight"},
+}
+
+func listHeroes(w http.ResponseWriter, r *http.Request) {
+    // Filter roster by r.URL.Query().Get("role") and json.NewEncoder(w).Encode(out)
+    
+}
+
+func main() {
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodGet, "/heroes?role=mage", nil)
+    listHeroes(rec, req)
+    fmt.Print(rec.Body.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+type Member struct {
+    Name string \`json:"name"\`
+    Role string \`json:"role"\`
+}
+
+var roster = []Member{
+    {Name: "Merlin", Role: "mage"},
+    {Name: "Arthur", Role: "knight"},
+}
+
+func listHeroes(w http.ResponseWriter, r *http.Request) {
+    role := r.URL.Query().Get("role")
+    var out []Member
+    for _, m := range roster {
+        if role == "" || m.Role == role {
+            out = append(out, m)
+        }
+    }
+    w.Header().Set("Content-Type", "application/json")
+    json.NewEncoder(w).Encode(out)
+}
+
+func main() {
+    rec := httptest.NewRecorder()
+    req := httptest.NewRequest(http.MethodGet, "/heroes?role=mage", nil)
+    listHeroes(rec, req)
+    fmt.Print(rec.Body.String())
+}
+`,
+        hint: 'Read `role := r.URL.Query().Get("role")`, append matching members to `out`, and call `json.NewEncoder(w).Encode(out)`.',
+        validate: (stdout, code) => {
+          const usesQuery = /r\.URL\.Query\(\)\.Get\s*\(\s*"role"\s*\)/.test(code);
+          const hasOut = stdout.trim() === '[{"name":"Merlin","role":"mage"}]';
+          return {
+            passed: usesQuery && hasOut,
+            checks: [
+              { label: 'Reads r.URL.Query().Get("role")', ok: usesQuery },
+              { label: 'Returns filtered JSON array for mage', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-11-2',
+        chapterId: 'production-web',
+        number: '11.2',
+        title: 'Thread-Safe Store (RWMutex)',
+        xp: 60,
+        lore: 'Go HTTP servers handle every request in its own goroutine—protect shared maps with `sync.RWMutex`!',
+        concept:
+          'Concurrent map reads/writes panic in Go. Wrap writes with `mu.Lock()` / `defer mu.Unlock()` and reads with `mu.RLock()` / `defer mu.RUnlock()`.',
+        codeExample: `func (s *Store) Get(k string) int {
+    s.mu.RLock()
+    defer s.mu.RUnlock()
+    return s.data[k]
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#concurrency',
+        docLabel: 'Effective Go: Synchronization',
+        instructions: [
+          'Add `mu sync.RWMutex` to `ScoreStore`.',
+          'Guard `Add` with `Lock`/`Unlock` and `Get` with `RLock`/`RUnlock`.',
+          'Add `"Gopher": 150` and print `store.Get("Gopher")`.',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+type ScoreStore struct {
+    mu   sync.RWMutex
+    data map[string]int
+}
+
+func (s *ScoreStore) Add(name string, pts int) {
+    // Lock, update s.data[name], and Unlock
+    
+}
+
+func (s *ScoreStore) Get(name string) int {
+    // RLock, read s.data[name], and RUnlock
+    return 0
+}
+
+func main() {
+    store := &ScoreStore{data: make(map[string]int)}
+    store.Add("Gopher", 150)
+    fmt.Println(store.Get("Gopher"))
+}
+`,
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+type ScoreStore struct {
+    mu   sync.RWMutex
+    data map[string]int
+}
+
+func (s *ScoreStore) Add(name string, pts int) {
+    s.mu.Lock()
+    defer s.mu.Unlock()
+    s.data[name] += pts
+}
+
+func (s *ScoreStore) Get(name string) int {
+    s.mu.RLock()
+    defer s.mu.RUnlock()
+    return s.data[name]
+}
+
+func main() {
+    store := &ScoreStore{data: make(map[string]int)}
+    store.Add("Gopher", 150)
+    fmt.Println(store.Get("Gopher"))
+}
+`,
+        hint: 'Use `s.mu.Lock(); defer s.mu.Unlock()` in `Add` and `s.mu.RLock(); defer s.mu.RUnlock()` in `Get`.',
+        validate: (stdout, code) => {
+          const usesRW = /s\.mu\.Lock\(\)/.test(code) && /s\.mu\.RLock\(\)/.test(code);
+          const hasOut = stdout.trim() === '150';
+          return {
+            passed: usesRW && hasOut,
+            checks: [
+              { label: 'Uses Lock() for writes and RLock() for reads', ok: usesRW },
+              { label: 'Outputs "150"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-11-3',
+        chapterId: 'production-web',
+        number: '11.3',
+        title: 'JSON Error Envelope',
+        xp: 60,
+        lore: 'Consistent APIs return structured JSON errors instead of plain text strings.',
+        concept:
+          'Extract a reusable `writeJSONError(w http.ResponseWriter, status int, msg string)` helper so every handler returns uniform JSON errors.',
+        codeExample: `type apiError struct {
+    Error string \`json:"error"\`
+}`,
+        docUrl: 'https://go.dev/doc/tutorial/web-service-gin',
+        docLabel: 'Go Docs: Error Responses',
+        instructions: [
+          'Implement `writeJSONError(w http.ResponseWriter, status int, msg string)` setting `Content-Type: application/json`, writing `status`, and encoding `{"error": msg}`.',
+          'Call it with `http.StatusNotFound` (404) and `"quest not found"`.',
+        ],
+        starterCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+type apiError struct {
+    Error string \`json:"error"\`
+}
+
+func writeJSONError(w http.ResponseWriter, status int, msg string) {
+    // Set Content-Type, WriteHeader(status), and encode apiError{Error: msg}
+    
+}
+
+func main() {
+    rec := httptest.NewRecorder()
+    writeJSONError(rec, http.StatusNotFound, "quest not found")
+    fmt.Print(rec.Code, " ", rec.Body.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+type apiError struct {
+    Error string \`json:"error"\`
+}
+
+func writeJSONError(w http.ResponseWriter, status int, msg string) {
+    w.Header().Set("Content-Type", "application/json")
+    w.WriteHeader(status)
+    json.NewEncoder(w).Encode(apiError{Error: msg})
+}
+
+func main() {
+    rec := httptest.NewRecorder()
+    writeJSONError(rec, http.StatusNotFound, "quest not found")
+    fmt.Print(rec.Code, " ", rec.Body.String())
+}
+`,
+        hint: 'Set `w.Header().Set("Content-Type", "application/json")`, call `w.WriteHeader(status)`, and `json.NewEncoder(w).Encode(apiError{Error: msg})`.',
+        validate: (stdout, code) => {
+          const usesHelper = /w\.WriteHeader\s*\(\s*status\s*\)/.test(code) && /apiError/.test(code);
+          const hasOut = stdout.trim() === '404 {"error":"quest not found"}';
+          return {
+            passed: usesHelper && hasOut,
+            checks: [
+              { label: 'Writes status code and JSON apiError envelope', ok: usesHelper },
+              { label: 'Outputs \'404 {"error":"quest not found"}\'', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-11-4',
+        chapterId: 'production-web',
+        number: '11.4',
+        title: 'Final Boss: Full REST Mini-Service',
+        xp: 90,
+        isBoss: true,
+        lore: 'Ascend to Intermediate Go Web Developer! Wire a complete `POST /quests` and `GET /quests` REST service and test both endpoints.',
+        concept:
+          'Combine `http.NewServeMux()`, JSON decoding, in-memory slice storage, status codes (`201 Created`, `200 OK`), and `httptest` in one cohesive service.',
+        codeExample: `mux.HandleFunc("POST /items", createItem)
+mux.HandleFunc("GET /items", listItems)`,
+        docUrl: 'https://go.dev/doc/tutorial/web-service-gin',
+        docLabel: 'Go Docs: Complete REST Service',
+        instructions: [
+          'Register `"POST /quests"` (decodes `Quest`, appends to `quests`, returns `201`) and `"GET /quests"` (encodes `quests` as JSON).',
+          'Run both requests against `mux` and print `POST=<code1> GET=<body2>`.',
+        ],
+        starterCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+    "strings"
+)
+
+type Quest struct {
+    Title string \`json:"title"\`
+}
+
+func main() {
+    var quests []Quest
+    mux := http.NewServeMux()
+
+    // Register "POST /quests" and "GET /quests"
+    
+
+    // 1. POST /quests
+    postRec := httptest.NewRecorder()
+    postReq := httptest.NewRequest(http.MethodPost, "/quests", strings.NewReader(\`{"title":"Deploy Go"}\`))
+    mux.ServeHTTP(postRec, postReq)
+
+    // 2. GET /quests
+    getRec := httptest.NewRecorder()
+    getReq := httptest.NewRequest(http.MethodGet, "/quests", nil)
+    mux.ServeHTTP(getRec, getReq)
+
+    fmt.Printf("POST=%d GET=%s", postRec.Code, getRec.Body.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+    "strings"
+)
+
+type Quest struct {
+    Title string \`json:"title"\`
+}
+
+func main() {
+    var quests []Quest
+    mux := http.NewServeMux()
+
+    mux.HandleFunc("POST /quests", func(w http.ResponseWriter, r *http.Request) {
+        var q Quest
+        if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+            http.Error(w, "bad json", http.StatusBadRequest)
+            return
+        }
+        quests = append(quests, q)
+        w.WriteHeader(http.StatusCreated)
+    })
+
+    mux.HandleFunc("GET /quests", func(w http.ResponseWriter, r *http.Request) {
+        w.Header().Set("Content-Type", "application/json")
+        json.NewEncoder(w).Encode(quests)
+    })
+
+    // 1. POST /quests
+    postRec := httptest.NewRecorder()
+    postReq := httptest.NewRequest(http.MethodPost, "/quests", strings.NewReader(\`{"title":"Deploy Go"}\`))
+    mux.ServeHTTP(postRec, postReq)
+
+    // 2. GET /quests
+    getRec := httptest.NewRecorder()
+    getReq := httptest.NewRequest(http.MethodGet, "/quests", nil)
+    mux.ServeHTTP(getRec, getReq)
+
+    fmt.Printf("POST=%d GET=%s", postRec.Code, getRec.Body.String())
+}
+`,
+        hint: 'In `POST /quests`, decode into `q`, `quests = append(quests, q)`, and `w.WriteHeader(http.StatusCreated)`. In `GET /quests`, `json.NewEncoder(w).Encode(quests)`.',
+        validate: (stdout, code) => {
+          const hasRoutes = /"POST \/quests"/.test(code) && /"GET \/quests"/.test(code);
+          const hasOut = stdout.trim() === 'POST=201 GET=[{"title":"Deploy Go"}]';
+          return {
+            passed: hasRoutes && hasOut,
+            checks: [
+              { label: 'Registers POST /quests and GET /quests', ok: hasRoutes },
+              { label: 'Outputs \'POST=201 GET=[{"title":"Deploy Go"}]\'', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
 ];
 
 export const ALL_EXERCISES = CHAPTERS.flatMap((c) => c.exercises);
@@ -2148,9 +3171,36 @@ export const BADGES: Badge[] = [
       CHAPTERS[7].exercises.every((e) => p.completedIds.includes(e.id)),
   },
   {
+    id: 'http-voyager',
+    title: 'HTTP Voyager',
+    description: 'Complete Chapter 9: HTTP & JSON Craft.',
+    icon: 'globe',
+    color: '#60A5FA',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[8].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'middleware-artisan',
+    title: 'Middleware Artisan',
+    description: 'Master middleware, context, and html/template in Chapter 10.',
+    icon: 'filter',
+    color: '#C084FC',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[9].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
+    id: 'web-architect',
+    title: 'Web Architect',
+    description: 'Complete Chapter 11: Production Web Patterns.',
+    icon: 'server',
+    color: '#FBBF24',
+    isUnlocked: (p: PlayerProgress) =>
+      CHAPTERS[10].exercises.every((e) => p.completedIds.includes(e.id)),
+  },
+  {
     id: 'grand-gopher',
     title: 'Grandmaster of Go',
-    description: 'Complete every single quest across all 8 regions of Gopheria.',
+    description: 'Complete every single quest across all 11 regions of Gopheria.',
     icon: 'crown',
     color: '#FBBF24',
     isUnlocked: (p: PlayerProgress) =>
@@ -2258,6 +3308,53 @@ func main() {
     nums := []int{1, 2, 3, 4, 5, 6}
     evens := Filter(nums, func(n int) bool { return n%2 == 0 })
     fmt.Println("Evens:", evens)
+}
+`,
+  },
+  {
+    id: 'http-json',
+    label: 'HTTP JSON + httptest',
+    code: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func main() {
+    h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        w.Header().Set("Content-Type", "application/json")
+        json.NewEncoder(w).Encode(map[string]string{"status": "ready"})
+    })
+
+    rec := httptest.NewRecorder()
+    h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/status", nil))
+    fmt.Print(rec.Code, " ", rec.Body.String())
+}
+`,
+  },
+  {
+    id: 'servemux',
+    label: 'Go 1.22+ ServeMux',
+    code: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func main() {
+    mux := http.NewServeMux()
+    mux.HandleFunc("GET /guilds/{name}", func(w http.ResponseWriter, r *http.Request) {
+        fmt.Fprintf(w, "Welcome to %s!", r.PathValue("name"))
+    })
+
+    rec := httptest.NewRecorder()
+    mux.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/guilds/Gopheria", nil))
+    fmt.Println(rec.Body.String())
 }
 `,
   },

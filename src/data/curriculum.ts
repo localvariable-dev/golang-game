@@ -688,9 +688,9 @@ func main() {
   {
     id: 'function-sanctum',
     number: 4,
-    title: 'The Function Sanctum',
+    title: 'Functions & Closures',
     regionName: 'Astral Tower',
-    subtitle: 'Wield multiple return values, variadic parameters, pointers, and methods.',
+    subtitle: 'Master multiple return values, variadic parameters, and first-class closures.',
     accentColor: '#A78BFA',
     track: 'foundations',
     difficulty: 'Beginner',
@@ -808,14 +808,141 @@ func main() {
         },
       },
       {
-        id: 'go-4-3',
+        id: 'go-4-3c',
         chapterId: 'function-sanctum',
         number: '4.3',
+        title: 'Boss: Function Closures',
+        xp: 45,
+        isBoss: true,
+        lore: 'Functions in Go are first-class values—a function can return another function that remembers its own state!',
+        concept:
+          'A **closure** is a function value that references variables from outside its body, preserving them across calls.',
+        codeExample: `func counter() func() int {
+    n := 0
+    return func() int {
+        n++
+        return n
+    }
+}`,
+        instructions: [
+          'Write `func makeCounter() func() int` that increments and returns an internal `count` each time it is called.',
+          'Call `next := makeCounter()` twice in `main()` and print `1 2`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func makeCounter() func() int {
+    // Return a closure that increments count
+    return func() int { return 0 }
+}
+
+func main() {
+    next := makeCounter()
+    fmt.Println(next(), next())
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func makeCounter() func() int {
+    count := 0
+    return func() int {
+        count++
+        return count
+    }
+}
+
+func main() {
+    next := makeCounter()
+    fmt.Println(next(), next())
+}
+`,
+        hint: 'Declare `count := 0` before `return func() int { count++; return count }`.',
+        validate: (stdout, code) => {
+          const hasClosure = /return\s+func\s*\(\s*\)\s*int/.test(code);
+          const hasOut = stdout.trim() === '1 2';
+          return {
+            passed: hasClosure && hasOut,
+            checks: [
+              { label: 'Returns an inner func() int closure', ok: hasClosure },
+              { label: 'Outputs "1 2"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'pointers-methods',
+    number: 5,
+    title: 'Pointers & Methods',
+    regionName: 'Crystal Vault',
+    subtitle: 'Understand memory addresses (& and *), pass-by-pointer mutation, and struct methods.',
+    accentColor: '#818CF8',
+    track: 'foundations',
+    difficulty: 'Beginner',
+    exercises: [
+      {
+        id: 'go-5-0',
+        chapterId: 'pointers-methods',
+        number: '5.1',
+        title: 'Address & Dereference',
+        xp: 35,
+        lore: 'Before mutating a hero’s stats in place, learn how `&` takes a memory address and `*` reads the value at that address.',
+        concept:
+          'A pointer holds the memory address of a value. `&x` creates a `*int` pointer to `x`, and `*p` reads or writes the underlying `int`.',
+        codeExample: `x := 10
+p := &x
+*p = 20 // x is now 20`,
+        instructions: [
+          'Take a pointer `p := &gold` where `gold := 50`.',
+          'Update `*p = 99` and print `gold` (`99`).',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    gold := 50
+    // Create p := &gold, set *p = 99, and print gold
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    gold := 50
+    p := &gold
+    *p = 99
+    fmt.Println(gold)
+}
+`,
+        hint: 'Write `p := &gold`, then `*p = 99`, then `fmt.Println(gold)`.',
+        validate: (stdout, code) => {
+          const usesPtr = /&gold/.test(code) && /\*p\s*=/.test(code);
+          const hasOut = stdout.trim() === '99';
+          return {
+            passed: usesPtr && hasOut,
+            checks: [
+              { label: 'Uses &gold and *p dereference', ok: usesPtr },
+              { label: 'Outputs "99"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-4-3',
+        chapterId: 'pointers-methods',
+        number: '5.2',
         title: 'The Memory Crystal',
         xp: 40,
-        lore: 'Go passes arguments by value (copies). To heal a hero’s real HP, you need a pointer to their memory address!',
+        lore: 'Go passes arguments by value (copies). To heal a hero’s real HP, pass a pointer into your function!',
         concept:
-          'Use `&x` to get a pointer to `x` (`*int`), and `*p` inside the function to dereference and modify the original value.',
+          'Passing `&hp` to `func heal(hp *int, amount int)` lets the function modify the caller’s variable directly.',
         codeExample: `func boost(score *int) {
     *score += 10
 }`,
@@ -864,14 +991,14 @@ func main() {
       },
       {
         id: 'go-4-4',
-        chapterId: 'function-sanctum',
-        number: '4.4',
+        chapterId: 'pointers-methods',
+        number: '5.3',
         title: 'Boss: Guild Methods',
         xp: 50,
         isBoss: true,
         lore: 'Bind behavior directly to your Hero struct with a pointer receiver method.',
         concept:
-          'A **method** is a function with a special receiver argument between `func` and the method name: `func (g *Gopher) LevelUp()`.',
+          'A **method** is a function with a receiver argument between `func` and the method name: `func (g *Gopher) LevelUp()`. Use a pointer receiver whenever the method mutates the struct.',
         codeExample: `func (p *Player) GainXP(n int) {
     p.XP += n
 }`,
@@ -931,24 +1058,24 @@ func main() {
     ],
   },
   {
-    id: 'concurrency-spire',
-    number: 7,
-    title: 'The Concurrency Spire',
-    regionName: 'Cloudspire Peak',
-    subtitle: 'Unleash Go’s superpower: lightweight goroutines, channels, and select.',
+    id: 'goroutines-sync',
+    number: 9,
+    title: 'Goroutines & Synchronization',
+    regionName: 'Cloudspire Base',
+    subtitle: 'Launch concurrent goroutines, wait with sync.WaitGroup, and protect shared state with sync.RWMutex.',
     accentColor: '#00ADD8',
     track: 'idiomatic',
     difficulty: 'Intermediate',
     exercises: [
       {
         id: 'go-5-1',
-        chapterId: 'concurrency-spire',
-        number: '5.1',
+        chapterId: 'goroutines-sync',
+        number: '9.1',
         title: 'Shadow Clones',
         xp: 40,
-        lore: 'At the peak of Cloudspire, you learn to split your spirit into lightweight goroutines.',
+        lore: 'At the base of Cloudspire, you learn to split your spirit into lightweight goroutines.',
         concept:
-          'Prefix any function call with `go` to run it concurrently in a goroutine. Use `sync.WaitGroup` so `main()` waits for goroutines to finish before exiting, and `defer wg.Done()` (from Ch. 5!) to guarantee the counter decrements when the goroutine returns.',
+          'Prefix any function call with `go` to run it concurrently in a goroutine. Use `sync.WaitGroup` so `main()` waits for goroutines to finish before exiting, and `defer wg.Done()` (from Ch. 6!) to guarantee the counter decrements when the goroutine returns.',
         codeExample: `var wg sync.WaitGroup
 wg.Add(1)
 go func() {
@@ -1011,9 +1138,209 @@ func main() {
         },
       },
       {
+        id: 'go-11-2',
+        chapterId: 'goroutines-sync',
+        number: '9.2',
+        title: 'Thread-Safe Store (RWMutex)',
+        xp: 55,
+        lore: 'Concurrent goroutines reading and writing the same map will panic unless protected by `sync.RWMutex`!',
+        concept:
+          'Wrap writes with `mu.Lock()` / `defer mu.Unlock()` and concurrent reads with `mu.RLock()` / `defer mu.RUnlock()`.',
+        codeExample: `func (s *Store) Get(k string) int {
+    s.mu.RLock()
+    defer s.mu.RUnlock()
+    return s.data[k]
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#concurrency',
+        docLabel: 'Effective Go: Synchronization',
+        instructions: [
+          'Guard `Add` with `s.mu.Lock()` / `defer s.mu.Unlock()`.',
+          'Guard `Get` with `s.mu.RLock()` / `defer s.mu.RUnlock()`.',
+          'Add `"Gopher": 150` and print `store.Get("Gopher")`.',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+type ScoreStore struct {
+    mu   sync.RWMutex
+    data map[string]int
+}
+
+func (s *ScoreStore) Add(name string, pts int) {
+    // Lock, update s.data[name], and Unlock
+    
+}
+
+func (s *ScoreStore) Get(name string) int {
+    // RLock, read s.data[name], and RUnlock
+    return 0
+}
+
+func main() {
+    store := &ScoreStore{data: make(map[string]int)}
+    store.Add("Gopher", 150)
+    fmt.Println(store.Get("Gopher"))
+}
+`,
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+type ScoreStore struct {
+    mu   sync.RWMutex
+    data map[string]int
+}
+
+func (s *ScoreStore) Add(name string, pts int) {
+    s.mu.Lock()
+    defer s.mu.Unlock()
+    s.data[name] += pts
+}
+
+func (s *ScoreStore) Get(name string) int {
+    s.mu.RLock()
+    defer s.mu.RUnlock()
+    return s.data[name]
+}
+
+func main() {
+    store := &ScoreStore{data: make(map[string]int)}
+    store.Add("Gopher", 150)
+    fmt.Println(store.Get("Gopher"))
+}
+`,
+        hint: 'Use `s.mu.Lock(); defer s.mu.Unlock()` in `Add` and `s.mu.RLock(); defer s.mu.RUnlock()` in `Get`.',
+        validate: (stdout, code) => {
+          const usesRW = /s\.mu\.Lock\(\)/.test(code) && /s\.mu\.RLock\(\)/.test(code);
+          const hasOut = stdout.trim() === '150';
+          return {
+            passed: usesRW && hasOut,
+            checks: [
+              { label: 'Uses Lock() for writes and RLock() for reads', ok: usesRW },
+              { label: 'Outputs "150"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-9-3w',
+        chapterId: 'goroutines-sync',
+        number: '9.3',
+        title: 'Boss: Parallel Workers',
+        xp: 60,
+        isBoss: true,
+        lore: 'Combine `sync.WaitGroup` and `ScoreStore` to run 3 concurrent workers updating shared state safely!',
+        concept:
+          'Pass the loop variable `i` as a parameter to `go func(id int) { ... }(i)` and call `wg.Add(3)` before launching.',
+        codeExample: `for i := 1; i <= 3; i++ {
+    wg.Add(1)
+    go func(id int) {
+        defer wg.Done()
+        store.Add("xp", 10)
+    }(i)
+}`,
+        instructions: [
+          'Launch 3 goroutines with `wg.Add(1)` and `defer wg.Done()`, each calling `store.Add("total", 10)`.',
+          'Call `wg.Wait()` and print `store.Get("total")` (`30`).',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+type SafeTotal struct {
+    mu   sync.Mutex
+    data map[string]int
+}
+
+func (s *SafeTotal) Add(k string, v int) {
+    s.mu.Lock()
+    defer s.mu.Unlock()
+    s.data[k] += v
+}
+
+func main() {
+    var wg sync.WaitGroup
+    s := &SafeTotal{data: make(map[string]int)}
+
+    // Launch 3 goroutines adding 10 each, then wg.Wait()
+    
+
+    fmt.Println(s.data["total"])
+}
+`,
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+type SafeTotal struct {
+    mu   sync.Mutex
+    data map[string]int
+}
+
+func (s *SafeTotal) Add(k string, v int) {
+    s.mu.Lock()
+    defer s.mu.Unlock()
+    s.data[k] += v
+}
+
+func main() {
+    var wg sync.WaitGroup
+    s := &SafeTotal{data: make(map[string]int)}
+
+    for i := 0; i < 3; i++ {
+        wg.Add(1)
+        go func() {
+            defer wg.Done()
+            s.Add("total", 10)
+        }()
+    }
+    wg.Wait()
+
+    fmt.Println(s.data["total"])
+}
+`,
+        hint: 'Loop `for i := 0; i < 3; i++`, call `wg.Add(1)`, launch `go func() { defer wg.Done(); s.Add("total", 10) }()`, then `wg.Wait()`.',
+        validate: (stdout, code) => {
+          const hasLoopAndWg = /\bgo\s+func/.test(code) && /wg\.Wait\(\)/.test(code);
+          const hasOut = stdout.trim() === '30';
+          return {
+            passed: hasLoopAndWg && hasOut,
+            checks: [
+              { label: 'Spawns goroutines synchronized with wg.Wait()', ok: hasLoopAndWg },
+              { label: 'Outputs "30"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'channels-select',
+    number: 10,
+    title: 'Channels & Select',
+    regionName: 'Cloudspire Peak',
+    subtitle: 'Share memory by communicating using unbuffered channels, buffered pipelines, and select.',
+    accentColor: '#0EA5E9',
+    track: 'idiomatic',
+    difficulty: 'Intermediate',
+    exercises: [
+      {
         id: 'go-5-2',
-        chapterId: 'concurrency-spire',
-        number: '5.2',
+        chapterId: 'channels-select',
+        number: '10.1',
         title: 'Crystal Conduit',
         xp: 40,
         lore: 'Goroutines communicate safely without shared memory bugs by passing messages through channels.',
@@ -1068,8 +1395,8 @@ func main() {
       },
       {
         id: 'go-5-3',
-        chapterId: 'concurrency-spire',
-        number: '5.3',
+        chapterId: 'channels-select',
+        number: '10.2',
         title: 'Buffered Pipeline',
         xp: 45,
         lore: 'Queue multiple energy packets into a buffered channel, seal it, and drain every packet.',
@@ -1129,11 +1456,10 @@ func main() {
       },
       {
         id: 'go-5-4',
-        chapterId: 'concurrency-spire',
-        number: '5.4',
-        title: 'Final Boss: The Select Oracle',
-        xp: 75,
-        isBoss: true,
+        chapterId: 'channels-select',
+        number: '10.3',
+        title: 'The Select Oracle',
+        xp: 60,
         lore: 'Two portals open at once! Use Go’s `select` statement to capture the first message that arrives.',
         concept:
           '`select` lets a goroutine wait on multiple channel operations, executing whichever case is ready first.',
@@ -1214,11 +1540,75 @@ func main() {
           };
         },
       },
+      {
+        id: 'go-8-4',
+        chapterId: 'channels-select',
+        number: '10.4',
+        title: 'Boss: Concurrent Fan-Out',
+        xp: 75,
+        isBoss: true,
+        lore: 'Embody Go’s famous proverb from Effective Go: "Do not communicate by sharing memory; instead, share memory by communicating."',
+        concept:
+          'Spawn multiple goroutines that compute values and send results over a shared channel, then aggregate them in `main()`.',
+        codeExample: `ch := make(chan int, 3)
+for i := 1; i <= 3; i++ {
+    go func(n int) { ch <- n * n }(i)
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#concurrency',
+        docLabel: 'Effective Go: Concurrency',
+        instructions: [
+          'Spawn 3 goroutines for `i := 1; i <= 3; i++`, each sending `i * i` into `ch`.',
+          'Receive 3 values from `ch`, sum them (`1 + 4 + 9 = 14`), and print `Total: 14`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan int, 3)
+
+    // Launch 3 goroutines sending i*i into ch, then sum 3 results
+    
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+func main() {
+    ch := make(chan int, 3)
+
+    for i := 1; i <= 3; i++ {
+        go func(n int) {
+            ch <- n * n
+        }(i)
+    }
+
+    total := 0
+    for i := 0; i < 3; i++ {
+        total += <-ch
+    }
+    fmt.Printf("Total: %d\n", total)
+}
+`,
+        hint: 'Pass `i` as an argument `go func(n int) { ch <- n * n }(i)`, then loop 3 times adding `<-ch` to `total`.',
+        validate: (stdout, code) => {
+          const hasGoAndChan = /\bgo\s+func/.test(code) && /<-/.test(code);
+          const hasOut = stdout.trim() === 'Total: 14';
+          return {
+            passed: hasGoAndChan && hasOut,
+            checks: [
+              { label: 'Uses goroutines and channel communication', ok: hasGoAndChan },
+              { label: 'Outputs "Total: 14"', ok: hasOut },
+            ],
+          };
+        },
+      },
     ],
   },
   {
     id: 'effective-idioms',
-    number: 5,
+    number: 6,
     title: 'Effective Go: Idioms',
     regionName: 'The Gofmt Scriptorium',
     subtitle: 'Write idiomatic Go: MixedCaps naming, defer LIFO stacks, new vs make, and panic recovery.',
@@ -1469,18 +1859,18 @@ func main() {
     ],
   },
   {
-    id: 'interfaces-embedding',
-    number: 6,
-    title: 'Interfaces & Embedding',
+    id: 'interfaces-switches',
+    number: 7,
+    title: 'Interfaces & Type Switches',
     regionName: 'The Trait Pavilion',
-    subtitle: 'Master Go’s implicit interfaces, type switches, struct embedding, and error values.',
+    subtitle: 'Master Go’s implicit interfaces, fmt.Stringer, and runtime type switches.',
     accentColor: '#FB923C',
     track: 'idiomatic',
     difficulty: 'Intermediate',
     exercises: [
       {
         id: 'go-7-1',
-        chapterId: 'interfaces-embedding',
+        chapterId: 'interfaces-switches',
         number: '7.1',
         title: 'Implicit Interfaces',
         xp: 40,
@@ -1553,11 +1943,77 @@ func main() {
         },
       },
       {
-        id: 'go-7-2',
-        chapterId: 'interfaces-embedding',
+        id: 'go-8-3',
+        chapterId: 'interfaces-switches',
         number: '7.2',
-        title: 'Type Switches',
+        title: 'The Stringer Interface',
         xp: 45,
+        lore: 'Teach `fmt.Println` how to display your custom `Rune` type automatically.',
+        concept:
+          'Effective Go highlights `fmt.Stringer`: if a type implements `String() string`, the `fmt` package uses it whenever printing that value.',
+        codeExample: `func (r Rune) String() string {
+    return fmt.Sprintf("[%s +%d]", r.Name, r.Power)
+}`,
+        docUrl: 'https://go.dev/doc/effective_go#printing',
+        docLabel: 'Effective Go: Printing',
+        instructions: [
+          'Implement `func (r Rune) String() string` on `Rune`.',
+          'Return `fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power)` so `fmt.Println(r)` prints `Rune(Spark:99)`.',
+        ],
+        starterCode: `package main
+
+import "fmt"
+
+type Rune struct {
+    Name  string
+    Power int
+}
+
+// Implement String() string on Rune
+
+func main() {
+    r := Rune{Name: "Spark", Power: 99}
+    fmt.Println(r)
+}
+`,
+        solutionCode: `package main
+
+import "fmt"
+
+type Rune struct {
+    Name  string
+    Power int
+}
+
+func (r Rune) String() string {
+    return fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power)
+}
+
+func main() {
+    r := Rune{Name: "Spark", Power: 99}
+    fmt.Println(r)
+}
+`,
+        hint: 'Add `func (r Rune) String() string { return fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power) }`.',
+        validate: (stdout, code) => {
+          const hasStringer = /func\s*\(\s*\w+\s+Rune\s*\)\s*String\s*\(\s*\)\s*string/.test(code);
+          const hasOut = stdout.trim() === 'Rune(Spark:99)';
+          return {
+            passed: hasStringer && hasOut,
+            checks: [
+              { label: 'Implements fmt.Stringer on Rune', ok: hasStringer },
+              { label: 'Outputs "Rune(Spark:99)"', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-7-2',
+        chapterId: 'interfaces-switches',
+        number: '7.3',
+        title: 'Boss: Type Switches',
+        xp: 50,
+        isBoss: true,
         lore: 'A shapeshifting artifact enters the Pavilion. Inspect its dynamic type at runtime.',
         concept:
           'A **type switch** (`switch v := x.(type)`) inspects the concrete type held inside an interface value (`any` / `interface{}`).',
@@ -1622,10 +2078,22 @@ func main() {
           };
         },
       },
+    ],
+  },
+  {
+    id: 'embedding-errors',
+    number: 8,
+    title: 'Embedding & Error Values',
+    regionName: 'The Bastion of Trust',
+    subtitle: 'Compose structs with embedding, craft custom error types, and check sentinel errors with errors.Is.',
+    accentColor: '#FB7185',
+    track: 'idiomatic',
+    difficulty: 'Intermediate',
+    exercises: [
       {
         id: 'go-7-3',
-        chapterId: 'interfaces-embedding',
-        number: '7.3',
+        chapterId: 'embedding-errors',
+        number: '8.1',
         title: 'Struct Embedding',
         xp: 45,
         lore: 'Go favors composition over inheritance. Embed `Stats` directly inside `Knight`!',
@@ -1704,11 +2172,10 @@ func main() {
       },
       {
         id: 'go-7-4',
-        chapterId: 'interfaces-embedding',
-        number: '7.4',
-        title: 'Boss: Custom Error Values',
-        xp: 65,
-        isBoss: true,
+        chapterId: 'embedding-errors',
+        number: '8.2',
+        title: 'Custom Error Values',
+        xp: 50,
         lore: 'Errors are values in Go! Forge a custom `QuestError` type that satisfies the built-in `error` interface.',
         concept:
           'Any type with an `Error() string` method implements Go’s built-in `error` interface. Functions return `(result, error)` and callers check `if err != nil`.',
@@ -1785,11 +2252,84 @@ func main() {
           };
         },
       },
+      {
+        id: 'go-8-3e',
+        chapterId: 'embedding-errors',
+        number: '8.3',
+        title: 'Boss: Sentinel & Wrapped Errors',
+        xp: 60,
+        isBoss: true,
+        lore: 'Wrap errors with `%w` to preserve context while still matching sentinel errors using `errors.Is`.',
+        concept:
+          'Use `fmt.Errorf("context: %w", err)` to wrap an error, and `errors.Is(err, ErrLocked)` to check for it reliably.',
+        codeExample: `var ErrLocked = errors.New("door locked")
+wrapped := fmt.Errorf("vault: %w", ErrLocked)
+if errors.Is(wrapped, ErrLocked) { ... }`,
+        docUrl: 'https://go.dev/doc/effective_go#errors',
+        docLabel: 'Effective Go: Error Wrapping',
+        instructions: [
+          'Wrap `ErrLocked` in `openVault()` using `fmt.Errorf("vault: %w", ErrLocked)`.',
+          'Check `errors.Is(err, ErrLocked)` in `main()` and print `Locked out!`.',
+        ],
+        starterCode: `package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+var ErrLocked = errors.New("door locked")
+
+func openVault() error {
+    // Wrap ErrLocked using %w
+    return ErrLocked
+}
+
+func main() {
+    err := openVault()
+    if errors.Is(err, ErrLocked) {
+        fmt.Println("Locked out!")
+    }
+}
+`,
+        solutionCode: `package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+var ErrLocked = errors.New("door locked")
+
+func openVault() error {
+    return fmt.Errorf("vault: %w", ErrLocked)
+}
+
+func main() {
+    err := openVault()
+    if errors.Is(err, ErrLocked) {
+        fmt.Println("Locked out!")
+    }
+}
+`,
+        hint: 'Return `fmt.Errorf("vault: %w", ErrLocked)` from `openVault()`.',
+        validate: (stdout, code) => {
+          const wrapsErr = /%w/.test(code) && /errors\.Is/.test(code);
+          const hasOut = stdout.trim() === 'Locked out!';
+          return {
+            passed: wrapsErr && hasOut,
+            checks: [
+              { label: 'Wraps ErrLocked with %w and checks errors.Is', ok: wrapsErr },
+              { label: 'Outputs "Locked out!"', ok: hasOut },
+            ],
+          };
+        },
+      },
     ],
   },
   {
     id: 'modern-generics',
-    number: 8,
+    number: 11,
     title: 'Modern Go & Generics',
     regionName: 'Type-Safe Observatory',
     subtitle: 'Write reusable generic functions, type constraints, Stringers, and concurrent fan-out.',
@@ -1800,7 +2340,7 @@ func main() {
       {
         id: 'go-8-1',
         chapterId: 'modern-generics',
-        number: '8.1',
+        number: '11.1',
         title: 'Generic Functions',
         xp: 45,
         lore: 'At the Observatory, you craft a single telescope function that works on slices of any type.',
@@ -1857,7 +2397,7 @@ func main() {
       {
         id: 'go-8-2',
         chapterId: 'modern-generics',
-        number: '8.2',
+        number: '11.2',
         title: 'Type Constraints',
         xp: 50,
         lore: 'Restrict a generic sum function to numeric types using union constraints.',
@@ -1918,130 +2458,63 @@ func main() {
         },
       },
       {
-        id: 'go-8-3',
+        id: 'go-11-3g',
         chapterId: 'modern-generics',
-        number: '8.3',
-        title: 'The Stringer Interface',
-        xp: 50,
-        lore: 'Teach `fmt.Println` how to display your custom `Rune` type automatically.',
-        concept:
-          'Effective Go highlights `fmt.Stringer`: if a type implements `String() string`, the `fmt` package uses it whenever printing that value.',
-        codeExample: `func (r Rune) String() string {
-    return fmt.Sprintf("[%s +%d]", r.Name, r.Power)
-}`,
-        docUrl: 'https://go.dev/doc/effective_go#printing',
-        docLabel: 'Effective Go: Printing',
-        instructions: [
-          'Implement `func (r Rune) String() string` on `Rune`.',
-          'Return `fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power)` so `fmt.Println(r)` prints `Rune(Spark:99)`.',
-        ],
-        starterCode: `package main
-
-import "fmt"
-
-type Rune struct {
-    Name  string
-    Power int
-}
-
-// Implement String() string on Rune
-
-func main() {
-    r := Rune{Name: "Spark", Power: 99}
-    fmt.Println(r)
-}
-`,
-        solutionCode: `package main
-
-import "fmt"
-
-type Rune struct {
-    Name  string
-    Power int
-}
-
-func (r Rune) String() string {
-    return fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power)
-}
-
-func main() {
-    r := Rune{Name: "Spark", Power: 99}
-    fmt.Println(r)
-}
-`,
-        hint: 'Add `func (r Rune) String() string { return fmt.Sprintf("Rune(%s:%d)", r.Name, r.Power) }`.',
-        validate: (stdout, code) => {
-          const hasStringer = /func\s*\(\s*\w+\s+Rune\s*\)\s*String\s*\(\s*\)\s*string/.test(code);
-          const hasOut = stdout.trim() === 'Rune(Spark:99)';
-          return {
-            passed: hasStringer && hasOut,
-            checks: [
-              { label: 'Implements fmt.Stringer on Rune', ok: hasStringer },
-              { label: 'Outputs "Rune(Spark:99)"', ok: hasOut },
-            ],
-          };
-        },
-      },
-      {
-        id: 'go-8-4',
-        chapterId: 'modern-generics',
-        number: '8.4',
-        title: 'Final Boss: Concurrent Fan-Out',
-        xp: 80,
+        number: '11.3',
+        title: 'Boss: Generic Filter',
+        xp: 65,
         isBoss: true,
-        lore: 'Embody Go’s famous proverb from Effective Go: "Do not communicate by sharing memory; instead, share memory by communicating."',
+        lore: 'Combine generics with first-class functions (from Ch. 4!) to filter any slice cleanly.',
         concept:
-          'Spawn multiple goroutines that compute values and send results over a shared channel, then aggregate them in `main()`.',
-        codeExample: `ch := make(chan int, 3)
-for i := 1; i <= 3; i++ {
-    go func(n int) { ch <- n * n }(i)
-}`,
-        docUrl: 'https://go.dev/doc/effective_go#concurrency',
-        docLabel: 'Effective Go: Concurrency',
+          'A generic higher-order function `Filter[T any](items []T, keep func(T) bool) []T` works for numbers, strings, or structs.',
+        codeExample: `evens := Filter(nums, func(n int) bool { return n%2 == 0 })`,
+        docUrl: 'https://go.dev/doc/tutorial/generics',
+        docLabel: 'Go Docs: Generics',
         instructions: [
-          'Spawn 3 goroutines for `i := 1; i <= 3; i++`, each sending `i * i` into `ch`.',
-          'Receive 3 values from `ch`, sum them (`1 + 4 + 9 = 14`), and print `Total: 14`.',
+          'Write `func Filter[T any](items []T, keep func(T) bool) []T`.',
+          'Filter `[]int{1, 2, 3, 4, 5, 6}` for even numbers and print `[2 4 6]`.',
         ],
         starterCode: `package main
 
 import "fmt"
 
-func main() {
-    ch := make(chan int, 3)
+// Write Filter[T any](items []T, keep func(T) bool) []T
 
-    // Launch 3 goroutines sending i*i into ch, then sum 3 results
-    
+func main() {
+    nums := []int{1, 2, 3, 4, 5, 6}
+    evens := Filter(nums, func(n int) bool { return n%2 == 0 })
+    fmt.Println(evens)
 }
 `,
         solutionCode: `package main
 
 import "fmt"
 
+func Filter[T any](items []T, keep func(T) bool) []T {
+    var out []T
+    for _, item := range items {
+        if keep(item) {
+            out = append(out, item)
+        }
+    }
+    return out
+}
+
 func main() {
-    ch := make(chan int, 3)
-
-    for i := 1; i <= 3; i++ {
-        go func(n int) {
-            ch <- n * n
-        }(i)
-    }
-
-    total := 0
-    for i := 0; i < 3; i++ {
-        total += <-ch
-    }
-    fmt.Printf("Total: %d\n", total)
+    nums := []int{1, 2, 3, 4, 5, 6}
+    evens := Filter(nums, func(n int) bool { return n%2 == 0 })
+    fmt.Println(evens)
 }
 `,
-        hint: 'Pass `i` as an argument `go func(n int) { ch <- n * n }(i)`, then loop 3 times adding `<-ch` to `total`.',
+        hint: 'Loop over `items` with `range`, and if `keep(item)` is true, `out = append(out, item)`.',
         validate: (stdout, code) => {
-          const hasGoAndChan = /\bgo\s+func/.test(code) && /<-/.test(code);
-          const hasOut = stdout.trim() === 'Total: 14';
+          const hasGeneric = /func\s+Filter\s*\[\s*T\s+any\s*\]/.test(code);
+          const hasOut = stdout.trim() === '[2 4 6]';
           return {
-            passed: hasGoAndChan && hasOut,
+            passed: hasGeneric && hasOut,
             checks: [
-              { label: 'Uses goroutines and channel communication', ok: hasGoAndChan },
-              { label: 'Outputs "Total: 14"', ok: hasOut },
+              { label: 'Defines generic Filter[T any]', ok: hasGeneric },
+              { label: 'Outputs "[2 4 6]"', ok: hasOut },
             ],
           };
         },
@@ -2050,7 +2523,7 @@ func main() {
   },
   {
     id: 'http-json-craft',
-    number: 9,
+    number: 12,
     title: 'HTTP & JSON Craft',
     regionName: 'The Gateway Harbor',
     subtitle: 'Build REST handlers, encode/decode JSON with struct tags, and route with Go 1.22+ ServeMux.',
@@ -2061,7 +2534,7 @@ func main() {
       {
         id: 'go-9-1',
         chapterId: 'http-json-craft',
-        number: '9.1',
+        number: '12.1',
         title: 'JSON Marshaling',
         xp: 50,
         lore: 'At Gateway Harbor, API responses travel as compact JSON payloads.',
@@ -2135,7 +2608,7 @@ func main() {
       {
         id: 'go-9-2',
         chapterId: 'http-json-craft',
-        number: '9.2',
+        number: '12.2',
         title: 'JSON Decoding & Validation',
         xp: 50,
         lore: 'Incoming client payloads must be decoded and validated before touching your domain logic.',
@@ -2211,7 +2684,7 @@ func main() {
       {
         id: 'go-9-3',
         chapterId: 'http-json-craft',
-        number: '9.3',
+        number: '12.3',
         title: 'HTTP Handlers & httptest',
         xp: 55,
         lore: 'Test your HTTP handlers in milliseconds without binding a TCP port using `net/http/httptest`.',
@@ -2284,7 +2757,7 @@ func main() {
       {
         id: 'go-9-4',
         chapterId: 'http-json-craft',
-        number: '9.4',
+        number: '12.4',
         title: 'Boss: Go 1.22+ Method Routing',
         xp: 70,
         isBoss: true,
@@ -2361,24 +2834,24 @@ func main() {
     ],
   },
   {
-    id: 'middleware-context',
-    number: 10,
-    title: 'Middleware, Templates & Context',
+    id: 'middleware-templates',
+    number: 13,
+    title: 'Middleware & Templates',
     regionName: 'The Proxy Citadel',
-    subtitle: 'Wrap handlers with middleware, propagate request context, render XSS-safe HTML, and enforce timeouts.',
+    subtitle: 'Wrap handlers with composable middleware and render XSS-safe HTML with html/template.',
     accentColor: '#C084FC',
     track: 'web',
     difficulty: 'Web Dev',
     exercises: [
       {
         id: 'go-10-1',
-        chapterId: 'middleware-context',
-        number: '10.1',
+        chapterId: 'middleware-templates',
+        number: '13.1',
         title: 'HTTP Middleware Pattern',
         xp: 55,
         lore: 'Every request entering the Proxy Citadel passes through composable middleware layers.',
         concept:
-          'Standard Go middleware is a function taking `http.Handler` and returning `http.Handler`. Wrapping your closure in `http.HandlerFunc(...)` gives it a `ServeHTTP` method so it satisfies `http.Handler` implicitly (just like Ch. 6 interfaces!).',
+          'Standard Go middleware is a function taking `http.Handler` and returning `http.Handler`. Wrapping your closure in `http.HandlerFunc(...)` gives it a `ServeHTTP` method so it satisfies `http.Handler` implicitly (just like Ch. 7 interfaces!).',
         codeExample: `func logger(next http.Handler) http.Handler {
     return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
         w.Header().Set("X-Trace", "1")
@@ -2455,9 +2928,182 @@ func main() {
         },
       },
       {
+        id: 'go-10-3',
+        chapterId: 'middleware-templates',
+        number: '13.2',
+        title: 'XSS-Safe html/template',
+        xp: 60,
+        lore: 'The Citadel renders user-submitted guild titles—`html/template` automatically escapes dangerous `<script>` tags!',
+        concept:
+          'Unlike `text/template`, Go’s `html/template` is context-aware and escapes HTML characters (`<`, `>`) to prevent Cross-Site Scripting (XSS).',
+        codeExample: `tmpl := template.Must(template.New("p").Parse("<h1>{{.}}</h1>"))
+tmpl.Execute(&buf, "<script>alert(1)</script>")`,
+        docUrl: 'https://go.dev/doc/articles/wiki/',
+        docLabel: 'Go Docs: html/template',
+        instructions: [
+          'Parse `"<p>{{.}}</p>"` using `template.New("badge").Parse(...)`.',
+          'Execute it with `"<script>xss</script>"` into `var buf bytes.Buffer` and print `buf.String()`.',
+        ],
+        starterCode: `package main
+
+import (
+    "bytes"
+    "fmt"
+    "html/template"
+)
+
+func main() {
+    var buf bytes.Buffer
+    // Parse "<p>{{.}}</p>" and execute with "<script>xss</script>"
+    
+    fmt.Println(buf.String())
+}
+`,
+        solutionCode: `package main
+
+import (
+    "bytes"
+    "fmt"
+    "html/template"
+)
+
+func main() {
+    var buf bytes.Buffer
+    tmpl := template.Must(template.New("badge").Parse("<p>{{.}}</p>"))
+    if err := tmpl.Execute(&buf, "<script>xss</script>"); err != nil {
+        panic(err)
+    }
+    fmt.Println(buf.String())
+}
+`,
+        hint: 'Use `tmpl := template.Must(template.New("badge").Parse("<p>{{.}}</p>"))` and `tmpl.Execute(&buf, "<script>xss</script>")`.',
+        validate: (stdout, code) => {
+          const usesHtmlTemplate = /html\/template/.test(code) && /\.Execute\s*\(/.test(code);
+          const hasOut = stdout.trim() === '<p>&lt;script&gt;xss&lt;/script&gt;</p>';
+          return {
+            passed: usesHtmlTemplate && hasOut,
+            checks: [
+              { label: 'Uses html/template Execute()', ok: usesHtmlTemplate },
+              { label: 'Escapes <script> to &lt;script&gt;', ok: hasOut },
+            ],
+          };
+        },
+      },
+      {
+        id: 'go-13-3m',
+        chapterId: 'middleware-templates',
+        number: '13.3',
+        title: 'Boss: Auth Guard Middleware',
+        xp: 65,
+        isBoss: true,
+        lore: 'Protect private routes by rejecting requests that lack a valid `X-API-Key` header before reaching the handler!',
+        concept:
+          'Middleware can short-circuit a request by writing `http.StatusUnauthorized` (401) and returning early without calling `next.ServeHTTP`.',
+        codeExample: `if r.Header.Get("X-API-Key") != "secret" {
+    http.Error(w, "unauthorized", http.StatusUnauthorized)
+    return
+}`,
+        docUrl: 'https://go.dev/doc/articles/wiki/',
+        docLabel: 'Go Docs: Middleware Guards',
+        instructions: [
+          'In `requireKey`, return `401` (`http.StatusUnauthorized`) if `r.Header.Get("X-API-Key") != "gopher-key"`.',
+          'Otherwise call `next.ServeHTTP(w, r)`. Print status codes for unauthenticated (`401`) and authenticated (`200`) requests.',
+        ],
+        starterCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func requireKey(next http.Handler) http.Handler {
+    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        // Reject with 401 if X-API-Key != "gopher-key"
+        
+        next.ServeHTTP(w, r)
+    })
+}
+
+func main() {
+    h := requireKey(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        w.WriteHeader(http.StatusOK)
+    }))
+
+    r1 := httptest.NewRecorder()
+    h.ServeHTTP(r1, httptest.NewRequest(http.MethodGet, "/", nil))
+
+    r2 := httptest.NewRecorder()
+    req2 := httptest.NewRequest(http.MethodGet, "/", nil)
+    req2.Header.Set("X-API-Key", "gopher-key")
+    h.ServeHTTP(r2, req2)
+
+    fmt.Println(r1.Code, r2.Code)
+}
+`,
+        solutionCode: `package main
+
+import (
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+)
+
+func requireKey(next http.Handler) http.Handler {
+    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        if r.Header.Get("X-API-Key") != "gopher-key" {
+            w.WriteHeader(http.StatusUnauthorized)
+            return
+        }
+        next.ServeHTTP(w, r)
+    })
+}
+
+func main() {
+    h := requireKey(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        w.WriteHeader(http.StatusOK)
+    }))
+
+    r1 := httptest.NewRecorder()
+    h.ServeHTTP(r1, httptest.NewRequest(http.MethodGet, "/", nil))
+
+    r2 := httptest.NewRecorder()
+    req2 := httptest.NewRequest(http.MethodGet, "/", nil)
+    req2.Header.Set("X-API-Key", "gopher-key")
+    h.ServeHTTP(r2, req2)
+
+    fmt.Println(r1.Code, r2.Code)
+}
+`,
+        hint: 'Check `if r.Header.Get("X-API-Key") != "gopher-key" { w.WriteHeader(http.StatusUnauthorized); return }`.',
+        validate: (stdout, code) => {
+          const hasGuard = /StatusUnauthorized/.test(code);
+          const hasOut = stdout.trim() === '401 200';
+          return {
+            passed: hasGuard && hasOut,
+            checks: [
+              { label: 'Checks X-API-Key and returns StatusUnauthorized', ok: hasGuard },
+              { label: 'Outputs "401 200"', ok: hasOut },
+            ],
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'context-timeouts',
+    number: 14,
+    title: 'Request Context & Timeouts',
+    regionName: 'The Chronos Gate',
+    subtitle: 'Propagate request-scoped values with context.WithValue and enforce deadlines with context.WithTimeout.',
+    accentColor: '#38BDF8',
+    track: 'web',
+    difficulty: 'Web Dev',
+    exercises: [
+      {
         id: 'go-10-2',
-        chapterId: 'middleware-context',
-        number: '10.2',
+        chapterId: 'context-timeouts',
+        number: '14.1',
         title: 'Request Context Values',
         xp: 55,
         lore: 'Attach a request-scoped trace ID to `r.Context()` so downstream handlers can read it safely.',
@@ -2538,74 +3184,11 @@ func main() {
         },
       },
       {
-        id: 'go-10-3',
-        chapterId: 'middleware-context',
-        number: '10.3',
-        title: 'XSS-Safe html/template',
-        xp: 60,
-        lore: 'The Citadel renders user-submitted guild titles—`html/template` automatically escapes dangerous `<script>` tags!',
-        concept:
-          'Unlike `text/template`, Go’s `html/template` is context-aware and escapes HTML characters (`<`, `>`) to prevent Cross-Site Scripting (XSS).',
-        codeExample: `tmpl := template.Must(template.New("p").Parse("<h1>{{.}}</h1>"))
-tmpl.Execute(&buf, "<script>alert(1)</script>")`,
-        docUrl: 'https://go.dev/doc/articles/wiki/',
-        docLabel: 'Go Docs: html/template',
-        instructions: [
-          'Parse `"<p>{{.}}</p>"` using `template.New("badge").Parse(...)`.',
-          'Execute it with `"<script>xss</script>"` into `var buf bytes.Buffer` and print `buf.String()`.',
-        ],
-        starterCode: `package main
-
-import (
-    "bytes"
-    "fmt"
-    "html/template"
-)
-
-func main() {
-    var buf bytes.Buffer
-    // Parse "<p>{{.}}</p>" and execute with "<script>xss</script>"
-    
-    fmt.Println(buf.String())
-}
-`,
-        solutionCode: `package main
-
-import (
-    "bytes"
-    "fmt"
-    "html/template"
-)
-
-func main() {
-    var buf bytes.Buffer
-    tmpl := template.Must(template.New("badge").Parse("<p>{{.}}</p>"))
-    if err := tmpl.Execute(&buf, "<script>xss</script>"); err != nil {
-        panic(err)
-    }
-    fmt.Println(buf.String())
-}
-`,
-        hint: 'Use `tmpl := template.Must(template.New("badge").Parse("<p>{{.}}</p>"))` and `tmpl.Execute(&buf, "<script>xss</script>")`.',
-        validate: (stdout, code) => {
-          const usesHtmlTemplate = /html\/template/.test(code) && /\.Execute\s*\(/.test(code);
-          const hasOut = stdout.trim() === '<p>&lt;script&gt;xss&lt;/script&gt;</p>';
-          return {
-            passed: usesHtmlTemplate && hasOut,
-            checks: [
-              { label: 'Uses html/template Execute()', ok: usesHtmlTemplate },
-              { label: 'Escapes <script> to &lt;script&gt;', ok: hasOut },
-            ],
-          };
-        },
-      },
-      {
         id: 'go-10-4',
-        chapterId: 'middleware-context',
-        number: '10.4',
-        title: 'Boss: Graceful Timeouts',
-        xp: 75,
-        isBoss: true,
+        chapterId: 'context-timeouts',
+        number: '14.2',
+        title: 'Graceful Timeouts',
+        xp: 65,
         lore: 'A slow upstream database must never hang your web server! Enforce a deadline with `context.WithTimeout`.',
         concept:
           '`ctx, cancel := context.WithTimeout(context.Background(), d)` cancels `ctx.Done()` after `d`. Always `defer cancel()` to avoid leaking timers.',
@@ -2618,8 +3201,8 @@ case <-ctx.Done():
         docUrl: 'https://go.dev/doc/',
         docLabel: 'Go Docs: Context Deadlines',
         instructions: [
-          'Create `ctx, cancel := context.WithTimeout(context.Background(), 15*time.Millisecond)` and `defer cancel()`.',
-          'Use `select` to wait on `done` (which takes 80ms) vs `<-ctx.Done()` and print `504 Request Timed Out`.',
+          'Use `select` to wait on `done` (which takes 80ms) vs `<-ctx.Done()`.',
+          'Print `504 Request Timed Out` when the 15ms timeout fires.',
         ],
         starterCode: `package main
 
@@ -2682,14 +3265,101 @@ func main() {
           };
         },
       },
+      {
+        id: 'go-14-3c',
+        chapterId: 'context-timeouts',
+        number: '14.3',
+        title: 'Boss: Context-Aware Handler',
+        xp: 70,
+        isBoss: true,
+        lore: 'Combine `http.Handler` with `r.Context().Done()` so cancelled client requests stop work immediately!',
+        concept:
+          'Inside an HTTP handler, `r.Context().Done()` closes if the client disconnects or a timeout middleware cancels the request.',
+        codeExample: `select {
+case <-r.Context().Done():
+    http.Error(w, "cancelled", http.StatusGatewayTimeout)
+}`,
+        docUrl: 'https://go.dev/doc/',
+        docLabel: 'Go Docs: Request Cancellation',
+        instructions: [
+          'In `slowHandler`, `select` between `time.After(60*time.Millisecond)` and `<-r.Context().Done()`.',
+          'When `<-r.Context().Done()` triggers, write `http.StatusGatewayTimeout` (504) and print `504`.',
+        ],
+        starterCode: `package main
+
+import (
+    "context"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+    "time"
+)
+
+func slowHandler(w http.ResponseWriter, r *http.Request) {
+    // Select between time.After(60*time.Millisecond) and <-r.Context().Done()
+    
+}
+
+func main() {
+    ctx, cancel := context.WithTimeout(context.Background(), 10*time.Millisecond)
+    defer cancel()
+
+    req := httptest.NewRequest(http.MethodGet, "/slow", nil).WithContext(ctx)
+    rec := httptest.NewRecorder()
+    slowHandler(rec, req)
+    fmt.Println(rec.Code)
+}
+`,
+        solutionCode: `package main
+
+import (
+    "context"
+    "fmt"
+    "net/http"
+    "net/http/httptest"
+    "time"
+)
+
+func slowHandler(w http.ResponseWriter, r *http.Request) {
+    select {
+    case <-time.After(60 * time.Millisecond):
+        w.WriteHeader(http.StatusOK)
+    case <-r.Context().Done():
+        w.WriteHeader(http.StatusGatewayTimeout)
+    }
+}
+
+func main() {
+    ctx, cancel := context.WithTimeout(context.Background(), 10*time.Millisecond)
+    defer cancel()
+
+    req := httptest.NewRequest(http.MethodGet, "/slow", nil).WithContext(ctx)
+    rec := httptest.NewRecorder()
+    slowHandler(rec, req)
+    fmt.Println(rec.Code)
+}
+`,
+        hint: 'Write `select { case <-time.After(60 * time.Millisecond): w.WriteHeader(http.StatusOK); case <-r.Context().Done(): w.WriteHeader(http.StatusGatewayTimeout) }`.',
+        validate: (stdout, code) => {
+          const checksCtx = /r\.Context\(\)\.Done\(\)/.test(code) && /StatusGatewayTimeout/.test(code);
+          const hasOut = stdout.trim() === '504';
+          return {
+            passed: checksCtx && hasOut,
+            checks: [
+              { label: 'Checks r.Context().Done() and returns 504', ok: checksCtx },
+              { label: 'Outputs "504"', ok: hasOut },
+            ],
+          };
+        },
+      },
     ],
   },
   {
     id: 'production-web',
-    number: 11,
+    number: 15,
     title: 'Production Web Patterns',
     regionName: 'The Microservice Spire',
-    subtitle: 'Query filtering, thread-safe repositories with sync.RWMutex, JSON error envelopes, and full REST services.',
+    subtitle: 'Query filtering, JSON error envelopes, input validation, and full REST services.',
     accentColor: '#FBBF24',
     track: 'web',
     difficulty: 'Web Dev',
@@ -2697,7 +3367,7 @@ func main() {
       {
         id: 'go-11-1',
         chapterId: 'production-web',
-        number: '11.1',
+        number: '15.1',
         title: 'Query Params & Filtering',
         xp: 55,
         lore: 'Clients filter the Guild Roster using URL query strings like `/heroes?role=mage`.',
@@ -2793,93 +3463,105 @@ func main() {
         },
       },
       {
-        id: 'go-11-2',
+        id: 'go-15-3',
         chapterId: 'production-web',
-        number: '11.2',
-        title: 'Thread-Safe Store (RWMutex)',
+        number: '15.3',
+        title: 'Request Body Validation',
         xp: 60,
-        lore: 'Go HTTP servers handle every request in its own goroutine—protect shared maps with `sync.RWMutex`!',
+        lore: 'Never trust raw client JSON—validate required fields before persisting data.',
         concept:
-          'Concurrent map reads/writes panic in Go. Wrap writes with `mu.Lock()` / `defer mu.Unlock()` and reads with `mu.RLock()` / `defer mu.RUnlock()`.',
-        codeExample: `func (s *Store) Get(k string) int {
-    s.mu.RLock()
-    defer s.mu.RUnlock()
-    return s.data[k]
+          'After `json.NewDecoder(r.Body).Decode(&req)`, check domain invariants (such as `strings.TrimSpace(req.Title) == ""`) and return `400 Bad Request` via `writeJSONError`.',
+        codeExample: `if strings.TrimSpace(req.Title) == "" {
+    http.Error(w, "title required", http.StatusBadRequest)
+    return
 }`,
-        docUrl: 'https://go.dev/doc/effective_go#concurrency',
-        docLabel: 'Effective Go: Synchronization',
+        docUrl: 'https://go.dev/doc/tutorial/web-service-gin',
+        docLabel: 'Go Docs: Request Validation',
         instructions: [
-          'Add `mu sync.RWMutex` to `ScoreStore`.',
-          'Guard `Add` with `Lock`/`Unlock` and `Get` with `RLock`/`RUnlock`.',
-          'Add `"Gopher": 150` and print `store.Get("Gopher")`.',
+          'In `createQuest`, return `http.StatusBadRequest` (400) if `strings.TrimSpace(q.Title) == ""`.',
+          'Otherwise return `http.StatusCreated` (201). Test empty title vs valid title and print `400 201`.',
         ],
         starterCode: `package main
 
 import (
+    "encoding/json"
     "fmt"
-    "sync"
+    "net/http"
+    "net/http/httptest"
+    "strings"
 )
 
-type ScoreStore struct {
-    mu   sync.RWMutex
-    data map[string]int
+type QuestInput struct {
+    Title string \`json:"title"\`
 }
 
-func (s *ScoreStore) Add(name string, pts int) {
-    // Lock, update s.data[name], and Unlock
+func createQuest(w http.ResponseWriter, r *http.Request) {
+    var q QuestInput
+    if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+        w.WriteHeader(http.StatusBadRequest)
+        return
+    }
+    // Reject empty Title with http.StatusBadRequest (400)
     
-}
-
-func (s *ScoreStore) Get(name string) int {
-    // RLock, read s.data[name], and RUnlock
-    return 0
+    w.WriteHeader(http.StatusCreated)
 }
 
 func main() {
-    store := &ScoreStore{data: make(map[string]int)}
-    store.Add("Gopher", 150)
-    fmt.Println(store.Get("Gopher"))
+    r1 := httptest.NewRecorder()
+    createQuest(r1, httptest.NewRequest(http.MethodPost, "/quests", strings.NewReader(\`{"title":"  "}\`)))
+
+    r2 := httptest.NewRecorder()
+    createQuest(r2, httptest.NewRequest(http.MethodPost, "/quests", strings.NewReader(\`{"title":"Go Web"}\`)))
+
+    fmt.Println(r1.Code, r2.Code)
 }
 `,
         solutionCode: `package main
 
 import (
+    "encoding/json"
     "fmt"
-    "sync"
+    "net/http"
+    "net/http/httptest"
+    "strings"
 )
 
-type ScoreStore struct {
-    mu   sync.RWMutex
-    data map[string]int
+type QuestInput struct {
+    Title string \`json:"title"\`
 }
 
-func (s *ScoreStore) Add(name string, pts int) {
-    s.mu.Lock()
-    defer s.mu.Unlock()
-    s.data[name] += pts
-}
-
-func (s *ScoreStore) Get(name string) int {
-    s.mu.RLock()
-    defer s.mu.RUnlock()
-    return s.data[name]
+func createQuest(w http.ResponseWriter, r *http.Request) {
+    var q QuestInput
+    if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+        w.WriteHeader(http.StatusBadRequest)
+        return
+    }
+    if strings.TrimSpace(q.Title) == "" {
+        w.WriteHeader(http.StatusBadRequest)
+        return
+    }
+    w.WriteHeader(http.StatusCreated)
 }
 
 func main() {
-    store := &ScoreStore{data: make(map[string]int)}
-    store.Add("Gopher", 150)
-    fmt.Println(store.Get("Gopher"))
+    r1 := httptest.NewRecorder()
+    createQuest(r1, httptest.NewRequest(http.MethodPost, "/quests", strings.NewReader(\`{"title":"  "}\`)))
+
+    r2 := httptest.NewRecorder()
+    createQuest(r2, httptest.NewRequest(http.MethodPost, "/quests", strings.NewReader(\`{"title":"Go Web"}\`)))
+
+    fmt.Println(r1.Code, r2.Code)
 }
 `,
-        hint: 'Use `s.mu.Lock(); defer s.mu.Unlock()` in `Add` and `s.mu.RLock(); defer s.mu.RUnlock()` in `Get`.',
+        hint: 'Add `if strings.TrimSpace(q.Title) == "" { w.WriteHeader(http.StatusBadRequest); return }`.',
         validate: (stdout, code) => {
-          const usesRW = /s\.mu\.Lock\(\)/.test(code) && /s\.mu\.RLock\(\)/.test(code);
-          const hasOut = stdout.trim() === '150';
+          const validatesTitle = /TrimSpace\s*\(\s*q\.Title\s*\)/.test(code);
+          const hasOut = stdout.trim() === '400 201';
           return {
-            passed: usesRW && hasOut,
+            passed: validatesTitle && hasOut,
             checks: [
-              { label: 'Uses Lock() for writes and RLock() for reads', ok: usesRW },
-              { label: 'Outputs "150"', ok: hasOut },
+              { label: 'Validates non-empty q.Title with TrimSpace', ok: validatesTitle },
+              { label: 'Outputs "400 201"', ok: hasOut },
             ],
           };
         },
@@ -2887,7 +3569,7 @@ func main() {
       {
         id: 'go-11-3',
         chapterId: 'production-web',
-        number: '11.3',
+        number: '15.2',
         title: 'JSON Error Envelope',
         xp: 60,
         lore: 'Consistent APIs return structured JSON errors instead of plain text strings.',
@@ -2967,7 +3649,7 @@ func main() {
       {
         id: 'go-11-4',
         chapterId: 'production-web',
-        number: '11.4',
+        number: '15.4',
         title: 'Final Boss: Full REST Mini-Service',
         xp: 90,
         isBoss: true,
@@ -3144,17 +3826,25 @@ export const BADGES: Badge[] = [
     isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'data-forge'),
   },
   {
-    id: 'pointer-wizard',
-    title: 'Pointer Wizard',
-    description: 'Complete all 4 quests in Chapter 4: The Function Sanctum.',
+    id: 'function-sage',
+    title: 'Closure & Function Sage',
+    description: 'Complete Chapter 4: Functions & Closures.',
     icon: 'wand',
     color: '#A78BFA',
     isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'function-sanctum'),
   },
   {
+    id: 'pointer-wizard',
+    title: 'Pointer Wizard',
+    description: 'Master memory addresses and methods in Chapter 5.',
+    icon: 'wand',
+    color: '#818CF8',
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'pointers-methods'),
+  },
+  {
     id: 'idiom-scribe',
     title: 'Idiom Scribe',
-    description: 'Complete Chapter 5: Effective Go Idioms & Lifecycle.',
+    description: 'Complete Chapter 6: Effective Go Idioms & Lifecycle.',
     icon: 'scroll',
     color: '#F472B6',
     isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'effective-idioms'),
@@ -3162,18 +3852,34 @@ export const BADGES: Badge[] = [
   {
     id: 'interface-architect',
     title: 'Interface Architect',
-    description: 'Master implicit interfaces, embedding, and errors in Chapter 6.',
+    description: 'Master implicit interfaces, Stringer, and type switches in Chapter 7.',
     icon: 'layers',
     color: '#FB923C',
-    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'interfaces-embedding'),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'interfaces-switches'),
+  },
+  {
+    id: 'error-sentinel',
+    title: 'Error Sentinel',
+    description: 'Master struct embedding and error wrapping in Chapter 8.',
+    icon: 'shield',
+    color: '#FB7185',
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'embedding-errors'),
+  },
+  {
+    id: 'goroutine-tamer',
+    title: 'Goroutine Tamer',
+    description: 'Synchronize concurrent workers with WaitGroup and RWMutex in Chapter 9.',
+    icon: 'bolt',
+    color: '#00ADD8',
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'goroutines-sync'),
   },
   {
     id: 'concurrency-commander',
-    title: 'Concurrency Commander',
-    description: 'Conquer goroutines, channels, and select in Chapter 7.',
+    title: 'Channel Commander',
+    description: 'Conquer channels, pipelines, and select in Chapter 10.',
     icon: 'bolt',
-    color: '#00ADD8',
-    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'concurrency-spire'),
+    color: '#0EA5E9',
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'channels-select'),
   },
   {
     id: 'bug-squasher',
@@ -3186,7 +3892,7 @@ export const BADGES: Badge[] = [
   {
     id: 'generic-sage',
     title: 'Generic Sage',
-    description: 'Complete Chapter 8: Modern Go & Generics.',
+    description: 'Complete Chapter 11: Modern Go & Generics.',
     icon: 'prism',
     color: '#2DD4BF',
     isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'modern-generics'),
@@ -3194,7 +3900,7 @@ export const BADGES: Badge[] = [
   {
     id: 'http-voyager',
     title: 'HTTP Voyager',
-    description: 'Complete Chapter 9: HTTP & JSON Craft.',
+    description: 'Complete Chapter 12: HTTP & JSON Craft.',
     icon: 'globe',
     color: '#60A5FA',
     isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'http-json-craft'),
@@ -3202,15 +3908,23 @@ export const BADGES: Badge[] = [
   {
     id: 'middleware-artisan',
     title: 'Middleware Artisan',
-    description: 'Master middleware, context, and html/template in Chapter 10.',
+    description: 'Master middleware guards and html/template in Chapter 13.',
     icon: 'filter',
     color: '#C084FC',
-    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'middleware-context'),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'middleware-templates'),
+  },
+  {
+    id: 'chronos-warden',
+    title: 'Chronos Warden',
+    description: 'Master request context and timeouts in Chapter 14.',
+    icon: 'filter',
+    color: '#38BDF8',
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'context-timeouts'),
   },
   {
     id: 'web-architect',
     title: 'Web Architect',
-    description: 'Complete Chapter 11: Production Web Patterns.',
+    description: 'Complete Chapter 15: Production Web Patterns.',
     icon: 'server',
     color: '#FBBF24',
     isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'production-web'),
@@ -3218,7 +3932,7 @@ export const BADGES: Badge[] = [
   {
     id: 'grand-gopher',
     title: 'Grandmaster of Go',
-    description: 'Complete every single quest across all 11 regions of Gopheria.',
+    description: 'Complete every single quest across all 15 regions of Gopheria.',
     icon: 'crown',
     color: '#FBBF24',
     isUnlocked: (p: PlayerProgress) =>

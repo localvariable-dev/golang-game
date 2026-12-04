@@ -28,9 +28,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
   const trackTabs: { id: TrackFilter; label: string }[] = [
     { id: 'all', label: `All (${CHAPTERS.length})` },
-    { id: 'foundations', label: '1. Foundations (Ch. 1-4)' },
-    { id: 'idiomatic', label: '2. Idiomatic Go (Ch. 5-8)' },
-    { id: 'web', label: '3. Go Web Dev (Ch. 9-11)' },
+    { id: 'foundations', label: '1. Foundations (Ch. 1-5)' },
+    { id: 'idiomatic', label: '2. Idiomatic Go (Ch. 6-11)' },
+    { id: 'web', label: '3. Go Web Dev (Ch. 12-15)' },
   ];
 
   const nextIncomplete =

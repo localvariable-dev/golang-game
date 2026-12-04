@@ -35,26 +35,26 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
       {/* Player Card */}
       <section className="rpg-card rounded-xl p-6 sm:p-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-[#00ADD8]/50 bg-[#0B101B]">
-              <PixelGopher className="h-14 w-14" />
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border-2 border-[#00ADD8]/50 bg-[#0B101B] sm:h-20 sm:w-20">
+              <PixelGopher className="h-12 w-12 sm:h-14 sm:w-14" />
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-pixel text-xl text-white sm:text-2xl">
+                <h1 className="font-pixel truncate text-lg text-white sm:text-2xl">
                   {progress.username}
                 </h1>
-                <span className="font-pixel rounded bg-[#FBBF24]/20 px-2 py-0.5 text-xs text-[#FBBF24]">
+                <span className="font-pixel shrink-0 rounded bg-[#FBBF24]/20 px-2 py-0.5 text-xs text-[#FBBF24]">
                   Lv.{level} {rank}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-[#94A3B8]">
+              <p className="mt-1 text-xs text-[#94A3B8] sm:text-sm">
                 {progress.completedIds.length} of {ALL_EXERCISES.length} Go quests completed
                 {' · '}
                 {progress.xp} Total XP
               </p>
               <div className="mt-3 flex items-center gap-3">
-                <div className="h-2.5 w-full max-w-[192px] overflow-hidden rounded-full bg-[#0B101B]">
+                <div className="h-2.5 min-w-0 flex-1 max-w-[192px] overflow-hidden rounded-full bg-[#0B101B]">
                   <div
                     className="h-full bg-[#FBBF24] transition-all duration-300"
                     style={{ width: `${percent}%` }}

@@ -186,7 +186,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 </div>
 
                 {/* Quest Nodes */}
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {chapter.exercises.map((exercise) => {
                     const isDone = progress.completedIds.includes(exercise.id);
                     const isCurrent = nextIncomplete.id === exercise.id && !isDone;
@@ -196,7 +196,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                         key={exercise.id}
                         type="button"
                         onClick={() => onSelectExercise(exercise.id)}
-                        className={`group flex min-h-[60px] items-center justify-between gap-3 rounded-lg border-2 px-4 py-3 text-left transition-colors ${
+                        className={`group flex min-h-[60px] w-full min-w-0 items-center justify-between gap-3 overflow-hidden rounded-lg border-2 px-3.5 py-3 text-left transition-colors sm:px-4 ${
                           isDone
                             ? 'border-[#34D399]/50 bg-[#0F2421] hover:border-[#34D399]'
                             : isCurrent

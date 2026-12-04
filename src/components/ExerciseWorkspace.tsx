@@ -32,6 +32,7 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
   const [checks, setChecks] = useState<CheckResult[] | null>(null);
   const [justPassed, setJustPassed] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [mobileTab, setMobileTab] = useState<'brief' | 'code'>('brief');
 
   const chapter = CHAPTERS.find((c) => c.id === exercise.chapterId);
   const currentIndex = ALL_EXERCISES.findIndex((e) => e.id === exercise.id);
@@ -117,9 +118,39 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
   };
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:h-[calc(100vh-74px)] lg:flex-row">
+    <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 sm:py-5 lg:h-[calc(100vh-74px)] lg:flex-row">
+      {/* Mobile Pane Switcher */}
+      <div className="flex gap-2 rounded-xl border-2 border-[#232F4B] bg-[#141C2E] p-1.5 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileTab('brief')}
+          className={`flex-1 min-h-[44px] rounded-lg text-xs font-bold transition-colors ${
+            mobileTab === 'brief'
+              ? 'bg-[#00ADD8] text-[#071018]'
+              : 'text-[#CBD5E1] hover:text-white'
+          }`}
+        >
+          Quest Brief ({exercise.number})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('code')}
+          className={`flex-1 min-h-[44px] rounded-lg text-xs font-bold transition-colors ${
+            mobileTab === 'code'
+              ? 'bg-[#00ADD8] text-[#071018]'
+              : 'text-[#CBD5E1] hover:text-white'
+          }`}
+        >
+          Code &amp; Run
+        </button>
+      </div>
+
       {/* Left Pane: Quest Lore & Instructions */}
-      <aside className="rpg-card flex w-full flex-col justify-between overflow-y-auto rounded-xl p-5 lg:w-[44%]">
+      <aside
+        className={`rpg-card w-full flex-col justify-between overflow-y-auto rounded-xl p-5 lg:flex lg:w-[44%] ${
+          mobileTab === 'brief' ? 'flex' : 'hidden'
+        }`}
+      >
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232F4B] pb-3">
             <button
@@ -263,7 +294,11 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
       </aside>
 
       {/* Right Pane: Code Editor + Terminal */}
-      <section className="flex w-full flex-col gap-4 lg:w-[56%]">
+      <section
+        className={`w-full flex-col gap-4 lg:flex lg:w-[56%] ${
+          mobileTab === 'code' ? 'flex' : 'hidden'
+        }`}
+      >
         {/* Editor Card */}
         <div className="rpg-card flex flex-1 flex-col overflow-hidden rounded-xl">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#232F4B] bg-[#0B101B] px-4 py-2.5">
@@ -303,7 +338,7 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
             </div>
           </div>
 
-          <div className="min-h-[260px] flex-1 overflow-auto bg-[#282c34]">
+          <div className="h-[260px] overflow-auto bg-[#282c34] sm:h-[320px] lg:h-auto lg:min-h-[260px] lg:flex-1">
             <CodeMirror
               value={code}
               height="100%"
@@ -322,7 +357,7 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
         </div>
 
         {/* Terminal Output Card */}
-        <div className="rpg-card flex h-56 flex-col overflow-hidden rounded-xl">
+        <div className="rpg-card flex h-48 flex-col overflow-hidden rounded-xl sm:h-56">
           <div className="flex items-center justify-between border-b border-[#232F4B] bg-[#0B101B] px-4 py-2">
             <span className="font-pixel text-xs text-[#94A3B8]">Terminal Output</span>
             {runResult && (

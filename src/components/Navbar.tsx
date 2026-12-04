@@ -98,14 +98,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 rounded-lg border-2 border-[#232F4B] bg-[#141C2E] px-3 py-1.5 hover:border-[#FBBF24]/50"
             aria-label={`Player level ${level}, ${progress.xp} XP`}
           >
-            <div className="text-left">
-              <div className="flex items-center gap-2">
-                <span className="font-pixel text-xs text-[#FBBF24]">Lv.{level}</span>
-                <span className="text-xs font-semibold text-[#CBD5E1]">
+            <div className="min-w-0 text-left">
+              <div className="flex items-center gap-1.5">
+                <span className="font-pixel shrink-0 text-xs text-[#FBBF24]">Lv.{level}</span>
+                <span className="max-w-[110px] truncate text-xs font-semibold text-[#CBD5E1] sm:max-w-none">
                   {progress.username} · {rank}
                 </span>
               </div>
-              <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-[#0B101B]">
+              <div className="mt-1 h-1.5 w-20 overflow-hidden rounded-full bg-[#0B101B] sm:w-24">
                 <div
                   className="h-full bg-[#FBBF24] transition-all duration-300"
                   style={{ width: `${percent}%` }}

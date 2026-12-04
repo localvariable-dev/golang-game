@@ -54,35 +54,35 @@ export const ProfileBadges: React.FC<ProfileBadgesProps> = ({
                 {progress.xp} Total XP
               </p>
               <div className="mt-3 flex items-center gap-3">
-                <div className="h-2.5 w-48 overflow-hidden rounded-full bg-[#0B101B]">
+                <div className="h-2.5 w-full max-w-[192px] overflow-hidden rounded-full bg-[#0B101B]">
                   <div
                     className="h-full bg-[#FBBF24] transition-all duration-300"
                     style={{ width: `${percent}%` }}
                   />
                 </div>
-                <span className="font-pixel text-xs text-[#CBD5E1]">
+                <span className="font-pixel shrink-0 text-xs text-[#CBD5E1]">
                   {currentLevelXp}/{nextLevelXp} XP
                 </span>
               </div>
             </div>
           </div>
 
-          <form onSubmit={handleSaveName} className="flex flex-col gap-2 sm:items-end">
+          <form onSubmit={handleSaveName} className="flex w-full flex-col gap-2 sm:w-auto sm:items-end">
             <label htmlFor="adventurer-name" className="text-xs font-semibold text-[#94A3B8]">
               Adventurer Name
             </label>
-            <div className="flex gap-2">
+            <div className="flex w-full gap-2 sm:w-auto">
               <input
                 id="adventurer-name"
                 type="text"
                 maxLength={24}
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
-                className="min-h-[40px] rounded-lg border-2 border-[#232F4B] bg-[#0B101B] px-3 py-1.5 text-sm text-white focus:border-[#00ADD8] focus:outline-none"
+                className="min-h-[44px] min-w-0 flex-1 rounded-lg border-2 border-[#232F4B] bg-[#0B101B] px-3 py-1.5 text-sm text-white focus:border-[#00ADD8] focus:outline-none sm:w-44 sm:flex-initial"
               />
               <button
                 type="submit"
-                className="rpg-btn min-h-[40px] rounded-lg bg-[#00ADD8] px-3.5 py-1.5 text-xs font-bold text-[#071018] hover:bg-[#22C1EA]"
+                className="rpg-btn min-h-[44px] shrink-0 rounded-lg bg-[#00ADD8] px-4 py-1.5 text-xs font-bold text-[#071018] hover:bg-[#22C1EA]"
               >
                 {savedNotice ? 'Saved' : 'Save'}
               </button>

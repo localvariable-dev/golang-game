@@ -102,12 +102,12 @@ export const SandboxView: React.FC = () => {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rpg-card flex h-[480px] flex-col overflow-hidden rounded-xl">
+        <div className="rpg-card flex h-[300px] flex-col overflow-hidden rounded-xl sm:h-[380px] lg:h-[480px]">
           <div className="flex items-center justify-between border-b border-[#232F4B] bg-[#0B101B] px-4 py-2.5">
             <span className="font-mono-code text-xs font-semibold text-[#00ADD8]">
               main.go
             </span>
-            <span className="text-xs text-[#64748B]">Cmd/Ctrl + Enter</span>
+            <span className="hidden text-xs text-[#64748B] sm:inline">Cmd/Ctrl + Enter</span>
           </div>
           <div className="flex-1 overflow-auto bg-[#282c34]">
             <CodeMirror
@@ -121,7 +121,7 @@ export const SandboxView: React.FC = () => {
           </div>
         </div>
 
-        <div className="rpg-card flex h-[480px] flex-col overflow-hidden rounded-xl">
+        <div className="rpg-card flex h-[220px] flex-col overflow-hidden rounded-xl sm:h-[300px] lg:h-[480px]">
           <div className="flex items-center justify-between border-b border-[#232F4B] bg-[#0B101B] px-4 py-2.5">
             <span className="font-pixel text-xs text-[#94A3B8]">Output</span>
             {runResult && (

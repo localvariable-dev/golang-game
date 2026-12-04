@@ -377,8 +377,8 @@ export const ExerciseWorkspace: React.FC<ExerciseWorkspaceProps> = ({
 
                 {runResult.ok && !justPassed && checks && (
                   <div className="rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-2.5 text-[#FDE68A]">
-                    Compiled cleanly, but not all mission objectives matched yet. Check the
-                    objectives on the left!
+                    Compiled cleanly! Next unmet objective:{' '}
+                    <strong>{checks.find((c) => !c.ok)?.label ?? 'Check requirements'}</strong>
                   </div>
                 )}
               </div>

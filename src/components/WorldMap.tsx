@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ALL_EXERCISES, CHAPTERS } from '../data/curriculum';
-import type { PlayerProgress } from '../types';
+import type { Chapter, PlayerProgress } from '../types';
 import { PixelGopher } from './PixelIcons';
+
+type TrackFilter = 'all' | Chapter['track'];
 
 interface WorldMapProps {
   progress: PlayerProgress;
@@ -14,9 +16,22 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   onSelectExercise,
   onOpenSandbox,
 }) => {
+  const [selectedTrack, setSelectedTrack] = useState<TrackFilter>('all');
   const completedCount = progress.completedIds.length;
   const totalCount = ALL_EXERCISES.length;
   const overallPercent = Math.round((completedCount / totalCount) * 100);
+
+  const visibleChapters =
+    selectedTrack === 'all'
+      ? CHAPTERS
+      : CHAPTERS.filter((c) => c.track === selectedTrack);
+
+  const trackTabs: { id: TrackFilter; label: string }[] = [
+    { id: 'all', label: `All (${CHAPTERS.length})` },
+    { id: 'foundations', label: '1. Foundations (Ch. 1-4)' },
+    { id: 'idiomatic', label: '2. Idiomatic Go (Ch. 5-8)' },
+    { id: 'web', label: '3. Go Web Dev (Ch. 9-11)' },
+  ];
 
   const nextIncomplete =
     ALL_EXERCISES.find((ex) => !progress.completedIds.includes(ex.id)) ?? ALL_EXERCISES[0];
@@ -88,15 +103,34 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
       {/* Regions Quest Path */}
       <section aria-label="Go Curriculum Regions" className="mt-10 space-y-6">
-        <div className="flex items-baseline justify-between">
-          <h2 className="font-pixel text-lg text-white">World Map</h2>
-          <span className="text-sm text-[#94A3B8]">
-            Select any quest node to open the Go IDE
-          </span>
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="font-pixel text-lg text-white">World Map</h2>
+            <span className="text-sm text-[#94A3B8]">
+              Follow the 3 skill tracks from Go basics to production web APIs
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by skill track">
+            {trackTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSelectedTrack(tab.id)}
+                className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  selectedTrack === tab.id
+                    ? 'bg-[#00ADD8] text-[#071018]'
+                    : 'border border-[#232F4B] bg-[#141C2E] text-[#CBD5E1] hover:border-[#00ADD8]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-6">
-          {CHAPTERS.map((chapter) => {
+          {visibleChapters.map((chapter) => {
             const chapterDone = chapter.exercises.filter((e) =>
               progress.completedIds.includes(e.id)
             ).length;
@@ -119,6 +153,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                       </span>
                       <span className="text-xs font-semibold tracking-wide text-[#94A3B8]">
                         {chapter.regionName}
+                      </span>
+                      <span className="rounded border border-[#232F4B] bg-[#0B101B] px-2 py-0.5 text-[11px] font-semibold text-[#CBD5E1]">
+                        {chapter.difficulty}
                       </span>
                       {isChapterComplete && (
                         <span className="font-pixel text-xs text-[#34D399]">

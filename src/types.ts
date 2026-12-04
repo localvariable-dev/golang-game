@@ -34,6 +34,8 @@ export interface Chapter {
   regionName: string;
   subtitle: string;
   accentColor: string;
+  track: 'foundations' | 'idiomatic' | 'web';
+  difficulty: 'Beginner' | 'Intermediate' | 'Web Dev';
   exercises: Exercise[];
 }
 

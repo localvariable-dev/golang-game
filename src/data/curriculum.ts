@@ -1,6 +1,6 @@
 import type { Badge, Chapter, PlayerProgress, RankTier } from '../types';
 
-export const CHAPTERS: Chapter[] = [
+const RAW_CHAPTERS: Chapter[] = [
   {
     id: 'hello-gopheria',
     number: 1,
@@ -8,6 +8,8 @@ export const CHAPTERS: Chapter[] = [
     regionName: 'The Emerald Meadow',
     subtitle: 'Master packages, printing, variables, and Go’s clean type system.',
     accentColor: '#34D399',
+    track: 'foundations',
+    difficulty: 'Beginner',
     exercises: [
       {
         id: 'go-1-1',
@@ -222,6 +224,8 @@ func main() {
     regionName: 'Ironwatch Keep',
     subtitle: 'Command program flow with if/else, switch statements, and Go’s single for loop.',
     accentColor: '#38BDF8',
+    track: 'foundations',
+    difficulty: 'Beginner',
     exercises: [
       {
         id: 'go-2-1',
@@ -460,6 +464,8 @@ func main() {
     regionName: 'Emberpeak Smithy',
     subtitle: 'Craft dynamic slices, iterate with range, index maps, and forge custom structs.',
     accentColor: '#F59E0B',
+    track: 'foundations',
+    difficulty: 'Beginner',
     exercises: [
       {
         id: 'go-3-1',
@@ -686,6 +692,8 @@ func main() {
     regionName: 'Astral Tower',
     subtitle: 'Wield multiple return values, variadic parameters, pointers, and methods.',
     accentColor: '#A78BFA',
+    track: 'foundations',
+    difficulty: 'Beginner',
     exercises: [
       {
         id: 'go-4-1',
@@ -924,11 +932,13 @@ func main() {
   },
   {
     id: 'concurrency-spire',
-    number: 5,
+    number: 7,
     title: 'The Concurrency Spire',
     regionName: 'Cloudspire Peak',
     subtitle: 'Unleash Go’s superpower: lightweight goroutines, channels, and select.',
     accentColor: '#00ADD8',
+    track: 'idiomatic',
+    difficulty: 'Intermediate',
     exercises: [
       {
         id: 'go-5-1',
@@ -938,7 +948,7 @@ func main() {
         xp: 40,
         lore: 'At the peak of Cloudspire, you learn to split your spirit into lightweight goroutines.',
         concept:
-          'Prefix any function call with `go` to run it concurrently in a goroutine. Use `sync.WaitGroup` so `main()` waits for goroutines to finish before exiting.',
+          'Prefix any function call with `go` to run it concurrently in a goroutine. Use `sync.WaitGroup` so `main()` waits for goroutines to finish before exiting, and `defer wg.Done()` (from Ch. 5!) to guarantee the counter decrements when the goroutine returns.',
         codeExample: `var wg sync.WaitGroup
 wg.Add(1)
 go func() {
@@ -1208,11 +1218,13 @@ func main() {
   },
   {
     id: 'effective-idioms',
-    number: 6,
+    number: 5,
     title: 'Effective Go: Idioms',
     regionName: 'The Gofmt Scriptorium',
     subtitle: 'Write idiomatic Go: MixedCaps naming, defer LIFO stacks, new vs make, and panic recovery.',
     accentColor: '#F472B6',
+    track: 'idiomatic',
+    difficulty: 'Intermediate',
     exercises: [
       {
         id: 'go-6-1',
@@ -1458,11 +1470,13 @@ func main() {
   },
   {
     id: 'interfaces-embedding',
-    number: 7,
+    number: 6,
     title: 'Interfaces & Embedding',
     regionName: 'The Trait Pavilion',
     subtitle: 'Master Go’s implicit interfaces, type switches, struct embedding, and error values.',
     accentColor: '#FB923C',
+    track: 'idiomatic',
+    difficulty: 'Intermediate',
     exercises: [
       {
         id: 'go-7-1',
@@ -1780,6 +1794,8 @@ func main() {
     regionName: 'Type-Safe Observatory',
     subtitle: 'Write reusable generic functions, type constraints, Stringers, and concurrent fan-out.',
     accentColor: '#2DD4BF',
+    track: 'idiomatic',
+    difficulty: 'Intermediate',
     exercises: [
       {
         id: 'go-8-1',
@@ -2039,6 +2055,8 @@ func main() {
     regionName: 'The Gateway Harbor',
     subtitle: 'Build REST handlers, encode/decode JSON with struct tags, and route with Go 1.22+ ServeMux.',
     accentColor: '#60A5FA',
+    track: 'web',
+    difficulty: 'Web Dev',
     exercises: [
       {
         id: 'go-9-1',
@@ -2198,7 +2216,7 @@ func main() {
         xp: 55,
         lore: 'Test your HTTP handlers in milliseconds without binding a TCP port using `net/http/httptest`.',
         concept:
-          'Always set `w.Header().Set("Content-Type", "application/json")` BEFORE calling `w.WriteHeader(status)`. `httptest.NewRecorder()` captures status, headers, and body.',
+          '`httptest.NewRecorder()` acts as an in-memory `http.ResponseWriter` so you can test handlers instantly without starting a real server. Always set `w.Header().Set("Content-Type", "application/json")` BEFORE calling `w.WriteHeader(status)`.',
         codeExample: `rec := httptest.NewRecorder()
 req := httptest.NewRequest(http.MethodGet, "/health", nil)
 handler(rec, req)`,
@@ -2349,6 +2367,8 @@ func main() {
     regionName: 'The Proxy Citadel',
     subtitle: 'Wrap handlers with middleware, propagate request context, render XSS-safe HTML, and enforce timeouts.',
     accentColor: '#C084FC',
+    track: 'web',
+    difficulty: 'Web Dev',
     exercises: [
       {
         id: 'go-10-1',
@@ -2358,7 +2378,7 @@ func main() {
         xp: 55,
         lore: 'Every request entering the Proxy Citadel passes through composable middleware layers.',
         concept:
-          'Standard Go middleware is a function taking `http.Handler` and returning `http.Handler`, running cross-cutting logic before or after `next.ServeHTTP(w, r)`.',
+          'Standard Go middleware is a function taking `http.Handler` and returning `http.Handler`. Wrapping your closure in `http.HandlerFunc(...)` gives it a `ServeHTTP` method so it satisfies `http.Handler` implicitly (just like Ch. 6 interfaces!).',
         codeExample: `func logger(next http.Handler) http.Handler {
     return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
         w.Header().Set("X-Trace", "1")
@@ -2671,6 +2691,8 @@ func main() {
     regionName: 'The Microservice Spire',
     subtitle: 'Query filtering, thread-safe repositories with sync.RWMutex, JSON error envelopes, and full REST services.',
     accentColor: '#FBBF24',
+    track: 'web',
+    difficulty: 'Web Dev',
     exercises: [
       {
         id: 'go-11-1',
@@ -3057,7 +3079,14 @@ func main() {
   },
 ];
 
+export const CHAPTERS: Chapter[] = [...RAW_CHAPTERS].sort((a, b) => a.number - b.number);
+
 export const ALL_EXERCISES = CHAPTERS.flatMap((c) => c.exercises);
+
+function isChapterComplete(p: PlayerProgress, chapterId: string): boolean {
+  const ch = CHAPTERS.find((c) => c.id === chapterId);
+  return ch ? ch.exercises.every((e) => p.completedIds.includes(e.id)) : false;
+}
 
 export function getLevelInfo(xp: number): {
   level: number;
@@ -3096,8 +3125,7 @@ export const BADGES: Badge[] = [
     description: 'Complete all 4 quests in Chapter 1: Hello, Gopheria.',
     icon: 'emerald',
     color: '#34D399',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[0].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'hello-gopheria'),
   },
   {
     id: 'citadel-guardian',
@@ -3105,8 +3133,7 @@ export const BADGES: Badge[] = [
     description: 'Complete all 4 quests in Chapter 2: The Control Citadel.',
     icon: 'shield',
     color: '#38BDF8',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[1].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'control-citadel'),
   },
   {
     id: 'data-smith',
@@ -3114,8 +3141,7 @@ export const BADGES: Badge[] = [
     description: 'Complete all 4 quests in Chapter 3: The Data Forge.',
     icon: 'anvil',
     color: '#F59E0B',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[2].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'data-forge'),
   },
   {
     id: 'pointer-wizard',
@@ -3123,17 +3149,31 @@ export const BADGES: Badge[] = [
     description: 'Complete all 4 quests in Chapter 4: The Function Sanctum.',
     icon: 'wand',
     color: '#A78BFA',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[3].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'function-sanctum'),
+  },
+  {
+    id: 'idiom-scribe',
+    title: 'Idiom Scribe',
+    description: 'Complete Chapter 5: Effective Go Idioms & Lifecycle.',
+    icon: 'scroll',
+    color: '#F472B6',
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'effective-idioms'),
+  },
+  {
+    id: 'interface-architect',
+    title: 'Interface Architect',
+    description: 'Master implicit interfaces, embedding, and errors in Chapter 6.',
+    icon: 'layers',
+    color: '#FB923C',
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'interfaces-embedding'),
   },
   {
     id: 'concurrency-commander',
     title: 'Concurrency Commander',
-    description: 'Conquer goroutines, channels, and select in Chapter 5.',
+    description: 'Conquer goroutines, channels, and select in Chapter 7.',
     icon: 'bolt',
     color: '#00ADD8',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[4].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'concurrency-spire'),
   },
   {
     id: 'bug-squasher',
@@ -3144,31 +3184,12 @@ export const BADGES: Badge[] = [
     isUnlocked: (p: PlayerProgress) => p.compilerErrorsSeen >= 1 && p.completedIds.length >= 1,
   },
   {
-    id: 'idiom-scribe',
-    title: 'Idiom Scribe',
-    description: 'Complete Chapter 6: Effective Go Idioms & Lifecycle.',
-    icon: 'scroll',
-    color: '#F472B6',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[5].exercises.every((e) => p.completedIds.includes(e.id)),
-  },
-  {
-    id: 'interface-architect',
-    title: 'Interface Architect',
-    description: 'Master implicit interfaces, embedding, and errors in Chapter 7.',
-    icon: 'layers',
-    color: '#FB923C',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[6].exercises.every((e) => p.completedIds.includes(e.id)),
-  },
-  {
     id: 'generic-sage',
     title: 'Generic Sage',
     description: 'Complete Chapter 8: Modern Go & Generics.',
     icon: 'prism',
     color: '#2DD4BF',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[7].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'modern-generics'),
   },
   {
     id: 'http-voyager',
@@ -3176,8 +3197,7 @@ export const BADGES: Badge[] = [
     description: 'Complete Chapter 9: HTTP & JSON Craft.',
     icon: 'globe',
     color: '#60A5FA',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[8].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'http-json-craft'),
   },
   {
     id: 'middleware-artisan',
@@ -3185,8 +3205,7 @@ export const BADGES: Badge[] = [
     description: 'Master middleware, context, and html/template in Chapter 10.',
     icon: 'filter',
     color: '#C084FC',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[9].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'middleware-context'),
   },
   {
     id: 'web-architect',
@@ -3194,8 +3213,7 @@ export const BADGES: Badge[] = [
     description: 'Complete Chapter 11: Production Web Patterns.',
     icon: 'server',
     color: '#FBBF24',
-    isUnlocked: (p: PlayerProgress) =>
-      CHAPTERS[10].exercises.every((e) => p.completedIds.includes(e.id)),
+    isUnlocked: (p: PlayerProgress) => isChapterComplete(p, 'production-web'),
   },
   {
     id: 'grand-gopher',
